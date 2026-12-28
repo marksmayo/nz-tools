@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '../../src/data/categories';
 import { renderOutput } from '../../src/lib/render';
-import { runTool } from '../../src/lib/run';
+import { defaultRaw, isShown, runTool, type Raw } from '../../src/lib/run';
 import type { Cases, Tool } from '../../src/lib/types';
 
 /** Set CAT=<category> to test one category. */
@@ -34,7 +34,12 @@ for (const { id } of CATEGORIES.filter((c) => !only || c.id === only)) {
           for (const c of all[slug]) {
             expect(c.why.length).toBeGreaterThan(10);
             expect(Object.keys(tool.inputs)).toEqual(expect.arrayContaining(Object.keys(c.in)));
+            const raw: Raw = Object.fromEntries(Object.entries(tool.inputs).map(([k, f]) => [k, c.in[k] ?? defaultRaw(f)]));
             for (const [k, f] of Object.entries(tool.inputs)) {
+              if (!isShown(f, raw)) {
+                expect(c.in, `"${k}" is hidden here, so nobody could type in it`).not.toHaveProperty(k);
+                continue;
+              }
               if (f.type === 'date' && f.default === 'today') expect(c.in, `case must set date "${k}"`).toHaveProperty(k);
             }
           }

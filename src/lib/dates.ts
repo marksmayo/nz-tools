@@ -4,7 +4,7 @@ const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 const toIso = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 export const isIsoDate = (s: string) =>
-  /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(ms(s)) && toIso(ms(s)) === s;
+  /^\d{4}-\d\d-\d\d$/.test(s) && s >= '0001' && !Number.isNaN(ms(s)) && toIso(ms(s)) === s;
 /** Today's date in New Zealand. */
 export const today = (now = new Date()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(now);

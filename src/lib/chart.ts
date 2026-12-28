@@ -13,6 +13,49 @@ export function niceStep(range: number): number {
   return (([1, 2, 2.5, 5].find((m) => raw <= m * mag * 1.0001) ?? 10) * mag);
 }
 const r1 = (n: number) => Math.round(n * 10) / 10;
+const CHAR = 6.8;
+const svg = (c: Chart, width: number, height: number, parts: string[]) =>
+  `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(c.title)}">${parts.join('')}</svg>`;
+const tipText = (c: Chart, i: number) =>
+  escapeHtml([c.labels[i], ...c.series.map((s) => `${s.name}: ${chartValue(c, s.values[i])}`)].join('\n'));
+
+/** Bars on their side, so long category names stay readable. */
+function sideways(c: Chart, width: number): string {
+  const stacked = c.type === 'stacked';
+  const sums = c.labels.map((_, i) => c.series.reduce((t, s) => t + s.values[i], 0));
+  const ends = stacked ? sums : c.series.flatMap((s) => s.values);
+  const [lo, hi] = [Math.min(0, ...ends), Math.max(0, ...ends)];
+  const names = c.labels.map((l) => (l.length > 24 ? `${l.slice(0, 23)}…` : l));
+  const left = Math.min(width * 0.42, Math.max(...names.map((l) => l.length)) * CHAR + 10);
+  const room = Math.max(...ends.map((v) => chartValue(c, v).length)) * CHAR + 10;
+  const x0 = left + (lo < 0 ? room : 0);
+  const x = (v: number) => x0 + ((v - lo) / (hi - lo || 1)) * (width - room - x0);
+  const lanes = stacked ? 1 : c.series.length;
+  const row = lanes * 20 + 10;
+  const parts: string[] = [];
+  const bar = (k: number, y: number, from: number, to: number) => {
+    const [a, b] = [x(Math.min(from, to)), x(Math.max(from, to))];
+    parts.push(`<rect class="bar s${k + 1}" x="${r1(a)}" y="${y}" width="${r1(b - a)}" height="18" rx="3"/>`);
+  };
+  const value = (y: number, v: number) => parts.push(
+    `<text class="tick" x="${r1(x(v) + (v < 0 ? -5 : 5))}" y="${y + 13}" text-anchor="${v < 0 ? 'end' : 'start'}">${escapeHtml(chartValue(c, v))}</text>`);
+  c.labels.forEach((_, i) => {
+    const top = i * row + 5;
+    parts.push(`<text class="tick" x="0" y="${top + lanes * 10 + 3}">${escapeHtml(names[i])}</text>`);
+    let base = 0;
+    c.series.forEach((s, k) => {
+      const y = top + (stacked ? 0 : k * 20);
+      bar(k, y, base, base + s.values[i]);
+      if (stacked) base += s.values[i];
+      else value(y, s.values[i]);
+    });
+    if (stacked) value(top, sums[i]);
+    parts.push(`<rect class="hit" x="0" y="${i * row}" width="${width}" height="${row}" data-x="${r1(x(Math.max(0, sums[i])))}" data-tip="${tipText(c, i)}"/>`);
+  });
+  const height = c.labels.length * row;
+  parts.push(`<line class="base" x1="${r1(x(0))}" x2="${r1(x(0))}" y1="0" y2="${height}"/>`);
+  return svg(c, width, height, parts);
+}
 
 /** Draw a chart as SVG sized to `width` pixels. Colours come from CSS classes s1-s4. */
 export function chartSvg(c: Chart, width = 640): string {
@@ -28,20 +71,21 @@ export function chartSvg(c: Chart, width = 640): string {
   const ticks: number[] = [];
   for (let t = yMin; t <= yMax + step / 2; t += step) ticks.push(Number(t.toPrecision(12)));
   const tickText = ticks.map((t) => chartValue(c, t));
-  const left = Math.max(...tickText.map((t) => t.length)) * 6.8 + 12;
+  const left = Math.max(...tickText.map((t) => t.length)) * CHAR + 12;
   const plotW = width - left - 14;
   const [y0, y1] = [height - (c.xLabel ? 46 : 28), 12];
   const y = (v: number) => r1(y0 - ((v - yMin) / (yMax - yMin)) * (y0 - y1));
   const n = c.labels.length;
   const band = plotW / n;
   const line = c.type === 'line';
+  const widest = Math.max(...c.labels.map((l) => l.length)) * CHAR + 10;
+  if (!line && n <= 16 && widest > band) return sideways(c, width);
   const x = (i: number) => r1(line ? left + (n === 1 ? plotW / 2 : (i * plotW) / (n - 1)) : left + band * (i + 0.5));
   const out: string[] = [];
   ticks.forEach((t, i) => {
     out.push(`<line class="${t === 0 ? 'base' : 'grid'}" x1="${r1(left)}" x2="${width - 14}" y1="${y(t)}" y2="${y(t)}"/>`,
       `<text class="tick" x="${r1(left - 6)}" y="${y(t) + 4}" text-anchor="end">${escapeHtml(tickText[i])}</text>`);
   });
-  const widest = Math.max(...c.labels.map((l) => l.length)) * 6.8 + 10;
   const every = Math.max(1, Math.ceil(widest / (line ? plotW / Math.max(1, n - 1) : band)));
   c.labels.forEach((l, i) => {
     if (i % every === 0) {
@@ -74,9 +118,8 @@ export function chartSvg(c: Chart, width = 640): string {
     }));
   }
   const hit = line ? plotW / Math.max(1, n - 1) : band;
-  c.labels.forEach((l, i) => {
-    const tip = [l, ...c.series.map((s) => `${s.name}: ${chartValue(c, s.values[i])}`)].join('\n');
-    out.push(`<rect class="hit" x="${r1(x(i) - hit / 2)}" y="${y1}" width="${r1(hit)}" height="${y0 - y1}" data-x="${x(i)}" data-tip="${escapeHtml(tip)}"/>`);
+  c.labels.forEach((_, i) => {
+    out.push(`<rect class="hit" x="${r1(x(i) - hit / 2)}" y="${y1}" width="${r1(hit)}" height="${y0 - y1}" data-x="${x(i)}" data-tip="${tipText(c, i)}"/>`);
   });
-  return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(c.title)}">${out.join('')}</svg>`;
+  return svg(c, width, height, out);
 }

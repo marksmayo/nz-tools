@@ -13,7 +13,7 @@ export default defineTool({
   inputs: {
     pay: { type: 'number', label: 'Pay before tax', default: 75_000, min: 0, max: 10_000_000, prefix: '$' },
     period: { type: 'select', label: 'Paid per', options: { annual: 'Year', monthly: 'Month', fortnightly: 'Fortnight', weekly: 'Week' }, default: 'annual' },
-    kiwisaver: { type: 'select', label: 'KiwiSaver contribution', options: { '0': 'None', '3': '3%', '3.5': '3.5%', '4': '4%', '6': '6%', '8': '8%', '10': '10%' }, default: '3.5' },
+    kiwisaver: { type: 'select', label: 'KiwiSaver contribution', options: { '0.0': 'None', '3.0': '3%', '3.5': '3.5%', '4.0': '4%', '6.0': '6%', '8.0': '8%', '10.0': '10%' }, default: '3.5' },
     loan: { type: 'checkbox', label: 'I have a student loan', default: false },
   },
   how: [

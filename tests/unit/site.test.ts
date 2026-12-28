@@ -26,6 +26,15 @@ describe('the site', () => {
       expect(related(t)).not.toContain(t);
     }
   });
+  it('lists dropdown options in the order they were written', () => {
+    // JavaScript moves whole-number keys to the front, so "3.5" would land after "10". Write "10.0" instead.
+    const wrong = TOOLS.flatMap((t) => Object.entries(t.inputs).filter(([, f]) => {
+      const keys = 'options' in f ? Object.keys(f.options).filter((k) => Number.isFinite(Number(k))) : [];
+      const mixed = keys.some((k) => /^\d+$/.test(k)) && keys.some((k) => !/^\d+$/.test(k));
+      return mixed && keys.some((k, i) => i > 0 && Number(k) < Number(keys[i - 1]));
+    }).map(([id]) => `${t.slug}: ${id}`));
+    expect(wrong).toEqual([]);
+  });
   it('publishes a search index', async () => {
     const index = await GET().json();
     expect(index).toHaveLength(TOOLS.length);

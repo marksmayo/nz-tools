@@ -2,6 +2,8 @@ const f = (min: number, max: number) =>
   new Intl.NumberFormat('en-NZ', { minimumFractionDigits: min, maximumFractionDigits: max });
 /** Avoid "-0" and binary float noise such as 1.005 rounding down. */
 const clean = (n: number, dp: number) => {
+  // Beyond 1e15 a double has no decimals left to round, and exponent notation breaks the trick below.
+  if (Math.abs(n) >= 1e15) return n;
   const r = Number(Math.round(Number(Math.abs(n).toFixed(9) + `e${dp}`)) + `e-${dp}`);
   return n < 0 && r !== 0 ? -r : r;
 };

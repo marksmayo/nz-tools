@@ -11,7 +11,9 @@ function control(id: string, f: Field, raw: string): string {
       return `<select ${attrs}>${Object.entries(f.options).map(([k, l]) => `<option value="${e(k)}"${k === raw ? ' selected' : ''}>${e(l)}</option>`).join('')}</select>`;
     case 'textarea':
       return `<textarea ${attrs} rows="6">${e(raw)}</textarea>`;
-    case 'date': case 'time': case 'text':
+    case 'text':
+      return `<input ${attrs} type="${f.masked ? 'password' : 'text'}" autocomplete="off" value="${e(raw)}">`;
+    case 'date': case 'time':
       return `<input ${attrs} type="${f.type}" autocomplete="off" value="${e(raw)}">`;
     case 'checkbox':
       return `<input ${attrs} type="checkbox"${raw === 'true' ? ' checked' : ''}>`;

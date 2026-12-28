@@ -23,6 +23,7 @@ describe('format', () => {
     expect(fmt.money(-0.001)).toBe('$0.00');
     expect(fmt.pct(12.345)).toBe('12.35%');
     expect(fmt.num(1e-10)).toBe('0');
+    expect(fmt.money(2e19, 0)).toBe('$20,000,000,000,000,000,000');
   });
   it('formats plurals and durations', () => {
     expect(fmt.plural(1, 'day')).toBe('1 day');
@@ -37,6 +38,7 @@ describe('dates', () => {
   it('validates and adds dates', () => {
     expect(d.isIsoDate('2028-02-29')).toBe(true);
     expect(d.isIsoDate('2027-02-29')).toBe(false);
+    expect(d.isIsoDate('0000-01-01')).toBe(false);
     expect(d.isIsoDate('nope')).toBe(false);
     expect(d.isIsoDate('2027-13-01')).toBe(false);
     expect(d.addMonths('2027-01-31', 1)).toBe('2027-02-28');
@@ -185,6 +187,24 @@ describe('charts', () => {
   });
 });
 
+describe('sideways bars', () => {
+  const labels = ['Rent, mortgage and rates every fortnight', 'Groceries for the household', 'Power'];
+  const bars: Chart = { type: 'bar', title: 'T', labels, format: 'money', series: [{ name: 'S', values: [1200, 500, 230] }] };
+  it('keeps every label when upright bars would drop some', () => {
+    const out = chartSvg(bars, 320);
+    expect(out).toContain('>Rent, mortgage and rate…<');
+    expect(out).toContain('>Groceries for the house');
+    expect(out).toContain('>$1,200<');
+    expect(chartSvg(bars, 2000)).toContain('text-anchor="middle">Power<');
+  });
+  it('handles stacks, negatives and zeros', () => {
+    const two = [bars.series[0], { name: 'U', values: [100, 0, 0] }];
+    expect(chartSvg({ ...bars, type: 'stacked', series: two }, 320)).toContain('>$1,300<');
+    expect(chartSvg({ ...bars, series: [{ name: 'S', values: [-50, 20, 0] }] }, 320)).toContain('text-anchor="end">-$50<');
+    expect(chartSvg({ ...bars, series: [{ name: 'S', values: [0, 0, 0] }] }, 320)).not.toContain('NaN');
+  });
+});
+
 const fields = {
   n: { type: 'number', label: 'N', default: 2, min: 1, max: 9, integer: true, prefix: '$', suffix: 'x', help: 'Help' },
   plain: { type: 'number', label: 'Plain', default: 1 },
@@ -250,6 +270,7 @@ describe('rendering', () => {
     expect(html).toContain('type="date"');
     expect(html).toMatch(/type="checkbox" checked/);
     expect(html).toContain('id="h-n"');
+    expect(renderFields({ p: { type: 'text', label: 'P', default: '', masked: true } })).toContain('type="password"');
     expect(renderFields({ m: fields.m })).toContain('value="x" checked');
   });
   it('renders results, charts, tables and notes, escaped', () => {

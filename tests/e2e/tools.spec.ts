@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { Cases } from '../../src/lib/types';
 
@@ -40,6 +41,10 @@ for (const file of readdirSync(dir).sort()) {
             }
           }
         }
+        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+        await page.setViewportSize({ width: 360, height: 740 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'fits a phone').toBeLessThanOrEqual(0);
         expect(problems).toEqual([]);
       });
     }

@@ -227,7 +227,7 @@ buy-now-pay-later|Buy now pay later cost|Late fees as equivalent interest
 car-loan|Car finance calculator|Deposit, balloon, total cost
 debt-consolidation|Debt consolidation check|Is one loan cheaper
 net-worth|Net worth calculator|Assets less debts
-bonus-bonds-alternative|Lotto spend invested instead|What the weekly Lotto ticket would grow to
+lotto-money-invested|Lotto spend invested instead|What the weekly Lotto ticket would grow to
 cagr|Annual growth rate (CAGR)|From start and end values
 currency-converter|NZD currency converter|User-entered rate and bank margin cost
 gold-silver-value|Gold and silver value|Weight, purity, spot
@@ -322,7 +322,7 @@ trip-carbon|Car, bus, train or plane emissions|Domestic trip compare
 campervan-cost|Campervan trip cost|Hire, fuel, RUC, sites
 holiday-budget|Holiday budget planner|Per person per day
 annual-pass-value|Is a season ski pass worth it|Break-even days
-travel-insurance-excess|Overseas spending fees|Card fx fee compare
+overseas-card-fees|Overseas spending fees|Card fx fee compare
 world-clock-meeting|Meeting time across time zones|NZ time to cities
 jet-lag|Jet lag recovery planner|Days by zones, direction
 antipodes|Antipode finder|Opposite side of world for a NZ town
@@ -406,7 +406,7 @@ retaining-wall|Retaining wall blocks|Posts, boards, consent height check
 gravel-calculator|Gravel, mulch and soil volume|m3 and trailer loads
 paver-calculator|Paver calculator|Pavers, sand, base
 brick-calculator|Brick calculator|Bricks, mortar
-screw-pilot|Metric and imperial timber sizes|Nominal to actual, NZ sizes
+timber-sizes|Metric and imperial timber sizes|Nominal to actual, NZ sizes
 timber-lineal|Timber lineal metres and cost|From m2 or m3 conversion
 curtain-calculator|Curtain fabric|Drops, fullness
 skip-bin|Skip bin size|m3 by waste, cost each
@@ -428,7 +428,7 @@ nitrogen-cap|Nitrogen cap check|190 kg N/ha/yr
 electric-fence|Electric fence materials|Wire, posts, insulators, joules
 silage-bales|Hay and silage bales|DM by bale and count
 trough-water|Stock water demand|Litres/day
-effluent-area|Shelterbelt trees|Tree spacing count
+shelterbelt-trees|Shelterbelt tree calculator|Trees by length, rows and spacing
 land-area-converter|Acres to hectares|Acres, ha, m2, quarter-acre
 rainfall-volume|Rainfall to litres|mm on area
 tractor-spray|Sprayer calibration|L/ha, tank mix
@@ -451,7 +451,7 @@ water-intake|Daily water intake|By weight, activity
 heart-rate-zones|Heart rate zones|Max, zones
 running-pace|Running pace calculator|Pace, time, splits
 race-predictor|Race time predictor|Riegel; parkrun to marathon
-parkrun-age-grade|Lap and split planner|Even/negative splits
+race-split-planner|Race split planner|Even or negative splits
 calories-burned|Exercise calories|MET activities
 walking-steps|Steps to kilometres|Stride, kJ
 body-fat|Body fat estimate|US Navy method

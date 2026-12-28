@@ -47,6 +47,8 @@ export interface TimeField extends Base {
 export interface TextField extends Base {
   type: 'text' | 'textarea';
   default: string;
+  /** Hide what is typed. */
+  masked?: boolean;
   optional?: boolean;
 }
 export type Field =
