@@ -18,6 +18,7 @@
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.5 'Overpass Variable', system-ui, sans-serif; }
 .wrap { max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
 h1, h2 { line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; }
+main > .wrap > h1 { padding-top: 1.6rem; }
 h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); font-weight: 800; margin: 0.3rem 0; }
 h2 { font-size: 1.35rem; font-weight: 700; margin: 2.2rem 0 0.8rem; }
 a { color: var(--link); text-underline-offset: 0.18em; }
@@ -45,7 +46,7 @@ input:not([type=checkbox]), select, textarea { width: 100%; background: var(--pa
 .signs a:hover strong { text-decoration: underline; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; } .chips a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem 0.8rem; text-decoration: none; } .chips a:hover { border-color: var(--link); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0 2rem; margin-top: 1rem; } .cards li { border-bottom: 1px solid var(--line); padding: 1rem 0; } .cards a { font-weight: 700; font-size: 1.1rem; } .cards p { margin: 0.25rem 0 0; color: var(--soft); }
-.index { columns: 19rem; column-gap: 2.5rem; } .index section { break-inside: avoid; } .index li { padding: 0.15rem 0; }
+.index { columns: 19rem; column-gap: 2.5rem; margin-top: 1.5rem; } .index section { break-inside: avoid; padding-bottom: 1.8rem; } .index h2 { margin-top: 0; } .index li { padding: 0.15rem 0; }
 .tool { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; align-items: start; }
 .field { margin: 0 0 1.1rem; padding: 0; border: 0; min-width: 0; } .field > label, legend { display: block; font-weight: 650; margin-bottom: 0.25rem; padding: 0; }
 .help { margin: 0 0 0.3rem; color: var(--soft); font-size: 0.95rem; } .error, .problem { margin: 0.3rem 0 0; color: var(--bad); font-weight: 600; }
