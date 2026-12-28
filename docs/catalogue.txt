@@ -1,0 +1,520 @@
+# tax-pay
+paye-calculator|PAYE take-home pay calculator|Annual/weekly/fortnightly/monthly net pay after tax, ACC, KiwiSaver, student loan
+secondary-tax-calculator|Secondary tax calculator|Which secondary code applies and the net pay from a second job
+hourly-to-salary|Hourly rate to annual salary|Hourly rate and hours to annual, monthly, fortnightly, weekly gross and net
+salary-to-hourly|Salary to hourly rate|True hourly rate from a salary, including unpaid overtime
+gross-from-net-pay|Net to gross pay calculator|Gross salary needed for a target take-home
+pay-rise-calculator|Pay rise after tax|What a raise is worth in the hand and after inflation
+bonus-tax-calculator|Bonus and lump sum tax|Extra pay tax at lump sum rate incl. ACC and KiwiSaver
+marginal-tax-rate|Marginal vs average tax rate|Marginal and effective rate with a chart of each band's tax
+tax-code-finder|Tax code finder|Choose M, ME, SB, S, SH, ST, SA and SL variants from simple questions
+tax-refund-estimator|Tax refund or bill estimator|Compare PAYE paid with annual income tax due
+independent-earner-credit|Independent earner tax credit (IETC)|IETC eligibility and amount by income (24k-66k full, abates to 70k)
+donation-tax-credit|Donation tax credit calculator|33.33% credit capped at taxable income
+acc-earners-levy|ACC earners' levy calculator|Levy on earnings with cap; comparison to next year's rate
+student-loan-repayment|Student loan deductions from pay|12% over threshold per pay period
+student-loan-payoff|Student loan payoff date|Years to clear the loan with salary growth and voluntary payments
+overseas-student-loan|Overseas student loan interest|Interest accruing while overseas and payments needed to clear by a target
+two-income-household-pay|Two-income household take-home|Combined net pay and split vs a single earner on the same total
+tax-band-history|Tax cut comparison: old vs new brackets|Compare tax under pre-31 July 2024 brackets and current brackets
+job-offer-comparison|Compare two job offers|Net pay, KiwiSaver, leave and commute cost of two offers
+part-time-hours-pay|Dropping to part-time|Net pay change going from full-time to fewer hours or days
+withholding-tax-schedular|Schedular payment (withholding tax) calculator|Contractor withholding at chosen rate vs actual tax owed
+overtime-pay-after-tax|Overtime pay after tax|Net value of overtime at 1x, 1.5x, 2x
+payslip-checker|Payslip checker|Check a payslip's PAYE, KiwiSaver and student loan against expected
+total-remuneration|Total remuneration vs base salary|Work out base when KiwiSaver employer contribution is inclusive
+tax-on-interest-dividends|Tax on interest and dividends|RWT withheld vs tax owed, imputation credits
+# kiwisaver-retirement
+kiwisaver-projection|KiwiSaver balance projector|Balance at 65 with contributions, employer, govt, returns, chart
+kiwisaver-contribution-rates|KiwiSaver contribution rate comparison|Pay cut now vs balance later for 3, 3.5, 4, 6, 8, 10%
+kiwisaver-government-contribution|KiwiSaver government contribution top-up|How much more to put in by 30 June for the full $260.72
+kiwisaver-fees|KiwiSaver fee impact|What percentage fees cost over time
+kiwisaver-fund-type|KiwiSaver fund type comparison|Conservative, balanced, growth, aggressive projected balances
+kiwisaver-first-home-withdrawal|KiwiSaver first-home withdrawal|Amount withdrawable leaving $1,000; eligibility 3 years
+kiwisaver-esct|Employer contribution after ESCT|What the employer contribution is after ESCT
+kiwisaver-savings-suspension|Cost of a KiwiSaver savings suspension|Balance lost from pausing for N months
+kiwisaver-late-start|Cost of waiting to join KiwiSaver|Starting now vs in N years
+kiwisaver-self-employed|KiwiSaver for the self-employed|Voluntary contributions for max govt contribution and projected balance
+kiwisaver-market-drop|KiwiSaver market drop recovery|Return needed to recover from a fall and time to recover
+kiwisaver-kids|KiwiSaver for kids|Balance at 18 and 65 from starting early
+nz-super-amount|NZ Super payment calculator|Fortnightly and annual NZ Super by living situation
+nz-super-eligibility-date|NZ Super start date|Date of turning 65 and time to go; residency years needed
+nz-super-working|Working while on NZ Super|Tax on wages plus NZ Super, net total
+retirement-savings-target|Retirement savings target|Lump sum needed for a spending level on top of NZ Super
+retirement-drawdown|How long will my retirement savings last|Drawdown years with returns and inflation, chart
+four-percent-rule|Safe withdrawal rate calculator|Annual/weekly income from a nest egg at 3-6%
+retirement-spending-gap|Retirement spending gap|Weekly spending vs NZ Super, shortfall
+retire-early-calculator|Early retirement (FIRE) calculator|Age when investments cover spending
+bridge-to-65|Bridging the gap to 65|Savings needed outside KiwiSaver to stop before 65
+retirement-inflation|What will today's budget cost in retirement|Inflate spending to retirement date
+downsizing-calculator|Downsizing in retirement|Cash freed by selling and buying smaller, extra income
+retirement-village-dmf|Retirement village deferred management fee|DMF accrual and exit payment
+reverse-mortgage-calculator|Reverse mortgage growth|Debt growth and equity left over time
+# mortgages
+mortgage-repayment|Mortgage repayment calculator|Weekly/fortnightly/monthly repayments, total interest, balance graph
+mortgage-extra-repayments|Extra mortgage repayments|Interest and time saved by paying more
+mortgage-frequency|Fortnightly vs monthly mortgage payments|Half-monthly each fortnight savings
+mortgage-lump-sum|Lump sum off the mortgage|Interest and time saved by a one-off payment
+mortgage-borrowing-power|How much can I borrow|Loan by DTI limit and by serviceability test rate
+mortgage-dti|Debt-to-income (DTI) ratio|DTI vs RBNZ limits
+mortgage-lvr|LVR calculator|Loan to value ratio, deposit to reach 80%
+mortgage-interest-only|Interest-only vs principal and interest|Payments and total cost comparison
+mortgage-refix-comparison|Refix comparison|Cost of current vs new fixed rate over term
+mortgage-break-fee|Mortgage break fee estimator|Approx break fee from wholesale rate move and saving test
+mortgage-fixed-split|Split mortgage planner|Blended rate and payment across up to three splits
+mortgage-rate-rise|What if rates rise|Payment at +0.5% steps, chart
+mortgage-offset|Offset mortgage savings|Interest saved from linked savings balance
+mortgage-revolving-credit|Revolving credit calculator|Interest saved running pay through a revolving credit
+mortgage-term-comparison|15 vs 20 vs 25 vs 30 year mortgage|Payment and interest by term
+mortgage-payoff-date|Mortgage-free date|Date debt free at current payment
+mortgage-halfway-point|When is half my mortgage paid off|Crossover when principal exceeds interest and half balance
+mortgage-cashback|Mortgage cashback comparison|Cashback vs lower rate; clawback amount
+mortgage-switch-bank|Switching banks break-even|Costs, cashback and rate savings, months to break even
+mortgage-low-equity-margin|Low equity margin cost|Extra cost of LEM until reaching 80% LVR
+mortgage-first-home-loan|First Home Loan income check|5% deposit, income caps editable, lender's mortgage insurance fee
+mortgage-fix-break-even-rate|Fix for 1 year or 2: break-even rate|Rate next year needs to be for equal cost
+mortgage-top-up|Mortgage top-up for a car or reno|True cost of adding a purchase to the mortgage vs personal loan
+mortgage-flatmate-boost|Flatmate or boarder mortgage boost|Payoff speed from putting board income on the loan
+mortgage-serviceability-test|Bank test-rate affordability check|Surplus/shortfall at the bank's stress rate
+# property
+house-deposit-saver|House deposit savings time|Time to reach 5/10/20% deposit from savings
+first-home-buying-costs|First-home buying costs|Legal, LIM, builder's report, valuation etc
+first-home-budget|Total first-home budget|KiwiSaver, savings, gift and loan = max price
+house-selling-costs|Cost of selling a house|Agent commission tiers, marketing, legal
+real-estate-commission|Real estate commission calculator|Tiered commission plus GST
+rent-vs-buy|Rent vs buy calculator|Net position after N years, chart
+rental-yield|Rental yield calculator|Gross and net yield
+rental-cashflow|Rental property cash flow|Weekly surplus or top-up after mortgage and costs
+bright-line-test|Bright-line test checker|2-year rule date check (disposals on/after 1 July 2024)
+bright-line-tax|Bright-line tax estimate|Tax on gain at marginal rates
+rates-bill-estimator|Council rates estimator|Annual rates from CV and rate in the dollar, weekly amount
+rates-rebate|Rates rebate estimator|Rebate formula with editable thresholds
+capital-gain-calculator|House capital gain calculator|Gain, annualised growth, real growth
+house-price-growth|Future house value|Projection of value at growth rates, chart
+equity-release|Usable equity calculator|Equity available at 80%/70% LVR for next purchase
+interest-deductibility|Rental interest deductibility|Tax effect of 100% deductibility
+renovation-value-add|Renovation return calculator|Does the reno add more than it costs
+insurance-sum-insured|House sum insured estimator|Rebuild from floor area and per m2 rate plus extras
+natural-hazards-levy|Natural hazards (EQC) and fire levies|Levies on home insurance with editable rates
+price-per-square-metre|House price per square metre|Compare listings by floor and land price
+auction-bid-limit|Auction bid limit|Max bid from budget with buffers and steps
+shared-ownership|Shared ownership calculator|Share, rent and buyout cost
+co-buying-split|Buying with friends or family split|Ownership share and payout by contributions
+settlement-apportionment|Settlement day rates apportionment|Rates split between vendor and buyer by days
+bridging-finance|Bridging loan cost|Interest while owning two homes
+# renting
+rent-affordability|How much rent can I afford|Rent at 30/35/40% of take-home
+flat-rent-split|Split rent by room size|Fair rent by room area plus shared areas
+flat-bill-split|Flat bill splitter|Split bills with days away for each flatmate
+couple-rent-split|Couple vs single flatmate split|Splits with room and utilities per head
+rent-conversion|Weekly to monthly rent converter|Weekly, fortnightly, monthly, annual rent
+bond-calculator|Bond and move-in cost|Up to 4 weeks bond, rent in advance 2 weeks max
+pet-bond|Pet bond calculator|Up to 2 weeks extra bond (rules from 1 Dec 2025)
+notice-period-tenant|Tenant notice date calculator|21 days' notice end date for periodic
+notice-period-landlord|Landlord notice date calculator|90 day/42 day notice end dates
+rent-increase-date|Next allowed rent increase|12 months after last and 60 days' notice
+rent-increase-impact|Rent increase impact|Annual and % effect, compare with inflation
+rent-arrears|Rent arrears calculator|Days behind, amount, 21-day tribunal threshold
+rent-paid-to-date|Rent paid-to date calculator|Date rent is paid up to
+fixed-term-ending|Fixed-term tenancy end notice window|90 to 21 days window before end
+healthy-homes-heating|Healthy homes heater size|Simplified kW needed from living room volume
+healthy-homes-ventilation|Healthy homes ventilation checker|Openable window 5% of floor and extractor sizes
+income-related-rent|Income-related rent estimate|25% of net income to threshold, 50% above
+accommodation-supplement|Accommodation supplement estimate|Formula: 70% of excess over entry threshold, editable caps
+boarder-income-tax|Boarder income: do you pay tax|Standard-cost per boarder vs income
+airbnb-income|Short-stay income calculator|Occupancy, fees, cleaning, GST and net per week vs renting
+moving-house-cost|Moving house cost|Truck hire vs movers by volume, hours, km
+flatmate-replacement|Flatmate moves out mid-month|Pro-rata rent and bond transfer
+rent-week-pro-rata|Pro-rata rent for part weeks|Rent for partial week at start or end
+landlord-compliance-cost|Healthy homes upgrade payback|Weekly cost of upgrades vs rent
+furnish-a-flat|Furnish a flat budget|Cost by room new vs second-hand checklist
+# family-benefits
+working-for-families|Working for Families calculator|Family tax credit, IWTC, abatement
+best-start|Best Start payment calculator|By birth date, income and child's age
+familyboost|FamilyBoost calculator|Quarterly childcare rebate
+childcare-cost|Childcare cost after subsidies|Weekly fees less 20 hours ECE and FamilyBoost
+twenty-hours-ece|20 Hours ECE planner|Free hours use per day limit 6, chargeable hours
+paid-parental-leave|Paid parental leave calculator|Weekly payment up to cap, 26 weeks total after tax
+parental-leave-dates|Parental leave dates planner|Start, return, notice deadlines from due date
+stay-home-or-work|Going back to work: is it worth it|Net gain after childcare and transport
+child-support-estimate|Child support formula estimate|Income percentage and care percentage steps, editable
+cost-of-raising-child|Cost of raising a child|Annual to age 18 by categories
+nappy-cost|Cloth vs disposable nappies|Total cost and break-even
+baby-formula-cost|Baby formula cost|Tins per month and weekly spend
+baby-age|Baby age calculator|Weeks, months, corrected age
+school-start-date|When can my child start school|5th birthday, 6th birthday compulsory, cohort terms
+school-year-level|What school year will my child be in|Year level by birth date and year
+back-to-school-cost|Back-to-school costs|Uniform, stationery, device, donations
+pocket-money|Pocket money calculator|By age and chores, annual total, save/spend/give split
+family-savings-goal|Kids' education savings|Monthly save for tertiary costs
+student-allowance-living-costs|Tertiary student weekly budget|Allowance/living costs loan editable vs rent and costs
+tertiary-study-cost|Cost of a degree|Fees, final-year fees free, loan total
+winter-energy-payment|Winter Energy Payment calculator|Weekly amount and season total 1 May to 1 Oct
+benefit-abatement|Working on a benefit: abatement|Benefit reduction by earned income 70c over $160 etc editable
+wedding-budget|Wedding budget calculator|Cost by guests, per head, fixed
+funeral-cost|Funeral cost planner|Costs and gap after ACC/WINZ grants
+family-tree-relationship|Cousin calculator|Relationship from generations to common ancestor
+# work-leave
+annual-leave-pay|Annual holiday pay calculator|Greater of ordinary weekly pay and average weekly earnings
+annual-leave-balance|Annual leave accrual|Entitlement by date from start and days taken
+eight-percent-holiday-pay|8% holiday pay calculator|Casual / fixed-term pay-as-you-go
+public-holiday-pay|Working a public holiday pay|Time and a half plus day in lieu
+sick-leave-balance|Sick leave balance|10 days a year, carry over to 20
+final-pay|Final pay calculator|Untaken leave plus 8% since anniversary
+notice-period-work|Resignation last day calculator|Last day from notice weeks and working days
+leave-stretch-planner|Stretch your annual leave|Best days to book around public holidays in a year
+minimum-wage-check|Minimum wage checker|Pay vs minimum, including salaried hours
+minimum-wage-annual|Minimum wage annual income|Annual and net income on min wage by hours
+living-wage-gap|Living wage gap|Current pay vs living wage editable
+hours-worked|Timesheet hours calculator|Start, finish and break per day, week total
+shift-pay|Shift and penal rates pay|Hours at ordinary, evening, night, weekend loadings
+rest-breaks|Rest and meal break entitlement|Breaks by hours worked
+redundancy-pay|Redundancy pay calculator|Formula by years, tax at lump-sum
+trial-period-end|90-day trial end date|End date and last date to give notice
+acc-weekly-compensation|ACC weekly compensation|80% of earnings, first week by employer
+commute-cost|Cost of commuting|Annual money and hours; car vs bus
+working-from-home-savings|Working from home savings|Commute saved vs power used
+casual-vs-permanent|Casual vs permanent pay|Equivalent hourly after leave and holidays
+contractor-vs-employee|Contractor rate vs salary|Day rate equal to salary with costs
+working-days-between|Working days between dates|Excluding weekends, public holidays, region
+staff-turnover-cost|Staff turnover cost|Recruiting, training, lost output
+employee-true-cost|True cost of an employee|Wage plus KiwiSaver, ACC, leave
+flexi-roster-cycle|Roster cycle calendar|4-on-4-off etc: working or off on date, next days
+# business
+gst-calculator|GST calculator|Add or remove 15% GST
+gst-return|GST return calculator|GST on sales minus purchases; refund or to pay
+gst-registration-check|Do I need to register for GST|Rolling 12 month turnover vs 60k
+sole-trader-tax|Sole trader tax calculator|Income tax, ACC levies on profit, set-aside percent
+provisional-tax|Provisional tax calculator|Standard uplift 105%, three instalments and dates
+tax-set-aside|How much tax should I put aside|Percentage of each invoice
+company-vs-sole-trader|Company vs sole trader tax|28% company vs personal rates by salary/dividend
+home-office-claim|Home office claim|Square-metre share of household costs
+vehicle-km-claim|Vehicle kilometre claim|IRD km rate tier 1 and 2 with business share
+depreciation|Depreciation calculator|DV and SL schedule, chart
+low-value-asset|Asset under $1,000 write-off check|Immediate deduction vs depreciate; Investment Boost 20%
+investment-boost|Investment Boost calculator|20% upfront deduction tax effect
+fbt-vehicle|FBT on a work vehicle|20% annual of cost, days, rate
+contractor-day-rate|Freelance hourly rate|Rate for target income with billable hours
+profit-margin|Margin and markup calculator|Cost, price, margin, markup, incl GST
+break-even|Break-even point|Units and revenue, chart
+retail-price-gst|Retail price from cost|Wholesale + freight + margin + GST
+hospitality-menu-price|Menu price and food cost %|Ingredient cost to menu price with GST
+invoice-due-date|Invoice due date|20th of month following, 7/14/30 days
+late-payment-interest|Late invoice interest|Interest owed by days overdue
+cash-flow-runway|Cash runway|Months of cash with growth, chart
+eftpos-fees|Card surcharge calculator|Merchant fee cost and break-even surcharge
+quote-builder|Quote builder|Line items, margin, GST, total
+import-duty-gst|Import GST and duty|De minimis $1,000, duty, GST, entry fee editable
+business-loan-cost|Business loan cost|Repayment, tax-adjusted cost
+# saving-investing
+compound-interest|Compound interest calculator|Growth with regular saving, chart
+term-deposit|Term deposit calculator|Interest after RWT at maturity
+savings-goal|Savings goal calculator|Amount per pay to hit a goal by date
+emergency-fund|Emergency fund calculator|Months of cover, time to build
+pie-vs-term-deposit|PIE fund vs term deposit|After-tax return at PIR vs RWT
+pir-finder|PIR rate finder|10.5/17.5/28 from last two years' income
+fif-tax|Foreign investment fund (FIF) tax|FDR 5% vs CV method, $50k threshold
+index-fund-growth|Regular investing growth|Balance with fees, tax drag
+investment-fees|Investment fee comparison|Two funds' fees over years
+dividend-imputation|Imputation credit calculator|Gross dividend and tax due
+inflation-calculator|Inflation effect on money|Buying power over years at rate
+real-return|Real after-tax return|After tax and inflation
+rule-of-72|Rule of 72|Years to double
+debt-snowball|Debt snowball vs avalanche|Order and interest for up to 4 debts
+credit-card-payoff|Credit card payoff|Months and interest at payment
+personal-loan|Personal loan calculator|Repayments, fees, true rate
+buy-now-pay-later|Buy now pay later cost|Late fees as equivalent interest
+car-loan|Car finance calculator|Deposit, balloon, total cost
+debt-consolidation|Debt consolidation check|Is one loan cheaper
+net-worth|Net worth calculator|Assets less debts
+bonus-bonds-alternative|Lotto spend invested instead|What the weekly Lotto ticket would grow to
+cagr|Annual growth rate (CAGR)|From start and end values
+currency-converter|NZD currency converter|User-entered rate and bank margin cost
+gold-silver-value|Gold and silver value|Weight, purity, spot
+savings-rate|Savings rate calculator|% of take-home saved and years to independence
+# household-budget
+household-budget-planner|Household budget planner|Income vs categories, surplus, chart
+grocery-budget|Grocery budget by household|Weekly by adults/children, level
+unit-price|Unit price comparison|Which pack is cheaper per 100g
+supermarket-specials|Multibuy special checker|Is 3 for $10 cheaper
+annual-bills-smoothing|Bill smoothing calculator|Put aside per pay for annual bills
+subscription-cost|Subscription cost audit|Annual and 10-year total
+coffee-cost|Daily coffee cost|Annual cost vs making at home
+smoking-cost|Cost of smoking|Annual spend and savings since quitting
+vaping-cost|Cost of vaping|Annual cost
+lunch-savings|Bought lunch vs packed lunch|Yearly saving
+christmas-budget|Christmas budget planner|Per pay saving to Christmas
+gift-budget|Whānau gift budget|Per person and secret santa saving
+water-usage|Household water use and cost|Litres and metered cost
+broadband-comparison|Broadband plan comparison|Cost over term with setup and credit
+mobile-plan|Prepay vs plan mobile cost|By usage
+appliance-buy-or-repair|Repair or replace|Cost per remaining year
+pet-cost|Cost of owning a dog or cat|Annual and lifetime
+tipping-bill-split|Restaurant bill splitter|Split with surcharge
+percentage-off|Sale discount calculator|Final price, stacked discounts
+eating-out-vs-home|Takeaways vs cooking|Annual cost
+insurance-excess|Insurance excess break-even|Higher excess vs premium
+health-insurance-worth|Health insurance vs self-insuring|Premiums invested over years
+cost-per-use|Cost per wear or use|Compare buys
+rubbish-cost|Rubbish bags vs wheelie bin|Annual comparison
+spending-cut-impact|Small savings add up|Weekly cut to 1/5/10-year invested
+# energy
+power-bill|Power bill calculator|kWh, daily charge, GST and levy
+power-plan-comparison|Compare two power plans|Annual cost by plan and usage
+low-user-vs-standard|Low user or standard plan|Break-even kWh (8,000/9,000)
+appliance-running-cost|Appliance running cost|Watts x hours x rate
+heat-pump-size|Heat pump size calculator|kW by volume, insulation, climate
+heat-pump-running-cost|Heat pump running cost|kW output/COP, seasonal
+heating-comparison|Cost of heating compared|Heat pump, gas, electric, pellet, wood per kWh
+firewood-value|Firewood value by species|$/kWh by m3 thrown, dry
+firewood-needed|How much firewood do I need|m3 per winter
+hot-water-cost|Hot water cost|Shower and cylinder energy
+shower-cost|Shower cost calculator|Per shower by minutes, flow, temp
+solar-panel-savings|Solar panel savings|Generation, self-use, buyback, payback
+solar-battery|Home battery payback|Shifted kWh, tariff gap
+solar-size|Solar system size|kW for usage by region sun hours
+off-peak-shift|Off-peak shifting savings|Laundry, dishwasher, EV move
+free-hour-power|Free hour of power planner|How much load fits
+lpg-bottle|LPG bottle duration|How long a 45kg/9kg lasts
+heated-towel-rail|Heated towel rail cost|24/7 vs timer
+dryer-vs-line|Dryer vs clothesline|Annual cost
+led-savings|LED bulb savings|Replace halogens payback
+underfloor-heating|Underfloor heating cost|Area W/m2
+dehumidifier-cost|Dehumidifier cost and size|Running cost, litres
+standby-power|Standby power cost|Devices watts
+spa-pool-cost|Spa pool running cost|Heat loss energy
+electric-blanket|Electric blanket vs heater|Nightly cost
+# driving
+fuel-cost|Trip fuel cost calculator|km, L/100km, price
+fuel-economy|Fuel economy calculator|L/100km from fill up, km/L, mpg
+ruc-cost|Road user charges calculator|RUC for km, by vehicle, units of 1000
+ruc-remaining|When do I need more RUC|km left and date from odometer
+ev-vs-petrol|EV vs petrol cost|Per 100km and annual incl RUC
+ev-charging-cost|EV charging cost|kWh to percent, home vs public
+ev-charging-time|EV charging time|Charger kW and battery
+ev-payback|EV payback period|Price premium vs annual saving
+hybrid-payback|Hybrid vs petrol payback|Extra price vs fuel
+diesel-vs-petrol|Diesel vs petrol with RUC|Break-even km
+car-running-cost|Total cost of owning a car|Rego, WoF, insurance, depreciation, fuel
+car-depreciation|Car depreciation calculator|Value by age, chart
+speeding-fine|Speeding fine and demerits|By km/h over limit
+demerit-points|Demerit points tracker|Active total in 2 years and suspension
+breath-alcohol-limits|Drink driving limits explained|Reading vs limits, consequence by age
+stopping-distance|Stopping distance calculator|Speed, reaction, wet/dry
+following-distance|Two-second rule distance|Metres at speed; four sec in wet
+overtaking-time|Time saved by speeding|Minutes saved on trip
+tyre-size|Tyre size comparison|Diameter and speedo error
+tyre-replacement|Tyre wear and replacement date|Tread mm to 1.5mm by km
+wof-due|WoF due date|Annual/6 monthly by first registration date
+learner-licence-timeline|Licence timeline|Learner, restricted, full earliest dates
+towing-weight|Towing weight checker|Braked/unbraked, GVM, towball, 
+rego-cost|Rego by 3, 6 or 12 months|Cost effect of short terms, editable
+carpool-split|Carpool cost split|Per person trip cost
+# travel-distance
+driving-distance|Driving distance between NZ towns|Road km & time between towns
+straight-line-distance|As the crow flies distance|Great-circle and bearing
+road-trip-planner|Road trip planner|Multi-stop distance, time, fuel
+cook-strait-ferry|Cook Strait ferry vs flying|Cost by people and car
+drive-or-fly|Drive or fly|Total cost and time door to door
+flight-time|Flight time from NZ|Distance and hours to world cities
+flight-emissions|Flight carbon footprint|kg CO2e by route and class
+trip-carbon|Car, bus, train or plane emissions|Domestic trip compare
+campervan-cost|Campervan trip cost|Hire, fuel, RUC, sites
+holiday-budget|Holiday budget planner|Per person per day
+annual-pass-value|Is a season ski pass worth it|Break-even days
+travel-insurance-excess|Overseas spending fees|Card fx fee compare
+world-clock-meeting|Meeting time across time zones|NZ time to cities
+jet-lag|Jet lag recovery planner|Days by zones, direction
+antipodes|Antipode finder|Opposite side of world for a NZ town
+walking-time-city|Walking and cycling time|Distance to mins and calories
+public-transport-cap|Bus fare weekly cap|Fares vs cap, editable
+airport-arrival|When to leave for the airport|Working back from departure
+luggage-allowance|Luggage size and weight checker|Linear cm and kg vs allowance
+driving-breaks|Drive with rest stops|Arrival time incl. breaks every 2 h
+halfway-point|Meet halfway|Nearest town to the midpoint
+extreme-points|Distance to NZ's extremes|To Cape Reinga, Bluff, East Cape, centre
+speed-limit-conversion|Average speed calculator|Speed, distance, time
+passport-expiry|Passport validity checker|Six-month rule and renewal date
+nz-size-comparison|How big is NZ compared with|Area/length ratios of countries
+# dates-time
+public-holidays|NZ public holidays by year|List incl region, Mondayised
+next-public-holiday|Next public holiday countdown|Days until, by region
+anniversary-days|Regional anniversary day finder|Date by region and year
+long-weekends|Long weekends list|3+ day weekends in a year
+matariki-date|Matariki date and countdown|Date through 2035
+easter-date|Easter date calculator|Good Friday, Monday, any year
+school-terms|School terms and holidays|2027 and 2028 dates; term/holiday on date
+school-holiday-countdown|School holiday countdown|Days and school days to next break
+daylight-saving|Daylight saving dates|Start/end per year and effect
+days-between|Days between dates|Days, weeks, months
+date-add|Add or subtract days|Date plus N days/weeks/months
+working-day-add|Add working days to a date|Deadline by legal working days
+age-calculator|Age calculator|Exact age and next birthday
+day-of-week|What day was it|Weekday and day of year
+christmas-countdown|Christmas countdown|Sleeps, paydays
+week-number|Week number calculator|ISO week and range
+financial-year|Financial year and quarter finder|NZ tax year, quarter, days left
+time-duration|Time duration calculator|Between two times, over midnight
+time-add|Add up hours and minutes|List of times total
+decimal-time|Decimal hours converter|HH:MM to decimal
+unix-time|Unix timestamp converter|To NZ time
+sunrise-sunset|Sunrise and sunset times|By town and date
+day-length|Day length through the year|Chart by town, solstices
+event-countdown|Event countdown|Weeks, days to date
+half-birthday|Milestone birthdays|10,000 days old, half-birthday, 1 billion secs
+# outdoors
+tramping-time|Tramping time calculator|Naismith/DOC pace, ascent, fitness
+great-walk-planner|Great Walk planner|Distance, days, hut cost editable
+pack-weight|Pack weight calculator|Percent of body weight, list
+tramping-food|Tramping food planner|Grams and kJ per day
+wind-chill|Wind chill calculator|Feels-like
+heat-index|Heat and humidity feels-like|Heat index
+dew-point|Dew point and condensation|Dew point, mould risk
+snow-level|Freezing level at altitude|Temp by lapse rate
+altitude-pressure|Air pressure at altitude|hPa, boiling point
+sunburn-time|Sunburn time and SPF|Minutes by UV, skin type
+sunscreen-amount|How much sunscreen|mL by people, days
+uv-by-month|Typical UV by month|By region month, peak chart
+beaufort-wind|Beaufort wind scale converter|knots, km/h, description
+marine-units|Knots and nautical miles|Boat trip time and fuel
+boat-fuel|Boat fuel: thirds rule|Fuel out, back, reserve
+tide-rule-of-twelfths|Tide height rule of twelfths|Height by hour, chart
+fishing-bag-limit|Fishing bag limit checker|Daily limits by species and people, editable
+fish-weight-length|Fish weight from length|Snapper, kahawai, kingfish, trout
+moon-phase|Moon phase calculator|Phase and next full
+maramataka-moon|Maramataka night finder|Night of lunar month name
+hunting-meat-yield|Venison yield|Carcass to meat by deer species
+magnetic-declination|Magnetic to true bearing|Declination conversion in NZ
+map-scale|Topo50 map distance|cm on map to km, gradient
+river-crossing|River flow estimate|Width x depth x velocity, go/no-go
+star-darkness|Astronomical darkness times|When it's fully dark for stargazing by town
+# home-diy
+paint-calculator|Paint calculator|Litres by wall, coats, openings
+wallpaper-rolls|Wallpaper roll calculator|Rolls with pattern repeat
+concrete-calculator|Concrete calculator|m3, bags, with waste
+deck-calculator|Deck timber calculator|Boards, joists, screws
+fence-calculator|Fence materials calculator|Posts, rails, palings
+flooring-calculator|Flooring calculator|Packs with waste
+tile-calculator|Tile calculator|Tiles, adhesive, grout
+carpet-calculator|Carpet broadloom calculator|3.66 m roll metres
+gib-calculator|Plasterboard (GIB) sheets|Sheets, screws, compound
+insulation-calculator|Insulation packs and R-value|By area and zone
+roof-area|Roof area and pitch|Pitch degrees, area, sheets
+rainwater-tank|Rainwater collection|Litres by roof and rainfall
+stair-calculator|Stair rise and going|Steps, NZ limits
+retaining-wall|Retaining wall blocks|Posts, boards, consent height check
+gravel-calculator|Gravel, mulch and soil volume|m3 and trailer loads
+paver-calculator|Paver calculator|Pavers, sand, base
+brick-calculator|Brick calculator|Bricks, mortar
+screw-pilot|Metric and imperial timber sizes|Nominal to actual, NZ sizes
+timber-lineal|Timber lineal metres and cost|From m2 or m3 conversion
+curtain-calculator|Curtain fabric|Drops, fullness
+skip-bin|Skip bin size|m3 by waste, cost each
+trailer-load|Trailer load weight|Volume x density vs capacity
+building-cost|House building cost|m2 rate by type, extras
+renovation-budget|Renovation budget with contingency|Items plus contingency plus GST
+building-consent-check|Sleepout/shed setback checker|Consent exemption by size & setback
+# farm-garden
+stock-units|Stock units calculator|SU by class
+stocking-rate|Stocking rate|SU/ha, cows/ha
+pasture-cover|Pasture cover and feed supply|kg DM/ha, days feed
+grazing-rotation|Grazing rotation length|Paddocks, days
+feed-demand|Livestock feed demand|kg DM/day by class
+milk-solids-income|Milk solids income|Payout x production
+lamb-schedule|Lamb and beef carcass value|Weight x yield x schedule
+gestation-calculator|Livestock gestation|Due date by species
+fertiliser-rate|Fertiliser rate calculator|kg nutrients to product kg/ha
+nitrogen-cap|Nitrogen cap check|190 kg N/ha/yr
+electric-fence|Electric fence materials|Wire, posts, insulators, joules
+silage-bales|Hay and silage bales|DM by bale and count
+trough-water|Stock water demand|Litres/day
+effluent-area|Shelterbelt trees|Tree spacing count
+land-area-converter|Acres to hectares|Acres, ha, m2, quarter-acre
+rainfall-volume|Rainfall to litres|mm on area
+tractor-spray|Sprayer calibration|L/ha, tank mix
+seed-rate|Pasture seed rate|kg by area
+vegetable-planting|What to plant this month|By month and climate zone
+frost-dates|Frost date planner|Last/first frost by town estimate, sow back
+compost-ratio|Compost C:N ratio|Mix calculator
+raised-bed|Raised garden bed soil|Litres, bags
+plant-spacing|Plant spacing|Number by grid
+lawn-seed|Lawn seed and fertiliser|kg by area
+chicken-coop|Backyard chickens cost per egg|Eggs, feed, coop size
+# health-fitness
+bmi-calculator|BMI calculator|BMI and category
+calorie-needs|Daily energy needs in kJ|Mifflin-St Jeor and activity
+standard-drinks|NZ standard drinks|10 g alcohol; volume, ABV
+alcohol-guidelines|Low-risk drinking check|Weekly vs advice (15/10)
+alcohol-clearance|Hours to process alcohol|Rough hours, not for driving
+kilojoule-converter|Kilojoules to calories|kJ, kcal
+water-intake|Daily water intake|By weight, activity
+heart-rate-zones|Heart rate zones|Max, zones
+running-pace|Running pace calculator|Pace, time, splits
+race-predictor|Race time predictor|Riegel; parkrun to marathon
+parkrun-age-grade|Lap and split planner|Even/negative splits
+calories-burned|Exercise calories|MET activities
+walking-steps|Steps to kilometres|Stride, kJ
+body-fat|Body fat estimate|US Navy method
+waist-height|Waist to height ratio|Risk band
+one-rep-max|One rep max|Epley, Brzycki & percentages
+protein-needs|Protein needs|g/day by goal
+macro-calculator|Macro split|g from kJ
+sleep-calculator|Sleep cycle calculator|Bedtimes for wake
+pregnancy-due-date|Pregnancy due date|Naegele, trimester, week
+ovulation-calculator|Ovulation and fertile window|From cycle
+caffeine-calculator|Caffeine half-life|mg at bedtime, chart
+sugar-intake|Sugar in teaspoons|g to teaspoons vs WHO
+fat-loss-timeline|Weight goal timeline|Weeks at deficit
+swim-pace|Swim pace and lengths|Lengths for distance, pace per 100
+# food-cooking
+cups-to-grams|Cups to grams converter|NZ 250 ml cup by ingredient
+tablespoon-converter|NZ, Australian and US spoon converter|15 ml vs 20 ml
+us-cup-converter|US recipe converter|US cup 240, sticks, oz
+oven-temperature|Oven temperature converter|C, fan, F, gas mark
+recipe-scaler|Recipe scaler|Servings
+cake-tin|Cake tin size converter|Round/square area ratio
+pavlova-calculator|Pavlova calculator|Egg whites to sugar, serves
+roast-lamb|Roast lamb timer|By weight, doneness
+christmas-ham|Christmas ham and glaze|Size per person, time
+roast-chicken|Roast chicken timer|Time by weight
+turkey-calculator|Turkey size and thaw|kg, thaw days
+hangi-planner|Hāngī planner|Meat, veg, stones, time by people
+bbq-planner|BBQ quantity planner|Sausages, bread etc
+steak-timer|Steak timer|By thickness, doneness
+sausage-sizzle|Sausage sizzle fundraiser|Profit
+party-drinks|Party drinks calculator|Bottles by guests, hrs
+fish-chips-order|Fish and chips order|Scoops by people
+baking-powder|Self-raising flour substitute|Baking powder per cup
+yeast-converter|Yeast converter|Fresh/active/instant
+sourdough-hydration|Sourdough hydration|Baker's percentages
+egg-size|Egg size substitution|NZ sizes 5 to 8
+jam-sugar|Jam sugar and jars|Fruit to sugar, jars
+coffee-ratio|Coffee brew ratio|g to ml
+rice-pasta-portions|Rice and pasta portions|Dry g per person
+food-safety-time|Leftovers and use-by safety|2h/4h rule, fridge days
+# learning-everyday
+ncea-credits|NCEA credits tracker|Credits to certificate, literacy
+ncea-endorsement|NCEA endorsement check|50 at Merit/Excellence
+university-entrance|University Entrance checker|Level 3, 14x3, literacy
+ncea-rank-score|University rank score|Best 80 credits, E4 M3 A2
+gpa-calculator|NZ university GPA|9-point scale grades
+grade-needed|Exam mark needed|Final target
+reading-time|Reading and speaking time|Words to min
+maori-numbers|Te reo Māori numbers|Number to words up to 9999
+maori-dates|Te reo Māori dates|Days, months
+macron-checker|Macron helper|Common place names and words with macrons
+ird-number-check|IRD number checker|Check digit mod 11
+nz-bank-account-check|NZ bank account format checker|Format, bank name, and checksum
+nzbn-check|NZBN checker|GTIN-13 check digit
+nhi-check|NHI number checker|Old and new format check
+phone-number-format|NZ phone number formatter|Local/international and region
+postcode-region|NZ postcode region|First digits to area
+paper-size|Paper size guide|A series mm, count per sheet
+shoe-size|Shoe size converter|NZ/UK/US/EU
+clothing-size|Clothing size converter|NZ, US, UK, EU
+temperature-converter|Temperature converter|C, F, K
+unit-converter|Imperial to metric converter|Length, weight, volume
+data-transfer|Download time on fibre|GB at Mbps
+percentage-calculator|Percentage calculator|3 modes
+password-strength|Password strength checker|Entropy, crack time, on device
+lotto-odds|Lotto odds calculator|6 of 40 divisions, expected cost

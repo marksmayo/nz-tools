@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { byCategory, TOOLS, toolUrl } from '../registry';
+---
+<Base title="All tools A to Z by topic | NZ Tools" description={`The full list of ${TOOLS.length} free New Zealand calculators and tools, grouped by topic.`}>
+  <div class="wrap">
+    <h1>All {TOOLS.length} tools</h1>
+    <div class="index">
+      {byCategory.map((c) => (
+        <section><h2><a href={`/${c.id}/`}>{c.name}</a></h2><ul>{c.tools.map((t) => <li><a href={toolUrl(t)}>{t.title}</a></li>)}</ul></section>
+      ))}
+    </div>
+  </div>
+</Base>

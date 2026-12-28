@@ -1,0 +1,23 @@
+---
+import Search from '../components/Search.astro';
+import Base from '../layouts/Base.astro';
+import { byCategory, TOOLS, toolUrl } from '../registry';
+const popular = ['paye-calculator', 'mortgage-repayment', 'kiwisaver-projection', 'annual-leave-pay', 'working-for-families', 'gst-calculator', 'driving-distance', 'public-holidays', 'ruc-cost', 'standard-drinks']
+  .flatMap((slug) => TOOLS.find((t) => t.slug === slug) ?? []);
+---
+<Base title="NZ Tools: free calculators for New Zealanders" description={`${TOOLS.length} free calculators and tools made for New Zealand: tax, mortgages, KiwiSaver, leave, driving, tramping, baking and more.`}>
+  <section class="hero"><div class="wrap">
+    <h1>{TOOLS.length} tools for life in Aotearoa</h1>
+    <Search />
+  </div></section>
+  <div class="wrap">
+    <h2>Good places to start</h2>
+    <ul class="chips">{popular.map((t) => <li><a href={toolUrl(t)}>{t.title}</a></li>)}</ul>
+    <h2>Browse by topic</h2>
+    <ul class="signs">
+      {byCategory.map((c) => (
+        <li><a href={`/${c.id}/`}><strong>{c.name}</strong><span>{c.blurb}</span><em>{c.tools.length} tools</em></a></li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { byCategory, toolUrl } from '../../registry';
+export const getStaticPaths = () => byCategory.map((c) => ({ params: { category: c.id }, props: { c } }));
+const { c } = Astro.props;
+---
+<Base title={`${c.name}: ${c.tools.length} free NZ calculators | NZ Tools`} description={c.blurb}>
+  <div class="sign"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a></nav><h1>{c.name}</h1><p>{c.blurb}</p></div></div>
+  <div class="wrap">
+    <ul class="cards">{c.tools.map((t) => <li><a href={toolUrl(t)}>{t.title}</a><p>{t.summary}</p></li>)}</ul>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+<div class="search" id="search">
+  <form role="search">
+    <label for="q">What do you need to work out?</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Try mortgage, holiday pay or firewood" />
+  </form>
+  <p role="status"></p>
+  <ul></ul>
+</div>
+<script>
+  import { mountSearch } from '../client/search';
+  mountSearch(document.getElementById('search')!, () => fetch('/search.json').then((r) => r.json()));
+</script>

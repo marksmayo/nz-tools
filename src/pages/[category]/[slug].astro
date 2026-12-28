@@ -1,0 +1,43 @@
+---
+import { SOURCES } from '../../data/sources';
+import Base from '../../layouts/Base.astro';
+import { renderFields } from '../../lib/form';
+import { byCategory, related, toolUrl } from '../../registry';
+export const getStaticPaths = () => byCategory.flatMap((c) => c.tools.map((tool) => ({
+  params: { category: c.id, slug: tool.slug }, props: { tool, categoryName: c.name },
+})));
+const { tool, categoryName } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.title, description: tool.summary,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en-NZ',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'NZD' },
+};
+---
+<Base title={`${tool.title} | NZ Tools`} description={tool.summary} jsonLd={jsonLd}>
+  <div class="sign"><div class="wrap">
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/${tool.category}/`}>{categoryName}</a></nav>
+    <h1>{tool.title}</h1><p>{tool.summary}</p>
+  </div></div>
+  <div class="wrap">
+    <div id="tool" class="tool" data-tool={`${tool.category}/${tool.slug}`}>
+      <form novalidate>
+        <Fragment set:html={renderFields(tool.inputs)} />
+        <div class="actions"><button type="button" data-action="share">Copy link to this result</button><button type="button" data-action="reset">Reset</button><span class="copied" role="status"></span></div>
+      </form>
+      <div class="output" aria-live="polite"><p class="problem" hidden></p><div class="result"></div><noscript>This tool needs JavaScript to work out an answer.</noscript></div>
+    </div>
+    <section class="prose">
+      <h2>How it works</h2>
+      {tool.how.map((p) => <p>{p}</p>)}
+      {tool.sources && <><h2>Sources</h2><ul>{tool.sources.map((id) => <li><a href={SOURCES[id].url}>{SOURCES[id].name}</a> <small>(figures as at {SOURCES[id].asAt})</small></li>)}</ul></>}
+    </section>
+    <section><h2>Related tools</h2><ul class="chips">{related(tool).map((t) => <li><a href={toolUrl(t)}>{t.title}</a></li>)}</ul></section>
+  </div>
+</Base>
+<script>
+  import { mountTool } from '../../client/tool';
+  import type { Tool } from '../../lib/types';
+  const modules = import.meta.glob<{ default: Tool }>('../../tools/*/*.ts');
+  const root = document.getElementById('tool')!;
+  modules[`../../tools/${root.dataset.tool}.ts`]().then((m) => mountTool(root, m.default));
+</script>

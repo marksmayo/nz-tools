@@ -1,0 +1,15 @@
+---
+import { SOURCES } from '../data/sources';
+import { TAX_YEAR } from '../data/rates';
+import Base from '../layouts/Base.astro';
+---
+<Base title="About and sources | NZ Tools" description="How NZ Tools works out its answers, where the official New Zealand figures come from and the date each one applies from.">
+  <div class="wrap prose">
+    <h1>About NZ Tools</h1>
+    <p>Free calculators for the sums New Zealanders actually have to do. They run in your browser: nothing you type is sent or stored.</p>
+    <h2>How current are the figures?</h2>
+    <p>Tax tools use rates for {TAX_YEAR}. Each tool lists its sources and the date the figures apply from. Prices that move often, such as fuel, power and mortgage rates, are starting values for you to replace with your own.</p>
+    <h2>Sources</h2>
+    <ul>{Object.values(SOURCES).map((s) => <li><a href={s.url}>{s.name}</a> <small>({s.asAt})</small></li>)}</ul>
+  </div>
+</Base>
