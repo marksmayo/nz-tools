@@ -36,7 +36,7 @@ export default defineTool({
     const bigger = mine >= area;
     return {
       results: [
-        { label: 'Size comparison', value: `${label} is ${num(bigger ? mine / area : area / mine, 2)} times ${bigger ? 'larger' : 'smaller'}` },
+        { label: 'Size comparison', value: bigger ? `${label} is ${num(mine / area, 2)} times the size` : `The other place is ${num(area / mine, 2)} times the size` },
         { label: 'As a share of the other place', value: `${num((mine / area) * 100, 1)}%` },
         { label, value: `${num(mine)} km²` },
         { label: 'Other place', value: `${name}, ${num(area)} km²` },

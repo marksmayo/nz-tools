@@ -330,11 +330,11 @@ const cases: Cases = {
   'nz-size-comparison': [
     {
       in: { part: 'nz', place: 'uk' },
-      out: { 'Size comparison': 'All of New Zealand is 1.1 times larger', 'As a share of the other place': '110%', Difference: '24,400 km²' }, why: '268,000 / 243,600 = 1.1002; 268,000 - 243,600 = 24,400.',
+      out: { 'Size comparison': 'All of New Zealand is 1.1 times the size', 'As a share of the other place': '110%', Difference: '24,400 km²' }, why: '268,000 / 243,600 = 1.1002; 268,000 - 243,600 = 24,400.',
     },
     {
       in: { part: 'north', place: 'japan' },
-      out: { 'Size comparison': 'North Island is 3.32 times smaller', 'As a share of the other place': '30.1%', 'North Island': '113,700 km²', 'Other place': 'Japan, 378,000 km²' }, why: '378,000 / 113,700 = 3.3245 and 113,700 / 378,000 = 30.08%.',
+      out: { 'Size comparison': 'The other place is 3.32 times the size', 'As a share of the other place': '30.1%', 'North Island': '113,700 km²', 'Other place': 'Japan, 378,000 km²' }, why: '378,000 / 113,700 = 3.3245 and 113,700 / 378,000 = 30.08%.',
     },
   ],
 };
