@@ -97,6 +97,8 @@ export interface Tool<I extends Fields = Fields> {
   /** Phrases a New Zealander would search for. */
   keywords: string[];
   inputs: I;
+  /** Inputs are sensitive (passwords, ID numbers): no link sharing. */
+  sensitive?: boolean;
   /** Plain-English explanation of the method, one paragraph per entry. */
   how: string[];
   sources?: SourceId[];

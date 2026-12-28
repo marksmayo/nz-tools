@@ -22,7 +22,7 @@ const jsonLd = {
     <div id="tool" class="tool" data-tool={`${tool.category}/${tool.slug}`}>
       <form novalidate>
         <Fragment set:html={renderFields(tool.inputs)} />
-        <div class="actions"><button type="button" data-action="share">Copy link to this result</button><button type="button" data-action="reset">Reset</button><span class="copied" role="status"></span></div>
+        <div class="actions">{!tool.sensitive && <button type="button" data-action="share">Copy link to this result</button>}<button type="button" data-action="reset">Reset</button><span class="copied" role="status"></span></div>
       </form>
       <div class="output" aria-live="polite"><p class="problem" hidden></p><div class="result"></div><noscript>This tool needs JavaScript to work out an answer.</noscript></div>
     </div>

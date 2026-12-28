@@ -29,8 +29,11 @@ export function writeForm(form: HTMLFormElement, tool: Tool, raw: Raw) {
 }
 export const defaults = (tool: Tool): Raw =>
   Object.fromEntries(Object.entries(tool.inputs).map(([id, f]) => [id, defaultRaw(f)]));
-/** Query string holding only the values that differ from the defaults. */
-export function shareQuery(tool: Tool, raw: Raw): string {
+/**
+ * Values that differ from the defaults, for the URL fragment. A fragment never leaves the browser,
+ * so pay and personal details do not end up in server logs.
+ */
+export function shareFragment(tool: Tool, raw: Raw): string {
   const base = defaults(tool);
   return new URLSearchParams(Object.entries(raw).filter(([k, v]) => v !== base[k])).toString();
 }
@@ -77,11 +80,9 @@ export function mountTool(root: HTMLElement, tool: Tool) {
       problem.textContent = '';
       result.innerHTML = renderOutput(run.output, Math.max(280, Math.min(result.clientWidth || 640, 760)));
     } else problem.textContent = run.message;
-    const query = shareQuery(tool, raw);
-    history.replaceState(null, '', query ? `?${query}` : location.pathname);
   };
 
-  writeForm(form, tool, { ...defaults(tool), ...Object.fromEntries(new URLSearchParams(location.search)) });
+  writeForm(form, tool, { ...defaults(tool), ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) });
   hover(result);
   form.addEventListener('input', update);
   form.addEventListener('submit', (ev) => ev.preventDefault());
@@ -89,7 +90,8 @@ export function mountTool(root: HTMLElement, tool: Tool) {
     writeForm(form, tool, defaults(tool));
     update();
   });
-  (root.querySelector('[data-action="share"]') as HTMLElement).addEventListener('click', async () => {
+  root.querySelector('[data-action="share"]')?.addEventListener('click', async () => {
+    history.replaceState(null, '', `#${shareFragment(tool, readForm(form, tool))}`);
     try {
       await navigator.clipboard.writeText(location.href);
       status.textContent = 'Link copied';

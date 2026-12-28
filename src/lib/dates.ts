@@ -90,7 +90,7 @@ export function anniversary(region: Region, y: number): string {
     case 'southcanterbury': return nthWeekday(y, 9, 1, 4);
     case 'canterbury': return addDays(nthWeekday(y, 11, 2, 1), 10);
     case 'westcoast': return nearestMonday(ymd(y, 12, 1));
-    case 'chathams': return nearestMonday(ymd(y, 11, 30));
+    default: return nearestMonday(ymd(y, 11, 30)); // Chatham Islands
   }
 }
 export interface Holiday { name: string; actual: string; observed: string }
