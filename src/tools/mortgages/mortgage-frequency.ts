@@ -36,7 +36,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Three ways to pay the same loan',
-        head: ['', 'Each payment', 'Paid a year', 'Total interest', 'Time to clear'],
+        head: ['How you pay', 'Each payment', 'Paid a year', 'Total interest', 'Time to clear'],
         rows: [
           row('Monthly', monthlyPay, 12, monthly),
           row('Half the monthly amount each fortnight', monthlyPay / 2, 26, half),

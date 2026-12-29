@@ -10,5 +10,5 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'line',
   use: { baseURL: 'http://localhost:4321', trace: 'on-first-retry', timezoneId: 'Pacific/Auckland', locale: 'en-NZ' },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'], ...(channel ? { channel } : {}) } }],
-  webServer: { command: 'npx astro preview --port 4321 --ignore-lock', url: 'http://localhost:4321', reuseExistingServer: !process.env.CI },
+  webServer: { command: 'node tests/serve.mjs', url: 'http://localhost:4321', reuseExistingServer: !process.env.CI },
 });

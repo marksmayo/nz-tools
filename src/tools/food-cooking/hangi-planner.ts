@@ -1,4 +1,4 @@
-import { clock, minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { weight } from '../../lib/food-cooking';
 import { num } from '../../lib/format';
 import { defineTool } from '../../lib/types';
@@ -32,9 +32,9 @@ export default defineTool({
         { label: 'Meat to buy', value: weight(meat * people) },
         { label: 'Total food', value: weight(total) },
         { label: 'Stones or irons', value: `${num((total / 1000) * stones, 0)} kg` },
-        { label: 'Light the fire at', value: clock(covered - 30 - heat * 60) },
-        { label: 'Lay the food at', value: clock(covered - 30) },
-        { label: 'Lift the hāngī at', value: clock(lift) },
+        { label: 'Light the fire at', value: clockDay(covered - 30 - heat * 60) },
+        { label: 'Lay the food at', value: clockDay(covered - 30) },
+        { label: 'Lift the hāngī at', value: clockDay(lift) },
       ],
       tables: [{ caption: 'Shopping list', head: ['Food', 'Each', 'Total'], rows: VEG.map(([name, g]) => [name, `${num(g)} g`, weight(g * people)]) }],
       notes: [

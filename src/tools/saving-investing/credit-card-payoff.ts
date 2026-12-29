@@ -27,7 +27,7 @@ export default defineTool({
   run({ balance, rate, pay, minPct, minAmount }) {
     const r = rate / 1200;
     if (pay <= balance * r) {
-      throw new ToolError(`Pay more than ${money(balance * r)} a month. That is just the first month's interest.`);
+      throw new ToolError(`Pay more than ${money(balance * r)} a month. That is just the first month’s interest.`);
     }
     const plan = amortise(balance, r, pay);
     let owing = balance;
@@ -47,7 +47,7 @@ export default defineTool({
         { label: 'Interest you will pay', value: money(plan.interest) },
         { label: 'Total paid', value: money(balance + plan.interest) },
         { label: 'Paying only the minimum takes', value: never ? 'More than 100 years' : span(month) },
-        { label: 'Interest on minimum payments', value: never ? 'Keeps growing' : money(interest) },
+        { label: 'Interest on minimum payments', value: !never ? money(interest) : owing > balance ? 'Keeps growing' : `More than ${money(interest, 0)}` },
       ],
     };
   },

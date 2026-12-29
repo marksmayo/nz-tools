@@ -29,8 +29,9 @@ export default defineTool({
     const saved = (k: number) => interestOver(loan, current / 1200, years * 12, k) - interestOver(loan, offer / 1200, years * 12, k);
     const months = Array.from({ length: horizon * 12 }, (_, i) => i + 1);
     const even = months.find((k) => saved(k) >= upfront);
-    const breakEven = upfront <= 0 ? 'Straight away' : even === undefined ? `Not within ${horizon * 12} months` : duration(even);
     const net = saved(horizon * 12) - upfront;
+    const lost = months.find((k) => saved(k) < upfront);
+    const breakEven = upfront <= 0 ? (net < 0 ? `Ahead at first, worse off after ${duration(lost!)}` : 'Straight away') : even === undefined ? `Not within ${horizon * 12} months` : duration(even);
     return {
       results: [
         { label: 'After the period you are', value: `${money(Math.abs(net), 0)} ${net >= 0 ? 'better off' : 'worse off'}` },

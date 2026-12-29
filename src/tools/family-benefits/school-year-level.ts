@@ -10,7 +10,7 @@ export default defineTool({
   summary: 'Find the year level your child will be in for any calendar year, and when they reach Year 9 and finish Year 13.',
   keywords: ['what year will my child be in nz', 'school year level calculator nz', 'year level by age nz', 'year 0 or year 1'],
   inputs: {
-    birth: { type: 'date', label: "Child's birth date", default: '2018-08-20' },
+    birth: { type: 'date', label: "Child’s birth date", default: '2018-08-20' },
     target: { type: 'number', label: 'School year to check', default: 2027, min: 1960, max: 2060, integer: true },
     cutoff: { type: 'select', label: 'Turning 5 by this date counts as Year 1', options: CUTOFF, default: '03-31', help: 'An estimate to check with the school. Later starters are usually Year 0 and move to Year 1 the next January.' },
   },

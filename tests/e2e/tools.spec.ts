@@ -39,6 +39,7 @@ for (const file of readdirSync(dir).sort()) {
             for (const [label, value] of Object.entries(c.out!)) {
               await expect(page.locator(`.result [data-result="${label.replace(/"/g, '\\"')}"] dd`)).toHaveText(value);
             }
+            if (c.note !== undefined) await expect(page.locator('.result')).toContainText(c.note);
           }
         }
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

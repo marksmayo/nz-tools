@@ -9,8 +9,8 @@ const next = (income: number) => Math.min(income, ACC_NEXT.maxEarnings) * ACC_NE
 export default defineTool({
   slug: 'acc-earners-levy',
   category: 'tax-pay',
-  title: "ACC earners' levy calculator",
-  summary: "Work out the ACC earners' levy taken from your pay this tax year, the maximum, and what it changes to from April 2027.",
+  title: 'ACC earners’ levy calculator',
+  summary: 'Work out the ACC earners’ levy taken from your pay this tax year, the maximum, and what it changes to from April 2027.',
   keywords: ['acc levy calculator', 'acc earners levy rate 2026', 'acc levy 2027', 'maximum acc levy nz'],
   inputs: {
     income: { type: 'number', label: 'Earnings before tax', default: 75_000, min: 1, max: 10_000_000, prefix: '$', suffix: 'a year', help: 'Wages or salary. Interest, dividends and rent are not levied.' },

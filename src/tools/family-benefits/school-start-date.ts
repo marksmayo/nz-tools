@@ -9,7 +9,7 @@ export default defineTool({
   summary: 'Find the first day your child can start school after turning five, and the sixth birthday when they must be enrolled.',
   keywords: ['when can my child start school nz', 'school starting age nz', 'start school at 5', 'cohort entry nz school'],
   inputs: {
-    birth: { type: 'date', label: "Child's birth date", default: '2022-03-12' },
+    birth: { type: 'date', label: "Child’s birth date", default: '2022-03-12' },
     cohort: { type: 'checkbox', label: 'The school starts children in groups', default: false, help: 'Called cohort entry. Ask the school or check its website.' },
     entry: { type: 'date', label: 'Group start date you want', default: '2027-05-03', help: 'The Ministry of Education sets two dates a term. Use one from the school.', showIf: { field: 'cohort', in: ['true'] } },
   },
@@ -21,6 +21,7 @@ export default defineTool({
   run({ birth, cohort, entry }) {
     const five = addMonths(birth, 60);
     if (cohort && entry < five) throw new ToolError('That start date is before the fifth birthday. Choose a later group date.');
+    if (cohort && entry > addMonths(birth, 72)) throw new ToolError('That start date is after the sixth birthday, when your child must already be enrolled. Choose an earlier group date.');
     const next = isWeekend(five) ? addDays(five, weekday(five) === 6 ? 2 : 1) : five;
     const start = cohort ? entry : next;
     const a = age(birth, start);

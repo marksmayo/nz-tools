@@ -1,4 +1,4 @@
-import { futureValue } from '../../lib/finance';
+import { futureValue, perPeriod } from '../../lib/finance';
 import { money, num } from '../../lib/format';
 import { dollars, percent, whole, yearLabels } from '../../lib/saving-investing';
 import { defineTool } from '../../lib/types';
@@ -19,7 +19,7 @@ export default defineTool({
     years: whole('Time', 20, { min: 1, max: 50, suffix: 'years' }),
   },
   how: [
-    'The same amount is invested every week and grows at the return you enter, added weekly.',
+    'The same amount is invested every week and grows at the yearly return you enter.',
     'The chance is for the top prize: 1 in 3,838,380 per line for Lotto First Division, or 1 in 53,737,320 with Powerball since the change to 14 Powerballs in September 2026. We assume 70 cents a line, or $1.50 with Powerball.',
     'Smaller prizes are left out, so this is not the full value of a ticket. Bonus Bonds, the old savings and prize scheme, stopped taking new money in 2020.',
     'If gambling is a worry, call the Gambling Helpline on 0800 654 655, any time.',
@@ -27,7 +27,7 @@ export default defineTool({
   sources: ['lotto-odds'],
   run({ spend, game, growth, years }) {
     const { price, odds } = GAMES[game];
-    const r = growth / 5200;
+    const r = perPeriod(growth, 52);
     const labels = yearLabels(years);
     const value = labels.map((_, y) => futureValue(0, spend, r, y * 52));
     const spent = labels.map((_, y) => spend * 52 * y);

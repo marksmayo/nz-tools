@@ -1,0 +1,87 @@
+---
+/**
+ * Loads the code for one tool. Each topic has its own script, so a page fetches a list of 25 tools
+ * and not all 500. import.meta.glob only takes literal paths, which is why every topic is spelled out.
+ */
+const { category } = Astro.props;
+---
+{category === 'tax-pay' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/tax-pay/*.ts'));
+</script>}
+{category === 'kiwisaver-retirement' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/kiwisaver-retirement/*.ts'));
+</script>}
+{category === 'mortgages' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/mortgages/*.ts'));
+</script>}
+{category === 'property' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/property/*.ts'));
+</script>}
+{category === 'renting' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/renting/*.ts'));
+</script>}
+{category === 'family-benefits' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/family-benefits/*.ts'));
+</script>}
+{category === 'work-leave' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/work-leave/*.ts'));
+</script>}
+{category === 'business' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/business/*.ts'));
+</script>}
+{category === 'saving-investing' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/saving-investing/*.ts'));
+</script>}
+{category === 'household-budget' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/household-budget/*.ts'));
+</script>}
+{category === 'energy' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/energy/*.ts'));
+</script>}
+{category === 'driving' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/driving/*.ts'));
+</script>}
+{category === 'travel-distance' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/travel-distance/*.ts'));
+</script>}
+{category === 'dates-time' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/dates-time/*.ts'));
+</script>}
+{category === 'outdoors' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/outdoors/*.ts'));
+</script>}
+{category === 'home-diy' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/home-diy/*.ts'));
+</script>}
+{category === 'farm-garden' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/farm-garden/*.ts'));
+</script>}
+{category === 'health-fitness' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/health-fitness/*.ts'));
+</script>}
+{category === 'food-cooking' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/food-cooking/*.ts'));
+</script>}
+{category === 'learning-everyday' && <script>
+  import { start } from '../client/start';
+  start(import.meta.glob('../tools/learning-everyday/*.ts'));
+</script>}

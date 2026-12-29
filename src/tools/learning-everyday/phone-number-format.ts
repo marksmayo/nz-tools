@@ -3,7 +3,7 @@ import { defineTool, ToolError } from '../../lib/types';
 const AREA: Record<string, string> = {
   3: 'South Island and Chatham Islands',
   4: 'Wellington, Hutt Valley, Porirua and Kāpiti Coast',
-  6: "Taranaki, Whanganui, Manawatū, Hawke's Bay, Gisborne, Wairarapa and Ōtaki",
+  6: "Taranaki, Whanganui, Manawatū, Hawke’s Bay, Gisborne, Wairarapa and Ōtaki",
   7: 'Waikato, Bay of Plenty, Taupō and Coromandel',
   9: 'Auckland and Northland',
 };
@@ -27,7 +27,7 @@ export default defineTool({
     'The network is the one the prefix was first given to. People can keep their number when they switch, so it may be with another company now. This checks the pattern only, not whether the number is connected.',
   ],
   run({ phone }) {
-    const raw = phone.replace(/[^\d+]/g, '');
+    const raw = phone.replace(/\s*(?:extension|extn?|x)\.?\s*\d+\s*$/i, '').replace(/[^\d+]/g, '');
     const n = raw.replace(/^(\+64|0064|64(?=\d{8}))0?|^0/, '');
     const free = /^(800|508|900)(\d{5,7})$/.exec(n);
     if (free) {

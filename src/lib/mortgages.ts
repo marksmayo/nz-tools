@@ -30,7 +30,7 @@ export const interestOver = (loan: number, r: number, n: number, k: number) => {
 /** Pay a loan off at a payment the visitor chose, refusing payments that take over 100 years. */
 export function clearLoan(loan: number, r: number, pay: number, perYear: number) {
   if (periodsToRepay(loan, r, pay) > 100 * perYear) {
-    throw new ToolError(`A repayment of ${money(pay)} would not clear this loan within 100 years. The first period's interest is ${money(loan * r)}, so enter a larger repayment.`);
+    throw new ToolError(`A repayment of ${money(pay)} would not clear this loan within 100 years. The first period’s interest is ${money(loan * r)}, so enter a larger repayment.`);
   }
   return amortise(loan, r, pay);
 }

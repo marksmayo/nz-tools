@@ -41,7 +41,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Before and after, per year',
-        head: ['', 'Now', 'After the rise'],
+        head: ['Item', 'Now', 'After the rise'],
         rows: [
           ['Pay before tax', money(a.gross), money(b.gross)],
           ['Income tax and ACC', money(a.tax + a.acc), money(b.tax + b.acc)],

@@ -21,8 +21,8 @@ const cases: Cases = {
     },
     {
       in: { main: "150000", second: "60000", period: "annual", kiwisaver: "3.0", loan: "false" },
-      out: { "Secondary tax code": "SA", "Take-home a year": "$34,683.78", "Flat tax rate before ACC": "39%", "Income tax overpaid in the year": "$1,800.00" },
-      why: "Total 210,000 is over 180,000, so SA at 39% = 23,400. ACC only on 156,641 - 150,000 = 6,641 x 1.75% = 116.22. KiwiSaver 1,800. Real tax 9,900 + 11,700 = 21,600, so 1,800 over.",
+      out: { "Secondary tax code": "SA", "Take-home a year": "$33,750.00", "Flat tax rate before ACC": "39%", "Income tax overpaid in the year": "$1,800.00" },
+      why: "Total 210,000 is over 180,000, so SA at 39% = 23,400. The levy cap does not apply to secondary income, so ACC is 60,000 x 1.75% = 1,050. KiwiSaver 1,800. Real tax 9,900 + 11,700 = 21,600, so 1,800 over.",
     },
   ],
   'hourly-to-salary': [
@@ -94,6 +94,16 @@ const cases: Cases = {
       out: { "Rate including ACC": "33%", "Lump sum in the hand": "$13,400.00" },
       why: "5,600 x 26 + 20,000 = 165,600, over the 156,641 levy cap, so 33% with no ACC.",
     },
+    {
+      in: { kind: "retirement", amount: "40000", pay: "1500", period: "weekly", kiwisaver: "3.5", loan: "false" },
+      out: { "Lump sum in the hand": "$25,400.00", "Rate including ACC": "33%", "KiwiSaver from the lump sum": "$1,400.00" },
+      why: "78,000 + 40,000 = 118,000, taxed at 33%. A retirement payment has no ACC levy but does have KiwiSaver: 40,000 - 13,200 - 1,400.",
+    },
+    {
+      in: { kind: "bonus", amount: "500", pay: "300", period: "weekly", kiwisaver: "0.0", loan: "true" },
+      out: { "Student loan from the lump sum": "$40.32" },
+      why: "The weekly threshold is 464, so (300 + 500 - 464) x 12% = 40.32.",
+    },
   ],
   'marginal-tax-rate': [
     {
@@ -114,17 +124,17 @@ const cases: Cases = {
   ],
   'tax-code-finder': [
     {
-      in: { kind: "main", income: "60000", support: "false", resident: "true", loan: "false" },
+      in: { kind: "main", income: "60000", support: "none", resident: "true", loan: "false" },
       out: { "Your tax code": "ME" },
       why: "Income is between 24,000 and 70,000, a tax resident and no family or benefit support, so the independent earner credit applies: ME.",
     },
     {
-      in: { kind: "main", income: "60000", support: "true", resident: "true", loan: "true" },
+      in: { kind: "main", income: "60000", support: "wff", resident: "true", loan: "true" },
       out: { "Your tax code": "M SL", "How this pay is taxed": "Through the tax brackets" },
       why: "Working for Families rules out ME, so M, with SL for the loan.",
     },
     {
-      in: { kind: "main", income: "60000", support: "false", resident: "false", loan: "false" },
+      in: { kind: "main", income: "60000", support: "none", resident: "false", loan: "false" },
       out: { "Your tax code": "M" },
       why: "Not a tax resident, so no independent earner credit: M.",
     },
@@ -137,6 +147,21 @@ const cases: Cases = {
       in: { kind: "contract", income: "90000" },
       out: { "Your tax code": "WT" },
       why: "Schedular (contract) payments use WT.",
+    },
+    {
+      in: { kind: "main", income: "35000", support: "benefit", loan: "false" },
+      out: { "Your tax code": "S", "How this pay is taxed": "17.5% of every dollar, plus the ACC levy" },
+      why: "The benefit is always taxed on M, so the job needs the secondary code for 15,601 to 53,500: S.",
+    },
+    {
+      in: { kind: "main", income: "53663", support: "superMore", loan: "false" },
+      out: { "Your tax code": "SH" },
+      why: "NZ Super of 33,663 is bigger than wages of 20,000, so it takes M and the wages are SH (53,501 to 78,100). Same answer as the working while on NZ Super tool.",
+    },
+    {
+      in: { kind: "main", income: "60000", support: "superLess", loan: "false" },
+      out: { "Your tax code": "M" },
+      why: "The job is the bigger income, so it takes M. NZ Super rules out ME.",
     },
   ],
   'tax-refund-estimator': [
@@ -360,6 +385,11 @@ const cases: Cases = {
       in: { gross: "5000", period: "monthly", code: "ME", paye: "895.88", kiwisaver: "0.0", ks: "0", loan: "true", sl: "100" },
       out: { "Check result": "1 line to query", "Expected PAYE": "$895.88", "Expected student loan": "$358.72" },
       why: "60,000 a year: 10,220.50 + 1,050 - 520 credit = 10,750.50, or 895.88 a month. Loan 35,872 x 12% / 12 = 358.72, not 100.",
+    },
+    {
+      in: { gross: "20000", period: "monthly", code: "SA", paye: "8150", kiwisaver: "0.0", ks: "0", loan: "false" },
+      out: { "Check result": "Looks right", "Expected PAYE": "$8,150.00" },
+      why: "39% + 1.75% of 20,000. The levy cap does not apply to secondary income.",
     },
   ],
   'total-remuneration': [

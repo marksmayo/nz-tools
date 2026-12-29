@@ -17,15 +17,17 @@ export default defineTool({
   },
   how: [
     'This is a calculation, not a measurement. It takes the height of the midday sun on the 21st of the month and applies a published clear-sky formula (Madronich, 2007): 12.5 x cos(sun angle from overhead)^2.42 x (ozone / 300)^-1.23.',
-    'It leaves out cloud, altitude, reflection from snow and water, and the Sun being about 3% closer in January. Measured peaks can be a point or two either side.',
+    'It leaves out cloud, altitude, reflection from snow and water, and the Sun being about 3% closer in January. Measured peaks can be a point or two either side. The level goes by the nearest whole number, the way forecasts show it.',
   ],
   sources: ['niwa'],
   run({ town: id, month, ozone }) {
     const place = town(id);
     const uv = MONTHS.map((_, i) => 12.5 * Math.sin((noonElevation(ymd(2026, i + 1, 21), place.lat) * Math.PI) / 180) ** 2.42 * (ozone / 300) ** -1.23);
+    // The index is reported as a whole number, so 10.6 is 11 and extreme.
     const value = uv[Number(month.slice(1)) - 1];
-    const level = value >= 11 ? 'Extreme' : value >= 8 ? 'Very high' : value >= 6 ? 'High' : value >= 3 ? 'Moderate' : 'Low';
-    const need = MONTHS.filter((_, i) => uv[i] >= 3);
+    const whole = Math.round(value);
+    const level = whole >= 11 ? 'Extreme' : whole >= 8 ? 'Very high' : whole >= 6 ? 'High' : whole >= 3 ? 'Moderate' : 'Low';
+    const need = MONTHS.filter((_, i) => Math.round(uv[i]) >= 3);
     return {
       results: [
         { label: 'Clear-sky peak UV index', value: fixed(value, 1) },

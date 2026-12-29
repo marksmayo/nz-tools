@@ -39,7 +39,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Yearly breakdown',
-        head: ['', 'First', 'Second', 'Household'],
+        head: ['Item', 'First', 'Second', 'Household'],
         rows: [
           row('Pay before tax', 'gross'), row('Income tax', 'tax'), row('ACC levy', 'acc'), row('KiwiSaver', 'kiwisaver'),
           row('Student loan', 'studentLoan'), row('Take-home pay', 'net'),

@@ -1,12 +1,15 @@
 ---
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
+import { describe } from '../../lib/seo';
 import { byCategory, byGroup, toolUrl } from '../../registry';
 export const getStaticPaths = () => byCategory.map((c) => ({ params: { category: c.id }, props: { c } }));
 const { c } = Astro.props;
 const group = byGroup.find((g) => g.ids.includes(c.id))!;
 ---
-<Base title={`${c.name}: ${c.tools.length} free NZ calculators | NZ Tools`} description={c.blurb}>
+<Base title={`${c.name}: ${c.tools.length} free calculators | NZ Tools`} description={describe(`${c.blurb} ${c.tools.length} free calculators and tools for New Zealand.`)} name={c.name}
+  trail={[{ name: c.name, path: `/${c.id}/` }]}
+  schema={{ '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList', numberOfItems: c.tools.length, itemListElement: c.tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: new URL(toolUrl(t), Astro.site).href })) } }}>
   <div class="head"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
     <h1>{c.name}</h1><p>{c.blurb}</p>

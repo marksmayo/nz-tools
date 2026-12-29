@@ -18,11 +18,13 @@ const chart = (c: Chart, width: number) => {
 /** Turn a tool's output into HTML. All text is escaped. */
 export function renderOutput(o: Output, width = 640): string {
   const [main, ...rest] = o.results;
-  const row = (r: { label: string; value: string }) =>
-    `<div data-result="${e(r.label)}"><dt>${e(r.label)}</dt><dd>${e(r.value)}</dd></div>`;
+  const row = (r: { label: string; value: string }, cls = '') =>
+    `<div data-result="${e(r.label)}"><dt>${e(r.label)}</dt><dd${cls}>${e(r.value)}</dd></div>`;
+  // A paragraph of text is an answer too, but not one to set in huge bold type.
+  const long = main.value.length > 60 || main.value.includes('\n') ? ' class="long"' : '';
   return [
-    `<dl class="headline">${row(main)}</dl>`,
-    rest.length ? `<dl class="results">${rest.map(row).join('')}</dl>` : '',
+    `<dl class="headline">${row(main, long)}</dl>`,
+    rest.length ? `<dl class="results">${rest.map((r) => row(r)).join('')}</dl>` : '',
     ...(o.charts ?? []).map((c) => chart(c, width)),
     ...(o.tables ?? []).map(table),
     o.notes?.length ? `<ul class="notes">${o.notes.map((n) => `<li>${e(n)}</li>`).join('')}</ul>` : '',

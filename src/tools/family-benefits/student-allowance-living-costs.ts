@@ -22,7 +22,7 @@ export default defineTool({
   },
   how: [
     'Weekly costs are taken from weekly money coming in. The loan figure is the StudyLink payment multiplied by the weeks of study, if you borrow it.',
-    'Payments usually stop over the summer break and rent usually does not. Student Allowance depends on your age, parents\' income and living situation, and it can drop if you earn too much, so check with StudyLink.',
+    'Payments usually stop over the summer break and rent usually does not. Student Allowance depends on your age, parents’ income and living situation, and it can drop if you earn too much, so check with StudyLink.',
   ],
   sources: ['govt'],
   run({ support, borrowed, job, family, rent, food, bills, travel, fun, weeks }) {

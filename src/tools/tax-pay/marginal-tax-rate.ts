@@ -16,7 +16,7 @@ export default defineTool({
   },
   how: [
     'Each slice of income is taxed at its own rate. Moving into a higher bracket only changes the tax on the dollars above that line, so a pay rise never lowers your take-home pay.',
-    "The next-dollar rate with levies adds the 1.75% ACC earners' levy on earnings under $156,641, and 12% for a student loan on earnings over $24,128.",
+    "The next-dollar rate with levies adds the 1.75% ACC earners’ levy on earnings under $156,641, and 12% for a student loan on earnings over $24,128.",
     'Working for Families, the independent earner tax credit and other support can shrink as you earn more. That is not included here.',
   ],
   sources: ['ird-tax-rates', 'ird-acc', 'ird-student-loan'],

@@ -1,4 +1,4 @@
-import { nzToUtc, zoneTime } from '../../lib/dates-time';
+import { nzToUtc, zoneTime } from '../../lib/zones';
 import { clock, minutes, shortDate } from '../../lib/dates';
 import { hm, num } from '../../lib/format';
 import { distanceKm } from '../../lib/geo';

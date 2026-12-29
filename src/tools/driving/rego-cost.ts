@@ -1,6 +1,7 @@
 import { money, pct } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
+/** source: nzta-rego */
 const FEES = { petrol: [51.85, 95.06, 181.45], other: [68.69, 128.74, 248.83] } as const;
 
 export default defineTool({
@@ -10,7 +11,7 @@ export default defineTool({
   summary: 'Compare paying your vehicle licence (rego) for 3, 6 or 12 months at a time and see what short terms cost over a year.',
   keywords: ['rego cost nz', 'car rego 3 months vs 12 months', 'vehicle licence fee nz 2026'],
   inputs: {
-    vehicle: { type: 'select', label: 'Vehicle', default: 'petrol', options: { petrol: 'Petrol car', other: 'Diesel or electric car', custom: 'Enter my own fees' }, help: 'Car fees are those reported for licences from 1 July 2026. We could not confirm them with NZTA directly, so check yours.' },
+    vehicle: { type: 'select', label: 'Vehicle', default: 'petrol', options: { petrol: 'Petrol car', other: 'Diesel or electric car', custom: 'Enter my own fees' }, help: 'Car fees are the NZTA fees for licences from 1 July 2026, paid online.' },
     three: { type: 'number', label: '3 month fee', default: 51.85, min: 0.01, max: 5000, prefix: '$', showIf: { field: 'vehicle', in: ['custom'] } },
     six: { type: 'number', label: '6 month fee', default: 95.06, min: 0.01, max: 5000, prefix: '$', showIf: { field: 'vehicle', in: ['custom'] } },
     twelve: { type: 'number', label: '12 month fee', default: 181.45, min: 0.01, max: 5000, prefix: '$', showIf: { field: 'vehicle', in: ['custom'] } },

@@ -32,8 +32,9 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Weekly rent by room', head: ['Room', 'Size', 'People', 'Room pays', 'Each person pays'],
-        rows: rows.map((r, i) => [r.name, `${num(r.values[0])} m²`, num(r.values[1]), money(pays[i]), money(pays[i] / Math.max(1, r.values[1]))]),
+        rows: rows.map((r, i) => [r.name, `${num(r.values[0])} m²`, num(r.values[1]), money(pays[i]), r.values[1] === 0 ? 'Nobody' : money(pays[i] / r.values[1])]),
       }],
+      notes: rows.some((r) => r.values[1] === 0) ? ['A room with nobody in it still has rent to pay. Agree how to share it, or leave the room out and count it as shared space.'] : [],
     };
   },
 });

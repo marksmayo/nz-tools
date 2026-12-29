@@ -18,15 +18,15 @@ export default defineTool({
     appetite: { type: 'select', label: 'Appetite', options: APPETITE, default: 'normal' },
   },
   how: [
-    'A child counts as half an adult. For each adult meat eater the plan allows two sausages plus one 150 g steak, chop or patty. Everyone gets two slices of bread or one bun, 200 g of salad and 40 ml of sauce. Vegetarians get two meat-free portions.',
+    'A child counts as half an adult. For each adult meat eater the plan allows two sausages plus one 150 g steak, chop or patty. Everyone gets two slices of bread or one bun, 200 g of salad and 40 ml of sauce. Vegetarians get two meat-free portions, and are counted as adults first.',
     'The amounts are rules of thumb, scaled by the appetite you choose and rounded up. Cook sausages, patties and chicken until they reach 75°C and no pink is left, and use clean plates for cooked meat.',
   ],
   sources: ['mpi'],
   run({ adults, kids, vegetarian, appetite }) {
     const f = FACTOR[appetite];
     const serves = adults + kids / 2;
-    // Vegetarians are taken from the adult-equivalent count in proportion.
-    const veg = serves * Math.min(1, vegetarian / (adults + kids));
+    // Vegetarians count as adults first, so nobody goes short. Any beyond the number of adults must be kids.
+    const veg = Math.min(vegetarian, adults) + Math.min(kids, Math.max(0, vegetarian - adults)) / 2;
     const meat = serves - veg;
     const up = (n: number) => num(Math.ceil(Number((n * f).toFixed(6))));
     return {

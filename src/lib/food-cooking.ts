@@ -19,13 +19,16 @@ export const INGREDIENT_NAMES = Object.fromEntries(
   Object.entries(INGREDIENTS).map(([k, [name]]) => [k, name]),
 ) as Record<Ingredient, string>;
 
-/** 1.27 -> "1 1/4": the nearest quarter, for cup and spoon measures. */
-export function quarters(n: number): string {
-  const q = Math.round(n * 4);
-  const whole = Math.floor(q / 4);
-  const part = ['', '1/4', '1/2', '3/4'][q % 4];
+const EIGHTHS = ['', '1/8', '1/4', '3/8', '1/2', '5/8', '3/4', '7/8'];
+/** 1.27 -> "1 1/4": the nearest quarter, or nearest 1/parts for finer measures. */
+export function quarters(n: number, parts: 4 | 8 = 4): string {
+  const q = Math.round(n * parts);
+  const whole = Math.floor(q / parts);
+  const part = EIGHTHS[(q % parts) * (8 / parts)];
   return part === '' ? num(whole) : whole === 0 ? part : `${num(whole)} ${part}`;
 }
+/** Teaspoons to the nearest quarter, or eighth. Never "0 tsp". */
+export const teaspoons = (n: number, parts: 4 | 8 = 4) => (n * parts < 0.5 ? 'A pinch' : `${quarters(n, parts)} tsp`);
 /** Weight for shopping lists: "850 g" or "1.25 kg". */
 export const weight = (g: number) => (g < 1000 ? `${num(g, 0)} g` : `${num(g / 1000)} kg`);
 /** Celsius to Fahrenheit. */

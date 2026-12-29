@@ -24,9 +24,11 @@ export default defineTool({
   sources: ['doc', 'msc'],
   run({ width, depth, deepest, float, seconds, thigh, signs }) {
     const speed = float / seconds;
-    const force = deepest * speed;
+    // The deepest part cannot be shallower than the average, so go by the worse of the two.
+    const worst = Math.max(depth, deepest);
+    const force = worst * speed;
     const reasons = [
-      deepest >= thigh && 'It is thigh deep or more on the shortest person.',
+      worst >= thigh && 'It is thigh deep or more on the shortest person.',
       speed > 1 && 'It is flowing faster than a slow walk.',
       force > 0.5 && 'The mix of depth and speed is strong enough to knock people over.',
       signs.length > 0 && 'You ticked at least one warning sign.',

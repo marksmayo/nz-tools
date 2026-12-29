@@ -45,7 +45,7 @@ export default defineTool({
         { label: 'Demolition, fees, GST and rising costs', value: money(total - building, 0) },
         { label: 'Total per m² of house', value: money(total / floor, 0) },
       ],
-      tables: [{ caption: 'How it adds up', head: ['', 'Cost'], rows: rows.map(([name, v]) => [name, money(v, 0)]) }],
+      tables: [{ caption: 'How it adds up', head: ['Part', 'Cost'], rows: rows.map(([name, v]) => [name, money(v, 0)]) }],
       notes: ['The suggestion is rounded up to the next $1,000.'],
     };
   },

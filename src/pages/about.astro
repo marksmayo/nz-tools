@@ -2,13 +2,14 @@
 import { SOURCES } from '../data/sources';
 import { TAX_YEAR } from '../data/rates';
 import Base from '../layouts/Base.astro';
+import { byPublisher } from '../lib/seo';
 ---
-<Base title="About and sources | NZ Tools" description="How NZ Tools works out its answers, where the official New Zealand figures come from and the date each one applies from.">
+<Base trail={[{ name: 'About', path: '/about/' }]} schema={{ '@type': 'AboutPage', about: { '@id': `${Astro.site!.href}#publisher` } }} title="About NZ Tools: how it works and our sources" description="How NZ Tools works out its answers, where the official New Zealand figures come from and the date each one applies from.">
   <div class="head"><div class="wrap"><h1>About NZ Tools</h1><p>Free calculators for the sums New Zealanders actually have to do. They run in your browser: nothing you type is sent or stored.</p></div></div>
   <div class="wrap about">
     <h2>How current are the figures?</h2>
     <p>Tax tools use rates for {TAX_YEAR}. Each tool lists its sources and the date the figures apply from. Prices that move often, such as fuel, power and mortgage rates, are starting values for you to replace with your own.</p>
     <h2>Sources</h2>
-    <ul class="sources">{Object.values(SOURCES).map((s) => <li><a href={s.url}>{s.name}</a><small>{s.asAt}</small></li>)}</ul>
+    {byPublisher(Object.values(SOURCES)).map((g) => <section><h3>{g.publisher}</h3><ul class="sources">{g.sources.map((s) => <li><a href={s.url}>{s.name}</a><small>{s.asAt}</small></li>)}</ul></section>)}
   </div>
 </Base>

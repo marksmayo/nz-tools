@@ -30,7 +30,7 @@ export default defineTool({
         { label: 'Extra crash energy', value: `${num(((fast / slow) ** 2 - 1) * 100, 0)}%` },
         { label: 'Saved per 10 km', value: `${num((saved / km) * 600, 0)} seconds` },
       ],
-      notes: ['Going faster than your car\'s average rarely lifts the average by as much, because you meet the same traffic and corners. Stay within the limit.'],
+      notes: ['Going faster than your car’s average rarely lifts the average by as much, because you meet the same traffic and corners. Stay within the limit.'],
     };
   },
 });

@@ -14,7 +14,7 @@ export default defineTool({
     region: { type: 'select', label: 'Region', options: REGION_OPTIONS, default: 'auckland' },
   },
   how: [
-    'When Christmas Day, Boxing Day, New Year\'s Day, 2 January, Waitangi Day or ANZAC Day falls on a weekend, people who do not normally work that day get the holiday on the following Monday or Tuesday. People who do normally work the weekend day keep the actual date.',
+    'When Christmas Day, Boxing Day, New Year’s Day, 2 January, Waitangi Day or ANZAC Day falls on a weekend, people who do not normally work that day get the holiday on the following Monday or Tuesday. People who do normally work the weekend day keep the actual date.',
     'Years are limited to 2022 to 2035 because Matariki dates are set in law up to 2035. Regional days follow the usual national list, but some towns and workplaces keep a different day.',
   ],
   sources: ['public-holidays'],

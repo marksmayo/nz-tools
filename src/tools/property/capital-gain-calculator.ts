@@ -26,6 +26,7 @@ export default defineTool({
   run({ paid, bought, improvements, value, sold, inflation }) {
     if (sold < addMonths(bought, 12)) throw new ToolError('Choose dates at least a year apart to work out yearly growth.');
     const years = diffDays(bought, sold) / 365.25;
+    if (years > 100) throw new ToolError('Choose dates no more than 100 years apart.');
     const cost = paid + improvements;
     const yearly = annualGrowth(cost, value, years);
     const inflated = grow(cost, inflation, years);

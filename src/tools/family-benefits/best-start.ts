@@ -11,7 +11,7 @@ export default defineTool({
   summary: 'Estimate your weekly Best Start payment by birth date and income, and what is left to come before your child turns three.',
   keywords: ['best start payment nz', 'best start calculator', 'baby payment ird', 'best start income test 2026'],
   inputs: {
-    birth: { type: 'date', label: "Child's birth date or due date", default: '2026-09-01' },
+    birth: { type: 'date', label: "Child’s birth date or due date", default: '2026-09-01' },
     today: { type: 'date', label: 'Work it out from', default: 'today' },
     income: { type: 'number', label: 'Family income before tax', default: 85_000, min: 0, max: 5_000_000, prefix: '$', suffix: 'a year' },
     leaveWeeks: { type: 'number', label: 'Weeks of paid parental leave still to come', default: 0, min: 0, max: 26, integer: true, suffix: 'weeks', help: 'Best Start is not paid for weeks when you get paid parental leave.' },

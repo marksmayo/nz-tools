@@ -38,7 +38,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Check: from gross back to net',
-        head: per === 1 ? ['', 'Year'] : ['', 'Year', `Per ${name}`],
+        head: per === 1 ? ['Item', 'Year'] : ['Item', 'Year', `Per ${name}`],
         rows: rows.map(([label, v]) => (per === 1 ? [label, money(v)] : [label, money(v), money(v / per)])),
       }],
     };

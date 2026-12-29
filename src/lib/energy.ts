@@ -24,7 +24,7 @@ export const SUN = {
 } as const;
 export const SUN_OPTIONS = {
   northland: 'Northland', auckland: 'Auckland', waikato: 'Waikato', bayofplenty: 'Bay of Plenty',
-  hawkesbay: "Hawke's Bay", wellington: 'Wellington', nelson: 'Nelson and Marlborough', canterbury: 'Canterbury',
+  hawkesbay: "Hawke’s Bay", wellington: 'Wellington', nelson: 'Nelson and Marlborough', canterbury: 'Canterbury',
   otago: 'Otago', southland: 'Southland',
 } as const;
 

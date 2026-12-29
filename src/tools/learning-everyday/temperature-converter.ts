@@ -19,6 +19,7 @@ export default defineTool({
   },
   how: [
     'Fahrenheit is Celsius x 9/5 + 32. Kelvin is Celsius + 273.15. A handy shortcut for weather: take 30 off the Fahrenheit figure and halve it.',
+    'The two scales meet at -40, where both read the same. A change of 1°C is a change of 1.8°F, so a forecast 10 degrees warmer in Celsius is 18 degrees warmer in Fahrenheit. Kelvin starts at absolute zero, the coldest anything can be, so it has no minus numbers and no degree sign.',
     'For cooking, use the oven temperature converter, which also covers fan bake and gas marks.',
   ],
   run({ value, unit }) {
@@ -29,7 +30,7 @@ export default defineTool({
         { label: unit === 'c' ? 'Fahrenheit' : 'Celsius', value: unit === 'c' ? `${num(toF(c))}°F` : `${num(c)}°C` },
         unit === 'k' ? { label: 'Fahrenheit', value: `${num(toF(c))}°F` } : { label: 'Kelvin', value: `${num(c + 273.15)} K` },
       ],
-      tables: [{ caption: 'Handy temperatures', head: ['', 'Celsius', 'Fahrenheit'], rows: POINTS.map(([n, t]) => [n, `${t}°C`, `${num(toF(t))}°F`]) }],
+      tables: [{ caption: 'Handy temperatures', head: ['Where', 'Celsius', 'Fahrenheit'], rows: POINTS.map(([n, t]) => [n, `${t}°C`, `${num(toF(t))}°F`]) }],
     };
   },
 });

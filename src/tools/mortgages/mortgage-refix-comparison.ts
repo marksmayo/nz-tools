@@ -40,7 +40,7 @@ export default defineTool({
         { label: 'Difference in repayments a year', value: money(Math.abs(change) * perYear, 0) },
       ],
       tables: [{
-        caption: 'Side by side', head: ['', 'Current rate', 'New rate'],
+        caption: 'Side by side', head: ['Item', 'Current rate', 'New rate'],
         rows: [
           ['Rate', pct(old.rate), pct(next.rate)],
           ['Repayment', money(old.pay), money(next.pay)],

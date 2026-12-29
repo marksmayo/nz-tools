@@ -38,7 +38,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'How it adds up',
-        head: ['', 'Amount'],
+        head: ['Item', 'Amount'],
         rows: [
           ['Tax on total income', money(tax)],
           ['Independent earner tax credit', money(-taxCredit)],

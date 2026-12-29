@@ -1,4 +1,4 @@
-import { nzToUtc, zoneOffset } from '../../lib/dates-time';
+import { nzToUtc, zoneOffset } from '../../lib/zones';
 import { num, plural } from '../../lib/format';
 import { CITIES, CITY_OPTIONS } from '../../lib/travel-distance';
 import { defineTool } from '../../lib/types';

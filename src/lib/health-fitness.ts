@@ -24,6 +24,12 @@ export function duration(seconds: number): string {
   const m = Math.floor(t / 60) % 60;
   return h > 0 ? `${h}:${two(m)}:${two(t % 60)}` : `${m}:${two(t % 60)}`;
 }
+/** Catches "1:45" typed for an hour and three quarters. Nobody runs a kilometre in a minute. */
+export function checkPace(secondsPerKm: number): void {
+  if (secondsPerKm < 60 || secondsPerKm > 7200) {
+    throw new ToolError('That pace is not one a person can run or walk. Check the distance and time. Write hours as 1:45:00, not 1:45.');
+  }
+}
 export const RACES = {
   '1': '1 km', '3': '3 km', '5': '5 km (parkrun)', '10': '10 km', '21.0975': 'Half marathon', '42.195': 'Marathon',
 } as const;

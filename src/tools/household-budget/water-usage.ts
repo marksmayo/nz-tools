@@ -28,7 +28,7 @@ export default defineTool({
   },
   how: [
     'We add up litres for each use, turn them into a year, and apply the metered price. Wastewater is charged on a share of the water that comes in, 78.5% in Auckland.',
-    'The default prices are Watercare\'s residential charges for Auckland from 1 July 2026, including GST. Many other councils charge a flat amount through rates, or a different metered price.',
+    'The default prices are Watercare’s residential charges for Auckland from 1 July 2026, including GST. Many other councils charge a flat amount through rates, or a different metered price.',
     'Litres are estimates. Your meter gives the real figure: read it at the same time on two days and take one from the other. Leaks and dishwashers are not counted.',
   ],
   sources: ['watercare'],

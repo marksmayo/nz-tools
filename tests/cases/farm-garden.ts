@@ -100,6 +100,7 @@ const cases: Cases = {
     { in: { green: '20', greenCn: '15', greenWater: '80', brown: '8', brownCn: '60', brownWater: '0', target: '30' }, out: { 'Your mix': '30 to 1', 'What to do': 'Good balance' }, why: 'Dry 4 and 8: 12 / (4/15 + 8/60) = 12 / 0.4 = 30.' },
     { in: { green: '10', greenCn: '40', greenWater: '0', brown: '10', brownCn: '40', brownWater: '0', target: '30' }, out: { 'Your mix': '40 to 1', 'What to do': 'Add more greens', 'Browns for your target': '0 kg' }, why: 'Both at 40 to 1 mix to 40, already above 30, so no browns are needed.' },
     { in: { greenCn: '15', brownCn: '25', target: '30' }, error: 'not rich enough', why: 'Mixing 15 and 25 can never reach 30.' },
+    { in: { green: '20', greenCn: '15', greenWater: '80', brown: '2', brownCn: '60', brownWater: '0', target: '20' }, out: { 'Your mix': '20 to 1', 'What to do': 'Good balance' }, why: 'Dry 4 and 2: 6 / (4/15 + 2/60) = 6 / 0.3 = 20, right on the target.' },
   ],
   'raised-bed': [
     { in: { beds: '1', length: '2', width: '1', depth: '30', settle: '0', bag: '40', bagPrice: '10', bulkPrice: '100', delivery: '60' }, out: { 'Soil needed': '600 L', 'Cubic metres': '0.6 m³', Bags: '15', 'Cost in bags': '$150.00', 'Cost in bulk': '$120.00', 'Cheaper option': 'Bulk delivery' }, why: '2 x 1 x 0.3 = 0.6 m3; 600 / 40 = 15 bags; 0.6 x 100 + 60 = 120.' },

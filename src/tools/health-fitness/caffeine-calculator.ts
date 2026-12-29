@@ -38,7 +38,7 @@ export default defineTool({
         { label: 'Left four hours after bedtime', value: `${num(left(-4), 0)} mg` },
       ],
       charts: [{ type: 'line', title: 'Caffeine in your body', labels: hours.map((h) => clock(minutes(bed) - h * 60)), xLabel: 'Time', unit: 'mg', series: [{ name: 'Caffeine', values: hours.map(left) }] }],
-      notes: ['Get help straight away for a racing or uneven heartbeat, chest pain or vomiting after caffeine: call 111, or the National Poisons Centre on 0800 764 766. Pure caffeine powder can kill.'],
+      notes: [...(pregnant && half < 10 ? ['Caffeine clears much more slowly in pregnancy. If you are pregnant, try a half-life of 10 hours or more: the amounts above will be too low.'] : []), 'Get help straight away for a racing or uneven heartbeat, chest pain or vomiting after caffeine: call 111, or the National Poisons Centre on 0800 764 766. Pure caffeine powder can kill.'],
     };
   },
 });

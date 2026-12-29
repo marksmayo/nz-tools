@@ -6,7 +6,7 @@ export default defineTool({
   slug: 'inflation-calculator',
   category: 'saving-investing',
   title: 'Inflation calculator',
-  summary: 'See what inflation does to your money: what something will cost in future and what today\'s cash will still buy.',
+  summary: 'See what inflation does to your money: what something will cost in future and what today’s cash will still buy.',
   keywords: ['inflation calculator nz', 'buying power of money', 'cost of living increase', 'future value of money nz'],
   inputs: {
     amount: dollars('Amount today', 1000, { min: 1 }),

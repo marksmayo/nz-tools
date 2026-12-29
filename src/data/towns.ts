@@ -6,7 +6,7 @@ const T = [
   ['Whitianga', -36.833, 175.7, 'Waikato', 'North'], ['Tauranga', -37.688, 176.165, 'Bay of Plenty', 'North'],
   ['Whakatāne', -37.953, 176.991, 'Bay of Plenty', 'North'], ['Rotorua', -38.137, 176.25, 'Bay of Plenty', 'North'],
   ['Taupō', -38.686, 176.07, 'Waikato', 'North'], ['Gisborne', -38.662, 178.018, 'Gisborne', 'North'],
-  ['Napier', -39.493, 176.912, "Hawke's Bay", 'North'], ['Hastings', -39.638, 176.849, "Hawke's Bay", 'North'],
+  ['Napier', -39.493, 176.912, "Hawke’s Bay", 'North'], ['Hastings', -39.638, 176.849, "Hawke’s Bay", 'North'],
   ['New Plymouth', -39.056, 174.075, 'Taranaki', 'North'], ['Whanganui', -39.93, 175.05, 'Manawatū-Whanganui', 'North'],
   ['Palmerston North', -40.352, 175.608, 'Manawatū-Whanganui', 'North'], ['Masterton', -40.96, 175.658, 'Wellington', 'North'],
   ['Wellington', -41.287, 174.776, 'Wellington', 'North'], ['Picton', -41.29, 174.008, 'Marlborough', 'South'],
@@ -20,7 +20,7 @@ const T = [
 ] as const;
 export interface Town { id: string; name: string; lat: number; lon: number; region: string; island: 'North' | 'South' }
 export const slugify = (s: string) =>
-  s.normalize('NFD').replace(/[\u0300-\u036f']/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 export const TOWNS: readonly Town[] = T.map(([name, lat, lon, region, island]) =>
   ({ id: slugify(name), name, lat, lon, region, island }));
 /** Look up a town by id. Ids come from TOWN_OPTIONS, so the town always exists. */

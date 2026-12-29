@@ -29,7 +29,7 @@ export default defineTool({
     return {
       results: [
         { label: 'Skin can start to burn in', value: hm(Math.floor(bare)) },
-        { label: 'With sunscreen as most people apply it', value: hm(Math.floor(covered)) },
+        { label: 'With sunscreen as most people apply it', value: bare > 120 ? 'Put it on again every 2 hours' : hm(Math.floor(covered)) },
         { label: 'Sun protection', value: uv >= 3 ? 'Needed: cover up, shade, hat, sunscreen, sunglasses' : 'Usually not needed, except near snow or water' },
       ],
       notes: [

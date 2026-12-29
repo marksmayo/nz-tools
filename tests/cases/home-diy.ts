@@ -14,7 +14,8 @@ const cases: Cases = {
   'concrete-calculator': [
     { in: { shape: 'slab', length: '4', width: '3', thick: '100', waste: '10', bags: '108', bagPrice: '10', mixPrice: '350' }, out: { 'Concrete needed': '1.32 m³', '20 kg bags': '143', 'Cost in bags': '$1,430', 'Cost as ready-mix': '$462', Weight: '3.2 t' }, why: '4 x 3 x 0.1 x 1.1 = 1.32 m³. x 108 = 142.6 bags. 1.32 x 2.4 = 3.17 t.' },
     { in: { shape: 'holes', holes: '10', diameter: '300', depth: '600', post: '100', waste: '0' }, out: { 'Concrete needed': '0.36 m³', '20 kg bags': '40' }, why: 'pi x 0.15² - 0.01 = 0.060686 m². x 0.6 x 10 = 0.364 m³ x 108 = 39.3 bags.' },
-    { in: { shape: 'holes', diameter: '100', post: '100' }, error: 'as big as the hole', why: 'A 100 mm square post does not fit a 100 mm round hole.' },
+    { in: { shape: 'holes', diameter: '100', post: '100' }, error: 'does not fit', why: 'A 100 mm square post does not fit a 100 mm round hole.' },
+    { in: { shape: 'holes', diameter: '115', post: '100' }, error: 'does not fit', why: 'A 100 mm square post is 141 mm from corner to corner.' },
   ],
   'deck-calculator': [
     { in: { length: '5', width: '3', board: '140', gap: '4', spacing: '450', waste: '10', price: '12' }, out: { 'Decking to buy': '115.5 m', 'Rows of boards': '21', Joists: '13 at 3 m', 'Joist timber': '39.0 m', Screws: '601', 'Decking cost': '$1,386' }, why: '3004 / 144 = 20.9 so 21 rows x 5 m x 1.1 = 115.5. 5000 / 450 = 11.1 so 12 + 1 joists. 21 x 13 x 2 x 1.1 = 600.6.' },
@@ -45,6 +46,7 @@ const cases: Cases = {
     { in: { goal: 'roof', area: '100', framing: '10', r: '3.6', layers: '2', pack: '8', price: '90' }, out: { 'Packs to buy': '23 packs', 'Total R-value': 'R7.2', 'Against your target': 'Meets R6.6', Cost: '$2,070', 'Heat loss at 15 °C difference': '208 W' }, why: '100 x 0.9 x 2 / 8 = 22.5. 3.6 x 2 = 7.2. 1500 / 7.2 = 208 W.' },
     { in: { goal: 'wall', area: '50', framing: '20', r: '1.8', layers: '1', pack: '8' }, out: { 'Packs to buy': '5 packs', 'Against your target': 'Below R2.0', 'Heat loss at 15 °C difference': '417 W' }, why: '50 x 0.8 / 8 = 5. 1.8 is under 2.0. 750 / 1.8 = 416.7 W.' },
     { in: { goal: 'own', target: '2.9', r: '2.9', layers: '1' }, out: { 'Against your target': 'Meets R2.9' }, why: 'Equal to the target counts as meeting it.' },
+    { in: { goal: 'own', target: '6.9', r: '2.3', layers: '3' }, out: { 'Total R-value': 'R6.9', 'Against your target': 'Meets R6.9' }, why: '2.3 x 3 = 6.9 exactly.' },
   ],
   'roof-area': [
     { in: { length: '12', span: '8', type: 'gable', pitch: '15', cover: '762', waste: '5' }, out: { 'Roof area': '99.4 m²', Rise: '1.07 m', 'Length of each slope': '4.14 m', Sheets: '32 at 4.14 m', 'Roofing to order': '139.1 m', 'Pitch as a ratio': '1 in 3.7' }, why: '4 / cos 15° = 4.141 m. x 24 = 99.4. 4 x tan 15° = 1.07. 12 / 0.762 = 15.7, so 16 a side. 32 x 4.141 x 1.05 = 139.1.' },
@@ -109,6 +111,8 @@ const cases: Cases = {
     { in: { items: 'Bathroom $20,000\nStage 2: 500', gst: 'excl', contingency: '0', funds: '30000' }, out: { 'Full budget': '$23,575.00', 'GST added': '$3,075.00', 'Left over': '$6,425.00' }, why: '20,500 x 0.15 = 3,075. 30,000 - 23,575 = 6,425.' },
     { in: { items: 'Kitchen' }, error: 'Check this line', why: 'The line has no amount.' },
     { in: { items: 'Kitchen, 0' }, error: 'at least one cost above zero', why: 'Nothing to budget for.' },
+    { in: { items: 'Kitchen, 25 000\nPlumber $5,000\nBedroom 2, 500', gst: 'incl', contingency: '0', funds: '0' }, out: { 'Costs listed': '$30,500.00' }, why: 'A space or a comma can mark thousands, and "Bedroom 2" is a name: 25,000 + 5,000 + 500.' },
+    { in: { items: 'Kitchen, 25,00' }, error: 'Check this line', why: '25,00 is not an amount anyone would write on purpose here.' },
   ],
   'building-consent-check': [
     { in: { area: '20', distance: '1.5', use: 'shed', height: 'yes', build: 'lbp' }, out: { 'Building consent': 'Likely not needed, confirm the full conditions', 'Rule used': 'Detached building, over 10 and up to 30 m²', 'Closest it can be': '1 m', 'Room before the size limit': '10 m²', 'Conditions not met': '0' }, why: 'Between 10 and 30 m², supervised by a licensed practitioner and more than 1 m away.' },

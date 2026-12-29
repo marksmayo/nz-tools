@@ -220,7 +220,7 @@ const cases: Cases = {
     },
     {
       in: { km: '4', climb: '100', walk: 'slow', bike: 'slow', weight: '60', leave: '23:30' },
-      out: { 'Walking time': '1 h 10 min', 'Cycling time': '27 min', 'Walk arrives': '12:40 am', 'Energy walking': '210 kcal (879 kJ)' },
+      out: { 'Walking time': '1 h 10 min', 'Cycling time': '27 min', 'Walk arrives': '12:40 am (next day)', 'Energy walking': '210 kcal (879 kJ)' },
       why: '60 min + 100 / 10 = 70 min; 3 x 60 x 70 / 60 = 210 kcal = 878.6 kJ. Bike 17.1 + 10 = 27.1 min.',
     },
   ],

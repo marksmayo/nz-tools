@@ -23,7 +23,7 @@ export default defineTool({
     sl: { type: 'number', label: 'Student loan on the payslip', default: 0, min: 0, max: 1_000_000, prefix: '$', showIf: { field: 'loan', in: ['true'] } },
   },
   how: [
-    'PAYE is income tax plus the ACC levy. For M and ME your pay is scaled to a year, taxed through the 2026/27 brackets, then scaled back. Secondary codes use one flat rate.',
+    'PAYE is income tax plus the ACC levy. For M and ME your pay is scaled to a year, taxed through the 2026/27 brackets, then scaled back. Secondary codes use one flat rate, and the ACC levy has no yearly cap on them.',
     'Lines within $1 of the expected amount pass, because payroll systems round in different ways.',
     'A payslip with a bonus, back pay, unpaid leave, taxable allowances or a tailored tax code will not match. Payslips dated before 1 April 2026 used different rates. Ask your payroll team first if something looks wrong.',
   ],
@@ -33,9 +33,10 @@ export default defineTool({
     const annual = gross * per;
     const flat = SECONDARY.find((b) => b.code === code);
     const tax = flat ? annual * flat.rate : incomeTax(annual) - (code === 'ME' ? ietc(annual) : 0);
+    const acc = flat ? annual * RATES.acc.earnersLevy : accLevy(annual);
     const owed = flat ? annual * RATES.studentLoan.rate : studentLoan(annual);
     const lines = [
-      { name: 'PAYE', want: (tax + accLevy(annual)) / per, got: paye },
+      { name: 'PAYE', want: (tax + acc) / per, got: paye },
       { name: 'KiwiSaver', want: (gross * Number(kiwisaver)) / 100, got: ks },
       ...(loan ? [{ name: 'Student loan', want: owed / per, got: sl }] : []),
     ].map((l) => ({ ...l, ok: Math.abs(l.want - l.got) <= TOLERANCE + 1e-9 }));

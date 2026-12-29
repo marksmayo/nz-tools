@@ -68,6 +68,7 @@ const cases: Cases = {
     { in: { text: 'Kia ora. We drove from Whangarei to Taupo for a hangi with the whanau.' }, out: { 'Corrected text': 'Kia ora. We drove from Whangārei to Taupō for a hāngī with the whānau.', 'Words fixed': '4' }, why: 'Four words have macrons in Te Aka and the gazetteer: Whangārei, Taupō, hāngī and whānau.' },
     { in: { text: 'MAORI kai and Māori wahine' }, out: { 'Corrected text': 'MĀORI kai and Māori wahine', 'Words fixed': '1' }, why: 'Capitals are kept, a correct word is left, and wahine is correct for one woman.' },
     { in: { text: 'Kia ora' }, out: { 'Corrected text': 'Kia ora', 'Words fixed': '0' }, why: 'Neither word takes a macron.' },
+    { in: { text: 'Kua kainga te paraoa i Taupo\u0304' }, out: { 'Corrected text': 'Kua kainga te paraoa i Taupō', 'Words fixed': '0' }, why: 'Kainga (eaten) is right without a macron, and Taupō already has one, stored as a separate character.' },
   ],
   'ird-number-check': [
     { in: { ird: '49-091-850' }, out: { Result: 'Passes: well formed', Formatted: '49-091-850', 'Last digit should be': '0', 'Weights used': 'First set' }, why: 'Published valid example. 0x3+4x2+9x7+0x6+9x5+1x4+8x3+5x2 = 154 = 14 x 11.' },
@@ -118,6 +119,7 @@ const cases: Cases = {
     { in: { phone: '021 12' }, error: 'does not look like', why: 'Too short for a mobile.' },
     { in: { phone: '021 1234 56789' }, error: 'does not look like', why: 'Too long for a mobile.' },
     { in: { phone: '09 123' }, error: 'does not look like', why: 'Too short for a landline.' },
+    { in: { phone: '+64 27 123 4567 ext 3' }, out: { 'Local format': '027 123 4567' }, why: 'The extension is not part of the number.' },
   ],
   'postcode-region': [
     { in: { postcode: '3110' }, out: { Region: 'Bay of Plenty', 'Places include': 'Tauranga, Whakatāne, Ōpōtiki', Island: 'North Island' }, why: '3110 is a Tauranga postcode.' },
@@ -136,14 +138,15 @@ const cases: Cases = {
     { in: { who: 'men', system: 'foot', size: '27.5' }, out: { 'NZ size': '9' }, why: '(27.5 / 2.54 + 0.5) x 3 - 25 = 8.98.' },
     { in: { who: 'kids', system: 'uk', size: '10' }, out: { 'NZ size': '10', 'US size': '11', 'EU size': '28' }, why: '(10 + 12) x 1.27 = 27.9.' },
     { in: { who: 'men', system: 'eu', size: '60' }, error: 'outside the usual range', why: '60 / 1.27 - 25 = 22, over the largest size.' },
-    { in: { who: 'men', system: 'uk', size: '1' }, error: 'outside the usual range', why: "UK 1 is a child's size." },
+    { in: { who: 'men', system: 'uk', size: '1' }, error: 'outside the usual range', why: "UK 1 is a child’s size." },
   ],
   'clothing-size': [
     { in: { garment: 'women', system: 'nz', size: '12' }, out: { 'NZ size': '12', 'UK size': '12', 'US size': '8', 'EU size': '40' }, why: '12 - 4 = 8 and 12 + 28 = 40.' },
     { in: { garment: 'trousers', system: 'nz', size: '87' }, out: { 'NZ size (cm)': '87', 'UK size': '34', 'EU size': '50' }, why: '(87 - 2) / 2.5 = 34 inches; + 16 = 50.' },
-    { in: { garment: 'jacket', system: 'eu', size: '48' }, out: { 'UK size': '38', 'NZ size (cm)': '97' }, why: '48 - 10 = 38 inches x 2.54 = 96.5 cm.' },
-    { in: { garment: 'women', system: 'nz', size: '60' }, error: 'outside the usual range', why: 'Women\'s sizes stop at 30 here.' },
+    { in: { garment: 'jacket', system: 'eu', size: '48' }, out: { 'UK size': '38', 'NZ size (cm)': '97' }, why: '48 - 10 = 38 inches, which is 96.5 cm and sold here as 97.' },
+    { in: { garment: 'women', system: 'nz', size: '60' }, error: 'outside the usual range', why: 'Women’s sizes stop at 30 here.' },
     { in: { garment: 'women', system: 'nz', size: '0' }, error: 'outside the usual range', why: 'NZ sizes start at 4 here.' },
+    { in: { garment: 'jacket', system: 'nz', size: '92' }, out: { 'NZ size (cm)': '92', 'UK size': '36', 'EU size': '46' }, why: '(92 - 2) / 2.5 = 36 inches; + 10 = 46.' },
   ],
   'temperature-converter': [
     { in: { value: '72', unit: 'f' }, out: { Celsius: '22.22°C', Kelvin: '295.37 K' }, why: '(72 - 32) x 5/9 = 22.22; + 273.15 = 295.37.' },
@@ -157,6 +160,8 @@ const cases: Cases = {
     { in: { amount: '1.8', unit: 'm' }, out: { Feet: '5.9055', 'Feet and inches': '5 ft 11 in' }, why: '1.8 / 0.3048 = 5.9055.' },
     { in: { amount: '70', unit: 'kg' }, out: { Pounds: '154.3236', 'Stone and pounds': '11 st 0 lb' }, why: '70 / 0.45359237 = 154.32; 154 = 11 x 14.' },
     { in: { amount: '1', unit: 'acre' }, out: { Hectares: '0.4047' }, why: 'One acre is 0.40468564 ha.' },
+    { in: { amount: '1', unit: 'mm' }, out: { Inches: '0.0394' }, why: '1 / 25.4 = 0.03937.' },
+    { in: { amount: '0.01', unit: 'mm' }, out: { Inches: '0.000394' }, why: 'Small answers keep three figures instead of showing 0.' },
   ],
   'data-transfer': [
     { in: { size: '80', unit: 'gb', speed: '500', real: '80' }, out: { 'Download time': '26 min 40 s', 'At full speed': '21 min 20 s', 'Real speed': '50 MB a second', 'Downloaded in an hour': '180 GB' }, why: '640,000 megabits / 400 = 1,600 s; / 500 = 1,280 s; 400 / 8 = 50 MB x 3,600 = 180 GB.' },

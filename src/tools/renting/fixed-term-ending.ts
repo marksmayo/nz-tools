@@ -20,7 +20,7 @@ export default defineTool({
   run({ end, today }) {
     const opens = addDays(end, -TENANCY.fixedTermOpens);
     const closes = addDays(end, -TENANCY.fixedTermCloses);
-    const status = today < opens ? 'Too early to give notice' : today > closes ? 'Window closed, both sides must agree' : 'Window is open now';
+    const status = today > end ? 'Term has ended: now periodic unless notice was given' : today < opens ? 'Too early to give notice' : today > closes ? 'Window closed, both sides must agree' : 'Window is open now';
     return {
       results: [
         { label: 'Give notice no later than', value: longDate(closes) },

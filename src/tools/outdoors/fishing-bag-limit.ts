@@ -23,7 +23,7 @@ export default defineTool({
   },
   how: [
     'The group total is the daily limit multiplied by the number of people fishing. The limit belongs to each person, so nobody may keep more than their own share.',
-    'The listed limits come from Ministry for Primary Industries guides: Auckland snapper from its area table and Challenger from its December 2024 guide. Rules change during the year and by area, so confirm them before you fish.',
+    'The listed limits come from Ministry for Primary Industries guides, checked in December 2026. Rules change during the year and by area, so confirm them before you fish.',
   ],
   sources: ['mpi'],
   run({ rule, limit, size, people, fish, smallest }) {
@@ -41,7 +41,7 @@ export default defineTool({
       ],
       tables: [{ caption: 'Limits built into this tool', head: ['Species and area', 'Per person', 'Minimum length'], rows: Object.values(LIMITS).map(([n, l, m]) => [n, String(l), `${m} cm`]) }],
       notes: [
-        `${name}: check the NZ Fishing Rules app, or text the species name to 9889, for the rule that applies today. Closures, rāhui and local rules are not covered here.`,
+        `${name}: check the NZ Fishing Rules app, or text the species name to 9889, for the rule that applies today. Closures, rāhui and local rules are not covered here. Some mātaitai reserves have much lower limits, such as 5 snapper or 1 kingfish a person.`,
         'Many finfish also count towards a combined limit of 20 a person, which this tool does not add up. Limits also apply to what you have in your possession.',
         'Put undersized fish straight back in the water, alive or dead.',
       ],

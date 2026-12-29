@@ -33,7 +33,7 @@ export default defineTool({
     return {
       results: [
         { label: 'Estimated body fat', value: pct(fat, 1) },
-        { label: 'Likely range', value: `${num(fat - 4, 0)} to ${num(fat + 4, 0)}%` },
+        { label: 'Likely range', value: `${num(Math.max(0, fat - 4), 0)} to ${num(fat + 4, 0)}%` },
         { label: 'Fat mass', value: `${num(weight * fat / 100, 1)} kg` },
         { label: 'Lean mass', value: `${num(weight * (1 - fat / 100), 1)} kg` },
       ],

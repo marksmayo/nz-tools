@@ -106,7 +106,7 @@ const cases: Cases = {
   "parental-leave-dates": [
     {
       in: { due: "2027-06-15", before: "2", paid: "26", total: "40" },
-      out: { "Tell your employer in writing by": "Monday, 15 March 2027", "First day of leave": "Tuesday, 1 June 2027", "Last day of paid leave": "Monday, 29 November 2027", "First day back at work": "Tuesday, 7 March 2028", "If not returning, give notice by": "Monday, 14 February 2028", "Baby's age when you go back": "About 38 weeks" },
+      out: { "Tell your employer in writing by": "Monday, 15 March 2027", "First day of leave": "Tuesday, 1 June 2027", "Last day of paid leave": "Monday, 29 November 2027", "First day back at work": "Tuesday, 7 March 2028", "If not returning, give notice by": "Monday, 14 February 2028", "Baby’s age when you go back": "About 38 weeks" },
       why: "1 June + 182 days of paid leave ends 29 November; + 280 days = 7 March 2028; last leave day 6 March less 21 = 14 February.",
     },
     {
@@ -253,6 +253,7 @@ const cases: Cases = {
       error: "before the fifth birthday",
       why: "The child is still four on 3 May 2027.",
     },
+    { in: { birth: '2022-03-12', cohort: 'true', entry: '2029-05-07' }, error: 'after the sixth birthday', why: 'The child turns six on 12 March 2028.' },
   ],
   "school-year-level": [
     {

@@ -29,7 +29,7 @@ export default defineTool({
         { label: 'Last day of paid leave', value: paid === 0 ? 'No paid leave' : longDate(addDays(start, Math.min(paid, total) * 7 - 1)) },
         { label: 'First day back at work', value: longDate(back) },
         { label: 'If not returning, give notice by', value: longDate(addDays(back, -22)) },
-        { label: "Baby's age when you go back", value: `About ${Math.max(0, total - before)} weeks` },
+        { label: "Baby’s age when you go back", value: `About ${Math.max(0, total - before)} weeks` },
       ],
     };
   },

@@ -7,7 +7,7 @@ export default defineTool({
   slug: 'notice-period-tenant',
   category: 'renting',
   title: 'Tenant notice date calculator',
-  summary: "Work out your last day after giving 21 days' notice on a periodic tenancy, or the latest day to give notice before you move.",
+  summary: 'Work out your last day after giving 21 days’ notice on a periodic tenancy, or the latest day to give notice before you move.',
   keywords: ['how much notice to leave rental nz', '21 days notice tenant', 'periodic tenancy notice calculator', 'moving out notice nz'],
   inputs: {
     mode: { type: 'select', label: 'I know', options: { given: 'The day I give notice', leaving: 'The day I want to leave' }, default: 'given' },

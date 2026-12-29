@@ -117,6 +117,8 @@ export interface Case {
   in: Record<string, string>;
   /** Result label -> exact text expected on the page. */
   out?: Record<string, string>;
+  /** Text expected in the notes under the result. */
+  note?: string;
   /** Text expected in the error message instead of a result. */
   error?: string;
   /** Working that derives the expected value independently of the code. */

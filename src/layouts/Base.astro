@@ -1,12 +1,31 @@
 ---
-import '@fontsource-variable/hanken-grotesk';
 import '../styles/site.css';
 import Search from '../components/Search.astro';
+import font from '../fonts/hanken-grotesk.woff2?url';
+import { breadcrumbs, jsonLd, type Crumb } from '../lib/seo';
 import { byGroup } from '../registry';
-/** `ownSearch`: the page has its own search box, so the header leaves its one out. */
-interface Props { title: string; description: string; jsonLd?: object; ownSearch?: boolean }
-const { title, description, jsonLd, ownSearch = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  title: string;
+  description: string;
+  /** Pages below Home, ending with this one. */
+  trail?: Crumb[];
+  /** Structured data for the page itself: a schema.org type and any extra properties. */
+  schema?: Record<string, unknown>;
+  /** The page has its own search box, so the header leaves its one out. */
+  ownSearch?: boolean;
+  /** Keep out of search results. */
+  noindex?: boolean;
+  /** Name for structured data. Defaults to the title. */
+  name?: string;
+}
+const { title, description, trail, schema, ownSearch = false, noindex = false, name = title } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = new URL('/og.png', site).href;
+const website = { '@type': 'WebSite', '@id': `${site.href}#website`, name: 'NZ Tools', url: site.href, inLanguage: 'en-NZ', publisher: { '@id': `${site.href}#publisher` } };
+const publisher = { '@type': 'Organization', '@id': `${site.href}#publisher`, name: 'NZ Tools', url: site.href, logo: new URL('/apple-touch-icon.png', site).href };
+const page = { '@type': 'WebPage', '@id': canonical, url: canonical, name, description, inLanguage: 'en-NZ', isPartOf: { '@id': website['@id'] }, ...schema };
+const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, trail)] : [])]);
 ---
 <!doctype html>
 <html lang="en-NZ">
@@ -15,17 +34,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c1512" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:site_name" content="NZ Tools" />
+    <meta property="og:locale" content="en_NZ" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NZ Tools: 500 tools for life in Aotearoa" />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    {!noindex && <script type="application/ld+json" set:html={data} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </nav>
       <div class="small">
         <p>General information, not financial, tax, legal or medical advice. Check the linked source before you act on a result. Everything you type stays in your browser.</p>
-        <p><a href="/tools/">All tools</a><a href="/about/">About and sources</a></p>
+        <p><a href="/tools/">All tools</a><a href="/about/">About and sources</a><a href="/privacy/">Privacy</a></p>
       </div>
     </div></footer>
   </body>

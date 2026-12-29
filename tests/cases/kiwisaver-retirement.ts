@@ -107,7 +107,7 @@ const cases: Cases = {
     {
       in: { salary: "100000", last: "60000", employer: "3" },
       out: { "Reaches your account a year": "$2,475.00", "ESCT rate": "17.5%" },
-      why: "Last year's 60,000 x 1.03 = 61,800 sets the 17.5% rate. 3,000 x 82.5% = 2,475.",
+      why: "Last year’s 60,000 x 1.03 = 61,800 sets the 17.5% rate. 3,000 x 82.5% = 2,475.",
     },
   ],
   'kiwisaver-savings-suspension': [
@@ -223,6 +223,16 @@ const cases: Cases = {
       error: "cannot be more than",
       why: "Years since 50 are part of the years since 20.",
     },
+    {
+      in: { dob: "1990-06-15", today: "2026-12-28" },
+      error: "do not fit that date of birth",
+      why: "Someone aged 36 cannot have lived here for 30 years since they turned 20.",
+    },
+    {
+      in: { dob: "1990-06-15", today: "2026-12-28", since20: "16.5", since50: "0" },
+      out: { "Years still needed": "5 more years" },
+      why: "Born after 1 July 1977 needs 20 years, and 5 since age 50. 20 - 16.5 = 3.5, so the 5 is the longer wait.",
+    },
   ],
   'nz-super-working': [
     {
@@ -232,8 +242,8 @@ const cases: Cases = {
     },
     {
       in: { living: "couple", wages: "50000", loan: "true" },
-      out: { "Total in the hand a fortnight": "$2,069.94", "Wages you keep a year": "$31,613.59", "Tax code for wages": "M SL", "Tax code for NZ Super": "SH SL" },
-      why: "NZ Super 25,591.28 + 50,000 = 75,591.28, in the SH band, and wages are the bigger income. Tax on top: 27,908.72 x 17.5% + 22,091.28 x 30%. ACC 875. Loan 12% of 50,000, as NZ Super is already over the threshold.",
+      out: { "Total in the hand a fortnight": "$2,063.18", "Wages you keep a year": "$31,613.59", "Tax code for wages": "M SL", "Tax code for NZ Super": "SH SL" },
+      why: "NZ Super 25,591.28 + 50,000 = 75,591.28, in the SH band, and wages are the bigger income. Tax on top: 27,908.72 x 17.5% + 22,091.28 x 30%. ACC 875. Loan 12% of 50,000, as NZ Super is already over the threshold. In the hand: 75,591.28 less tax 14,897.88, ACC 875 and a loan repayment on both incomes of 51,463.28 x 12% = 6,175.59, over 26.",
     },
   ],
   'retirement-savings-target': [

@@ -28,6 +28,11 @@ export default defineTool({
   run({ dob, today, since20, since50 }) {
     if (dob > today) throw new ToolError('Date of birth must be before today’s date.');
     if (since50 > since20) throw new ToolError('Years since age 50 cannot be more than years since age 20.');
+    // Part years are allowed for, so 20 years and 1 day passes as 21.
+    const lived = age(dob, today).years + 1;
+    for (const [from, years] of [[20, since20], [50, since50]]) {
+      if (years > Math.max(0, lived - from)) throw new ToolError(`Years since age ${from} do not fit that date of birth.`);
+    }
     const at65 = addMonths(dob, 65 * 12);
     const gap = age(today, at65 > today ? at65 : today);
     const need = residenceYears(dob);

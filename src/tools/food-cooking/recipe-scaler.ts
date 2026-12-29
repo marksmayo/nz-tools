@@ -1,9 +1,15 @@
 import { num } from '../../lib/format';
 import { defineTool, ToolError } from '../../lib/types';
 
-const GLYPHS: Record<string, string> = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3' };
-/** Leading "1 1/2", "1/2", "1.5" or "500", then the rest of the line. */
-const LINE = /^(?:(\d+)\s+)?(?:(\d+)\/(\d+)|(\d+(?:\.\d+)?))(.*)$/;
+/** "1 1/2", "1/2", "1.5" or "500". */
+const AMOUNT = String.raw`\d+\s+\d+/\d+|\d+/\d+|\d*\.\d+|\d+`;
+/** An amount or a range ("2-3", "10 to 12"), then the rest of the line. */
+const LINE = new RegExp(String.raw`^(${AMOUNT})(?:(\s*[-–]\s*|\s+to\s+)(${AMOUNT}))?(.*)$`);
+/** Thousands commas out, and fraction characters such as ½ and ⅛ written as 1/2 and 1/8. */
+const tidy = (line: string) => line
+  .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+  .replace(/[¼-¾⅐-⅞]/g, (g) => ` ${g.normalize('NFKD').replace('⁄', '/')}`)
+  .trim();
 
 export default defineTool({
   slug: 'recipe-scaler',
@@ -15,7 +21,7 @@ export default defineTool({
     ingredients: {
       type: 'textarea', label: 'Ingredients, one per line',
       default: '500 g beef mince\n1 1/2 cups stock\n2 eggs\n1/2 tsp salt\nPepper to taste',
-      help: 'Start each line with the amount. Fractions such as 1 1/2 are fine.',
+      help: 'Start each line with the amount. Fractions such as 1 1/2 and ranges such as 2-3 are fine.',
     },
     serves: { type: 'number', label: 'Recipe serves', default: 4, min: 1, max: 1_000 },
     want: { type: 'number', label: 'You are feeding', default: 10, min: 1, max: 1_000 },
@@ -32,17 +38,23 @@ export default defineTool({
       return [line, text];
     };
     const rows = ingredients.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
-      const text = line.replace(/(\d?)([¼½¾⅓⅔])/g, (_, before: string, g: string) => `${before} ${GLYPHS[g]}`).trim();
-      const m = LINE.exec(text);
+      const m = LINE.exec(tidy(line));
       if (!m) return [line, line];
-      const [, whole, top, bottom, decimal, rest] = m;
-      if (Number(bottom) === 0) throw new ToolError(`Check the fraction in "${line}". The bottom number cannot be 0.`);
+      const size = (amount: string) => amount.split(/\s+/).reduce((sum, part) => {
+        const [top, bottom = 1] = part.split('/').map(Number);
+        if (bottom === 0) throw new ToolError(`Check the fraction in "${line}". The bottom number cannot be 0.`);
+        return sum + top / bottom;
+      }, 0);
+      if (/\d{8}/.test(m[1] + m[3])) throw new ToolError(`The amount in "${line.slice(0, 40)}" is too big to scale.`);
+      const [, first, joiner, second] = m;
       // "2 400 g cans" is a count followed by a size, so only the count scales.
-      if (whole !== undefined && decimal !== undefined) {
-        return keep(line, `${num(Number(whole) * scale)} x ${decimal}${rest}`);
-      }
-      const amount = decimal !== undefined ? Number(decimal) : Number(whole ?? 0) + Number(top) / Number(bottom);
-      return keep(line, `${num(amount * scale)}${rest}`);
+      const rest = m[4].replace(/^\s+(?=\d)/, ' x ');
+      const from = size(first);
+      if (second === undefined) return keep(line, `${num(from * scale)}${rest}`);
+      const to = size(second);
+      // Some recipes write one and a half as "1-1/2".
+      if (to < 1 && from >= 1) return keep(line, `${num((from + to) * scale)}${rest}`);
+      return keep(line, `${num(from * scale)}${joiner}${num(to * scale)}${rest}`);
     });
     if (done.length === 0) throw new ToolError('No amounts found. Start each line with a number, such as "2 eggs".');
     return {

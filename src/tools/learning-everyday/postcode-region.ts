@@ -9,7 +9,7 @@ const AREAS: [number, number, string, string][] = [
   [30, 30, 'Bay of Plenty', 'Rotorua'], [31, 31, 'Bay of Plenty', 'Tauranga, Whakatāne, Ōpōtiki'], [32, 32, 'Waikato', 'Hamilton'],
   [33, 34, 'Waikato', 'Taupō, Morrinsville, Te Aroha, Matamata, Cambridge, Tokoroa'], [35, 36, 'Waikato', 'Thames, Whitianga, Paeroa, Waihī'],
   [37, 39, 'Waikato and King Country', 'Huntly, Ngāruawāhia, Te Awamutu, Te Kūiti, Taumarunui'],
-  [40, 40, 'Gisborne', 'Gisborne'], [41, 42, "Hawke's Bay", 'Napier, Hastings, Wairoa, Waipukurau'], [43, 43, 'Taranaki', 'New Plymouth, Stratford'],
+  [40, 40, 'Gisborne', 'Gisborne'], [41, 42, "Hawke’s Bay", 'Napier, Hastings, Wairoa, Waipukurau'], [43, 43, 'Taranaki', 'New Plymouth, Stratford'],
   [44, 44, 'Manawatū', 'Palmerston North'], [45, 45, 'Whanganui', 'Whanganui'], [46, 46, 'South Taranaki and Ruapehu', 'Hāwera, Ōhakune'],
   [47, 49, 'Manawatū, Rangitīkei and Tararua', 'Feilding, Marton, Taihape, Foxton, Dannevirke'],
   [50, 53, 'Wellington', 'Hutt Valley, Porirua, Paraparaumu'], [55, 55, 'Horowhenua and Ōtaki', 'Levin, Ōtaki'],

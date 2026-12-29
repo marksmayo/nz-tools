@@ -14,19 +14,23 @@ export function nextWorkingDay(iso: string): string {
   if (y < HOLIDAY_YEARS.min || y > HOLIDAY_YEARS.max) {
     throw new ToolError(`Choose dates from ${HOLIDAY_YEARS.min} to ${HOLIDAY_YEARS.max}, the years with set holiday dates.`);
   }
-  const holidays = publicHolidays(y).map((h) => h.observed);
+  // The year is read again for each day, because a search that starts in late December can end in January.
+  const off = (d: string) => isWeekend(d) || publicHolidays(year(d)).some((h) => h.observed === d);
   let d = iso;
-  while (isWeekend(d) || holidays.includes(d)) d = addDays(d, 1);
+  while (off(d)) d = addDays(d, 1);
   return d;
 }
-/** Read "Name, number, number" lines. Commas inside a name are fine; the last `count` parts must be numbers. */
+/**
+ * Read "Name, number, number" lines. Commas inside a name are fine; the last `count` parts must be numbers.
+ * A comma with no space before three digits is a thousands comma: "Deck timber, 10, 1,200".
+ */
 export function parseLines(text: string, count: number, example: string): { name: string; values: number[] }[] {
   return text.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
-    const parts = line.split(',').map((p) => p.trim());
+    const parts = line.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').split(',').map((p) => p.trim());
     const values = parts.slice(-count).map((p) => Number(p.replace('$', '') || NaN));
     const name = parts.slice(0, -count).join(', ');
     if (!name || values.some((v) => !(v >= 0 && v < 1e9))) {
-      throw new ToolError(`Could not read "${line}". Write it like: ${example}`);
+      throw new ToolError(`Could not read "${line}". Put a space after each comma, like: ${example}`);
     }
     return { name, values };
   });

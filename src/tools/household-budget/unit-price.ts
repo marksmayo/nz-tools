@@ -1,4 +1,4 @@
-import { money, pct } from '../../lib/format';
+import { money, num, pct } from '../../lib/format';
 import { cheaper } from '../../lib/household-budget';
 import { dollars } from '../../lib/saving-investing';
 import { defineTool, ToolError } from '../../lib/types';
@@ -8,6 +8,9 @@ const UNITS = { g: ['100 g', 0.01], kg: ['100 g', 10], ml: ['100 ml', 0.01], l: 
 const OPTIONS = { g: 'grams', kg: 'kilograms', ml: 'millilitres', l: 'litres', each: 'items (rolls, eggs, tablets)' } as const;
 const size = (label: string, value: number) =>
   ({ type: 'number', label, default: value, min: 0.001, max: 100_000 }) as const;
+
+/** Tiny prices need more than two decimals to show a difference: 0.75c, not $0.01. */
+const each = (price: number) => (price < 0.1 ? `${num(price * 100, 3)}c` : money(price));
 
 export default defineTool({
   slug: 'unit-price',
@@ -37,8 +40,8 @@ export default defineTool({
     return {
       results: [
         { label: 'Better value', value: cheaper(a, b, 'Pack A', 'Pack B') },
-        { label: 'Pack A unit price', value: `${money(a)} per ${kindA}` },
-        { label: 'Pack B unit price', value: `${money(b)} per ${kindA}` },
+        { label: 'Pack A unit price', value: `${each(a)} per ${kindA}` },
+        { label: 'Pack B unit price', value: `${each(b)} per ${kindA}` },
         { label: 'Saving on the same amount', value: pct((Math.abs(a - b) / Math.max(a, b)) * 100, 1) },
       ],
     };

@@ -33,7 +33,7 @@ export default defineTool({
         { label: 'Next year with the increase', value: money(total * (1 + increase / 100), 0) },
         { label: 'Share of the property value', value: pct((total / value) * 100) },
       ],
-      tables: [{ caption: 'What makes up the bill', head: ['', 'Yearly'], rows: parts.map(([name, v]) => [name, money(v)]) }],
+      tables: [{ caption: 'What makes up the bill', head: ['Part', 'Yearly'], rows: parts.map(([name, v]) => [name, money(v)]) }],
     };
   },
 });

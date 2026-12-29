@@ -21,6 +21,8 @@ export default defineTool({
     const date = MATARIKI[year];
     const days = diffDays(today, date);
     const all = Object.values(MATARIKI);
+    /** Days later in the calendar than the year before. Negative is earlier. */
+    const moved = (i: number) => diffDays(`${yearOf(all[i])}${all[i - 1].slice(4)}`, all[i]);
     const next = all.find((d) => d >= today);
     return {
       results: [
@@ -28,7 +30,7 @@ export default defineTool({
         { label: 'Countdown', value: days > 0 ? `${plural(days, 'day')} to go` : days === 0 ? 'It is today' : `${plural(-days, 'day')} ago` },
         { label: 'Next Matariki holiday', value: next ? longDate(next) : 'Not yet set after 2035' },
       ],
-      tables: [{ caption: 'Matariki public holidays', head: ['Year', 'Date', 'Change from the year before'], rows: all.map((d, i) => [String(yearOf(d)), shortDate(d), i === 0 ? 'First Matariki holiday' : `${plural(Math.abs(diffDays(all[i - 1], d) - 364), 'day')} ${diffDays(all[i - 1], d) > 364 ? 'later' : 'earlier'}`]) }],
+      tables: [{ caption: 'Matariki public holidays', head: ['Year', 'Date', 'Change from the year before'], rows: all.map((d, i) => [String(yearOf(d)), shortDate(d), i === 0 ? 'First Matariki holiday' : `${plural(Math.abs(moved(i)), 'day')} ${moved(i) > 0 ? 'later' : 'earlier'}`]) }],
     };
   },
 });

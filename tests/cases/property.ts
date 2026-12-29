@@ -190,17 +190,17 @@ const cases: Cases = {
   ],
   'rates-rebate': [
     {
-      in: { base: '160', allowance: '500', rates: '2500', income: '40000', dependants: '0', gold: 'false' },
+      in: { rates: '2500', income: '40000', dependants: '0', gold: 'false' },
       out: { 'Estimated rebate': '$711.25', 'Rates left to pay': '$1,788.75', 'Your income threshold': '$33,210', 'Income where the rebate runs out': '$45,690' },
       why: 'Published example at calculate.co.nz: rates 2,500, income 40,000. Two thirds of 2,340 is 1,560, less (40,000 - 33,210) / 8 = 848.75, leaves 711.25.',
     },
     {
-      in: { base: '160', allowance: '500', rates: '3160', income: '45000', dependants: '2', gold: 'true' },
+      in: { rates: '3160', income: '45000', dependants: '2', gold: 'true' },
       out: { 'Estimated rebate': '$830.00', 'Rates left to pay': '$2,330.00', 'Your income threshold': '$47,400', 'Income where the rebate runs out': '$63,400' },
       why: 'SuperGold threshold 46,400 + 2 x 500 = 47,400 covers income of 45,000. Two thirds of 3,000 is 2,000, capped at 830.',
     },
     {
-      in: { base: '160', allowance: '500', rates: '2160', income: '100000', dependants: '0', gold: 'false' },
+      in: { rates: '2160', income: '100000', dependants: '0', gold: 'false' },
       out: { 'Estimated rebate': '$0.00', 'Rates left to pay': '$2,160.00' },
       why: '(100,000 - 33,210) / 8 = 8,348.75, far more than two thirds of 2,000.',
     },
@@ -220,6 +220,11 @@ const cases: Cases = {
       in: { bought: '2026-01-01', sold: '2026-07-01' },
       error: 'at least a year apart',
       why: 'Six months apart is too short.',
+    },
+    {
+      in: { bought: '1900-01-01', sold: '2026-01-01' },
+      error: 'no more than 100 years apart',
+      why: '126 years is too long for one steady growth or inflation rate.',
     },
   ],
   'house-price-growth': [

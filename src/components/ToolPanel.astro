@@ -1,21 +1,18 @@
 ---
 import { renderFields } from '../lib/form';
 import type { Tool } from '../lib/types';
+import ToolScript from './ToolScript.astro';
 /** `brief` is the home page version: no buttons, and CSS leaves out the chart. */
 interface Props { tool: Tool; brief?: boolean }
 const { tool, brief = false } = Astro.props;
+// method="dialog" does nothing outside a dialog. The usual GET would put what was typed in the address
+// if someone pressed Enter before the script loaded.
 ---
 <div id="tool" class:list={['tool', { brief }]} data-tool={`${tool.category}/${tool.slug}`}>
-  <form novalidate>
+  <form method="dialog" novalidate aria-label="Your details">
     <Fragment set:html={renderFields(tool.inputs)} />
     <div class="actions" hidden={brief}>{!tool.sensitive && <button type="button" class="primary" data-action="share">Copy link to this result</button>}<button type="button" data-action="reset">Reset</button><span class="copied" role="status"></span></div>
   </form>
-  <div class="output" aria-live="polite"><p class="problem" hidden></p><div class="result"></div><noscript>This tool needs JavaScript to work out an answer.</noscript></div>
+  <div class="output"><p class="problem" hidden></p><div class="result"></div><p class="waiting">This tool needs JavaScript to work out an answer. If nothing appears here, reload the page.</p><p class="spoken" role="status"></p></div>
 </div>
-<script>
-  import { mountTool } from '../client/tool';
-  import type { Tool } from '../lib/types';
-  const modules = import.meta.glob<{ default: Tool }>('../tools/*/*.ts');
-  const root = document.getElementById('tool')!;
-  modules[`../tools/${root.dataset.tool}.ts`]().then((m) => mountTool(root, m.default));
-</script>
+<ToolScript category={tool.category} />

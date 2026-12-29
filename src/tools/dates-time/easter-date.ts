@@ -22,7 +22,7 @@ export default defineTool({
         { label: 'Good Friday', value: longDate(addDays(sunday, -2)) },
         { label: 'Easter Monday', value: longDate(addDays(sunday, 1)) },
         { label: 'Shrove Tuesday (pancake day)', value: longDate(addDays(sunday, -47)) },
-        { label: 'ANZAC Day', value: anzac >= 0 && anzac <= 6 ? 'Within a week after Easter Monday' : anzac < 0 ? 'Falls inside the Easter weekend' : 'Not close to Easter' },
+        { label: 'ANZAC Day', value: anzac > 0 && anzac <= 6 ? 'Within a week after Easter Monday' : anzac <= 0 ? 'Falls inside the Easter weekend' : 'Not close to Easter' },
       ],
       tables: [{ caption: 'Easter in the next 10 years', head: ['Year', 'Good Friday', 'Easter Sunday', 'Easter Monday'], rows: Array.from({ length: 10 }, (_, i) => easter(year + i)).map((e) => [e.slice(0, 4), shortDate(addDays(e, -2)), shortDate(e), shortDate(addDays(e, 1))]) }],
     };

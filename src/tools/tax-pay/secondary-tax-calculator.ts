@@ -1,6 +1,5 @@
 import { RATES } from '../../data/rates';
 import { money, pct } from '../../lib/format';
-import { accLevy } from '../../lib/tax';
 import { KIWISAVER, loanField, PERIOD_NAMES, PERIODS, SECONDARY, secondary, taxOnTop } from '../../lib/tax-pay';
 import { defineTool } from '../../lib/types';
 
@@ -19,7 +18,7 @@ export default defineTool({
   },
   how: [
     'The code depends on your total income for the year from all sources. The second job is then taxed at one flat rate, instead of moving through the brackets.',
-    "The ACC earners' levy is added until your combined earnings reach $156,641. A student loan takes 12% of every dollar from the second job, because the repayment threshold is used up by the main job.",
+    "The ACC earners’ levy of 1.75% comes off every dollar of a second job. If your combined earnings pass $156,641 you pay too much levy, and can ask ACC for the extra back. A student loan takes 12% of every dollar from the second job, because the repayment threshold is used up by the main job.",
     'If your main job pays less than the student loan threshold, or the flat rate is a poor fit, ask Inland Revenue about a special deduction rate or a tailored tax code.',
   ],
   sources: ['ird-tax-codes', 'ird-tax-rates', 'ird-acc', 'ird-student-loan'],
@@ -28,7 +27,7 @@ export default defineTool({
     const extra = second * per;
     const { code, rate } = secondary(main + extra);
     const tax = extra * rate;
-    const acc = accLevy(main + extra) - accLevy(main);
+    const acc = extra * RATES.acc.earnersLevy;
     const ks = (extra * Number(kiwisaver)) / 100;
     const sl = loan ? extra * RATES.studentLoan.rate : 0;
     const net = extra - tax - acc - ks - sl;
@@ -44,7 +43,7 @@ export default defineTool({
       tables: [
         {
           caption: 'Where the second pay goes in a year',
-          head: ['', 'Amount'],
+          head: ['Item', 'Amount'],
           rows: [['Pay before tax', extra], ['Income tax', tax], ['ACC levy', acc], ['KiwiSaver', ks], ['Student loan', sl], ['Take-home pay', net]]
             .map(([name, v]) => [name as string, money(v as number)]),
         },

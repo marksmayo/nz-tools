@@ -8,6 +8,7 @@ const cases: Cases = {
     { in: { age: '40', height: '200', weight: '72' }, out: { BMI: '18.0', Range: 'Underweight' }, why: '72 / 4 = 18, under 18.5.' },
     { in: { age: '40', height: '200', weight: '120' }, out: { BMI: '30.0', Range: 'Obese range' }, why: '120 / 4 = 30.' },
     { in: { age: '17' }, error: 'Must be 18 or more', why: 'The ranges are for adults only.' },
+    { in: { age: '40', height: '170', weight: '72.2' }, out: { BMI: '25.0', Range: 'Overweight range' }, why: '72.2 / 2.89 = 24.98, which is 25.0 to one decimal place.' },
   ],
   'calorie-needs': [
     { in: { sex: 'female', age: '30', height: '165', weight: '60', activity: 'moderate' }, out: { 'Energy used in a day': '8,562 kJ', 'In calories': '2,046 kcal', 'Used at rest': '5,524 kJ', 'Likely range': '7,706 to 9,418 kJ' }, why: '600 + 1031.25 - 150 - 161 = 1320.25 kcal; x 4.184 = 5523.9 at rest; x 1.55.' },
@@ -53,12 +54,14 @@ const cases: Cases = {
   'race-predictor': [
     { in: { from: '5', time: '25:00', to: '10', fatigue: '1.06' }, out: { 'Predicted time': '52:07', 'Pace to hold': '5:13 per km', 'Your recent pace': '5:00 per km' }, why: '1500 x 2^1.06 = 1500 x 2.08493 = 3127.4 s = 52:07; / 10 = 312.7 s.' },
     { in: { from: '10', time: '1:00:00', to: '42.195', fatigue: '1' }, out: { 'Predicted time': '4:13:10', 'Pace to hold': '6:00 per km' }, why: 'With no slowing, 42.195 x 360 = 15,190 s = 4:13:10.' },
+    { in: { from: '21.0975', time: '1:45', to: '42.195' }, error: 'Write hours as 1:45:00', why: 'Read as 1 minute 45, that is 5 seconds a kilometre.' },
   ],
   'race-split-planner': [
     { in: { distance: '10', goal: '50:00', lap: '1', change: '0' }, out: { 'First split': '5:00', 'Average pace': '5:00 per km', 'First half': '25:00', 'Second half': '25:00', Splits: '10' }, why: 'Even pace: 3000 s over 10 km.' },
     { in: { distance: '5', goal: '19:30', lap: '0.4', change: '5' }, out: { 'First split': '1:36', 'Average pace': '3:54 per km', 'First half': '10:00', 'Second half': '9:30', Splits: '13' }, why: '1170 s split 600 and 570 (5% less); 600 / 2.5 x 0.4 = 96 s; 5 / 0.4 = 12.5, so 13.' },
     { in: { distance: '100', goal: '12:00:00', lap: '0.5' }, error: 'more than 120 splits', why: '100 / 0.5 = 200 splits.' },
     { in: { distance: '5', goal: '25:00', lap: '6' }, error: 'longer than the race', why: 'A 6 km split does not fit in 5 km.' },
+    { in: { distance: '21.0975', goal: '1:45', lap: '1' }, error: 'Write hours as 1:45:00', why: 'Read as 1 minute 45, that is 5 seconds a kilometre.' },
   ],
   'calories-burned': [
     { in: { activity: 'cycle', minutes: '60', weight: '75', age: '35' }, out: { 'Energy used': '2,510 kJ', 'In calories': '600 kcal', 'Extra above resting': '2,197 kJ', Effort: 'Vigorous' }, why: '8 x 75 x 1 h = 600 kcal x 4.184 = 2510.4; 7 x 75 = 525 x 4.184 = 2196.6.' },
@@ -75,6 +78,7 @@ const cases: Cases = {
     { in: { sex: 'male', neck: '45', waist: '44' }, error: 'larger than your neck', why: 'A waist smaller than the neck has no logarithm.' },
     { in: { sex: 'male', height: '180', neck: '40', waist: '60' }, error: 'outside the range', why: 'Girth 20: 495 / (1.0324 - 0.2482 + 0.3486) - 450 = -13%, impossible.' },
     { in: { sex: 'female', height: '150', neck: '30', waist: '200', hip: '200' }, error: 'outside the range', why: 'Girth 370: 495 / (1.29579 - 0.8991 + 0.4809) - 450 = 114%, impossible.' },
+    { in: { sex: 'male', height: '180', neck: '40', waist: '72.5', weight: '70' }, out: { 'Likely range': '0 to 7%' }, why: 'The estimate is about 3%, and 4 points either side cannot go below 0.' },
   ],
   'waist-height': [
     { in: { height: '170', waist: '80' }, out: { 'Waist to height ratio': '0.47', 'What it suggests': 'No increased risk', 'Half your height': '85 cm' }, why: '80 / 170 = 0.4706.' },
@@ -108,6 +112,7 @@ const cases: Cases = {
     { in: { from: 'ivf5', date: '2027-03-01', now: '2027-03-01' }, out: { 'Estimated due date': 'Wednesday, 17 November 2027', 'How far along': '2 weeks, 5 days' }, why: '261 days from transfer; a 5 day embryo counts as 2 weeks 5 days.' },
     { in: { ...DUE, now: '2026-12-01' }, error: 'before the pregnancy starts', why: 'Progress date is earlier than the period.' },
     { in: { ...DUE, now: '2027-12-01' }, error: 'more than 44 weeks', why: '334 days is over 308.' },
+    { in: { ...DUE, cycle: '35', now: '2027-01-05' }, out: { 'Estimated due date': 'Friday, 15 October 2027', 'How far along': '0 weeks, 0 days' }, why: 'With a 35 day cycle the count starts 7 days after the period, so day 4 is still week 0.' },
   ],
   'ovulation-calculator': [
     { in: { last: '2027-01-01', cycle: '28', luteal: '14' }, out: { 'Likely ovulation': 'Friday, 15 January 2027', 'Fertile days': '10 January 2027 to 15 January 2027', 'Next period': 'Friday, 29 January 2027' }, why: 'Day 1 + 14 = 15 January, five days before is the 10th, + 28 = the 29th.' },
@@ -135,6 +140,7 @@ const cases: Cases = {
     { in: { pool: '25', distance: '1000', time: '20:00', goal: '3000' }, out: { 'Pace per 100 m': '2:00', 'Lengths swum': '40', 'Time per length': '0:30', 'Predicted time': '1:00:00', 'Lengths for that distance': '120' }, why: '1200 s / 10 = 120 s; 1000 / 25 = 40; 1200 x 3 = an hour.' },
     { in: { pool: '33', distance: '1000', time: '25:00', goal: '500' }, out: { 'Pace per 100 m': '2:30', 'Lengths swum': '30', 'Time per length': '0:50', 'Predicted time': '12:30', 'Lengths for that distance': '15' }, why: 'Three lengths of 33.3 m make 100 m, so 30 lengths at 50 s.' },
     { in: { pool: 'own', own: '15', distance: '100', time: '2:00', goal: '200' }, out: { 'Lengths swum': '7', 'Time per length': '0:18' }, why: '100 / 15 = 6.67, so 7 lengths; 1.2 s a metre x 15 = 18 s.' },
+    { in: { pool: '25', distance: '2800', time: '1:05', goal: '500' }, error: 'faster than any swimmer', why: '65 seconds for 2,800 m is 2.3 s per 100 m. The world record is over 40.' },
   ],
 };
 export default cases;

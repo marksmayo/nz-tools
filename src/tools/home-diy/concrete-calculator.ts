@@ -28,7 +28,7 @@ export default defineTool({
   ],
   sources: ['building'],
   run({ shape, length, width, thick, holes, diameter, depth, post, waste, bags, bagPrice, mixPrice }) {
-    if (shape === 'holes' && post * post >= Math.PI * (diameter / 2) ** 2) throw new ToolError('The post is as big as the hole. Make the hole wider or the post smaller.');
+    if (shape === 'holes' && post * Math.SQRT2 >= diameter) throw new ToolError('The post does not fit, corner to corner. Make the hole wider or the post smaller.');
     const net = shape === 'slab' ? (length * width * thick) / 1000
       : (holes * depth * (Math.PI * (diameter / 2) ** 2 - post * post)) / 1e9;
     const m3 = net * (1 + waste / 100);

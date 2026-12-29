@@ -13,7 +13,7 @@ const POINTS = [
 export default defineTool({
   slug: 'extreme-points',
   category: 'travel-distance',
-  title: "Distance to New Zealand's extremes",
+  title: 'Distance to New Zealand’s extremes',
   summary: 'See how far your town is from Cape Reinga, Bluff, East Cape, West Cape, Slope Point and the geographic centre of New Zealand.',
   keywords: ['distance to cape reinga', 'cape reinga to bluff distance', 'most easterly point nz', 'centre of new zealand'],
   inputs: { from: { type: 'select', label: 'Your town', options: TOWN_OPTIONS, default: 'auckland' } },

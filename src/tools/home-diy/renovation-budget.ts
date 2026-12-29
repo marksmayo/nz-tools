@@ -21,9 +21,10 @@ export default defineTool({
   sources: ['ird-gst', 'building'],
   run({ items, gst, contingency, funds }) {
     const rows = items.split('\n').filter((l) => l.trim()).map((line) => {
-      const m = /^(.+?)[,:\s]+\$?(\d[\d,]*(?:\.\d+)?)$/.exec(line.trim());
-      if (!m) throw new ToolError(`Check this line: “${line.trim()}”. Write a name then an amount, such as: Kitchen, 25000.`);
-      return { name: m[1], cost: Number(m[2].replaceAll(',', '')) };
+      const m = /^(.+?)[,:\s]+\$?(\d{1,3}(?:[ ,]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)$/.exec(line.trim());
+      // "Kitchen, 25,00" would otherwise read as a kitchen called "Kitchen, 25" that costs nothing.
+      if (!m || /[,:]\s*\$?\d+$/.test(m[1])) throw new ToolError(`Check this line: “${line.trim()}”. Write a name then an amount, such as: Kitchen, 25000.`);
+      return { name: m[1], cost: Number(m[2].replace(/[ ,]/g, '')) };
     });
     const listed = rows.reduce((t, r) => t + r.cost, 0);
     if (listed === 0) throw new ToolError('Enter at least one cost above zero.');

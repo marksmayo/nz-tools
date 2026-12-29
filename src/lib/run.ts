@@ -28,13 +28,15 @@ export function parseField(field: Field, raw: string): Parsed {
       return { value: n };
     }
     case 'select':
-      return raw in field.options ? { value: raw } : { error: 'Choose an option' };
+      return Object.hasOwn(field.options, raw) ? { value: raw } : { error: 'Choose an option' };
     case 'multi':
-      return { value: raw.split(',').filter((k) => k in field.options) };
+      return { value: raw.split(',').filter((k) => Object.hasOwn(field.options, k)) };
     case 'checkbox':
       return { value: raw === 'true' };
     case 'date':
-      return isIsoDate(raw) ? { value: raw } : { error: 'Enter a valid date' };
+      if (!isIsoDate(raw)) return { error: 'Enter a valid date' };
+      // A half-typed year such as 0002 is a valid date, but never the one that was meant.
+      return raw >= '1800' && raw < '2201' ? { value: raw } : { error: 'Enter a year from 1800 to 2200' };
     case 'time':
       return /^([01]\d|2[0-3]):[0-5]\d$/.test(raw) ? { value: raw } : { error: 'Enter a valid time' };
     default:

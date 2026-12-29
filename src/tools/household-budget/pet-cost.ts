@@ -26,7 +26,7 @@ export default defineTool({
   how: [
     'Yearly cost = food x 52 + registration (dogs) + vet care + insurance + everything else. Lifetime cost adds the once-only costs.',
     'The starting prices are estimates to replace with your own. For comparison, a survey figure quoted by Westpac in 2025 put the average dog at about $1,686 a year.',
-    'Prices are in today\'s dollars. Emergency surgery can run to thousands, so plan for it with insurance or savings.',
+    'Prices are in today’s dollars. Emergency surgery can run to thousands, so plan for it with insurance or savings.',
   ],
   sources: ['pet-costs'],
   run({ pet, setup, dogFood, catFood, registration, vet, insurance, other, dogYears, catYears }) {

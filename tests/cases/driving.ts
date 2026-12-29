@@ -312,6 +312,7 @@ const cases: Cases = {
       why: 'Sold new before 1 November 2026, so the first WoF lasts three years and its date does not change.',
     },
     { in: { first: '2026-12-01', passed: '2026-11-01', date: '2026-12-28' }, error: 'on or after the date the vehicle was first registered', why: 'A vehicle cannot pass before it is registered.' },
+    { in: { first: '2018-05-10', passed: '2026-11-20', isNew: 'true', date: '2026-12-28' }, error: 'untick the brand new box', why: 'An eight year old car is not getting its first WoF.' },
   ],
   'learner-licence-timeline': [
     {
@@ -352,6 +353,11 @@ const cases: Cases = {
       in: { trailer: '800', braked: 'false', unbrakedMax: '750', empty: '1000', load: '100', gvm: '1500', gcm: '3000', ball: '10', ballMax: '100' },
       out: { 'Within limits?': 'No: unbraked tow rating, three quarters of vehicle weight', 'Weight you could add to the trailer': '0 kg', 'Weight on the towball': '80 kg', 'Loaded vehicle': '1,180 kg' },
       why: '800 is over both the 750 rating and 1,000 x 0.75 = 750.',
+    },
+    {
+      in: { trailer: '1900', braked: 'true', ball: '1' },
+      out: { 'Within limits?': 'Weights are fine, but too little is on the towball', 'Weight on the towball': '19 kg' },
+      why: '19 kg on the ball of a 1.9 tonne trailer is far below the usual 10%, a main cause of sway.',
     },
   ],
   'rego-cost': [

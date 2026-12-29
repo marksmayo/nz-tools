@@ -33,6 +33,7 @@ export default defineTool({
   sources: ['nzta-wof'],
   run({ first, passed, isNew, date }) {
     if (passed < first) throw new ToolError('The inspection date must be on or after the date the vehicle was first registered.');
+    if (isNew && passed > addMonths(first, 12)) throw new ToolError('A brand new vehicle gets its first WoF when it is first registered. Check the two dates, or untick the brand new box.');
     const months = interval(first, passed, isNew);
     const due = addMonths(passed, months);
     const days = diffDays(date, due);

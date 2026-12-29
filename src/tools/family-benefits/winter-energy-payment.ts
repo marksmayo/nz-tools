@@ -16,7 +16,7 @@ export default defineTool({
   },
   how: [
     'In the 2026 season the payment was $20.46 a week for single people with no dependent children, and $31.82 a week for couples and people with dependent children. The season runs from 1 May to 1 October.',
-    'It is paid automatically with a main benefit, NZ Super or a Veteran\'s Pension. We use the 2026 rates and count part weeks by the day, so your actual total can differ slightly. Work and Income can confirm the rate for later years and what happens if you travel overseas.',
+    'It is paid automatically with a main benefit, NZ Super or a Veteran’s Pension. We use the 2026 rates and count part weeks by the day, so your actual total can differ slightly. Work and Income can confirm the rate for later years and what happens if you travel overseas.',
   ],
   sources: ['wi-winter-energy'],
   run({ who, start, power }) {

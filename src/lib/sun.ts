@@ -1,5 +1,6 @@
-import { diffDays, isDaylightSaving, ymd, year } from './dates';
+import { diffDays, ymd, year } from './dates';
 import type { Point } from './geo';
+import { nzOffset } from './zones';
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
@@ -20,7 +21,7 @@ export function sunTimes(iso: string, p: Point, zenith = 90.833) {
   const { decl, eot } = solar(iso);
   const ha = deg(Math.acos(Math.cos(rad(zenith)) / (Math.cos(rad(p.lat)) * Math.cos(rad(decl)))
     - Math.tan(rad(p.lat)) * Math.tan(rad(decl))));
-  const noon = 720 - 4 * p.lon - eot + (isDaylightSaving(iso) ? 780 : 720);
+  const noon = 720 - 4 * p.lon - eot + nzOffset(iso);
   return { rise: noon - 4 * ha, noon, set: noon + 4 * ha, dayLength: 8 * ha };
 }
 /** Sun's height above the horizon at solar noon, in degrees. */

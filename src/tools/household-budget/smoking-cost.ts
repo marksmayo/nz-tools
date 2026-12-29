@@ -20,7 +20,7 @@ export default defineTool({
   how: [
     'Daily cost = cigarettes a day / pack size x price of a pack. A year is 365 days.',
     'For roll-your-own, enter the price of a pouch and how many cigarettes you get from it.',
-    'Tobacco tax rises on 1 January each year with inflation, so past years cost a little less than today\'s price suggests.',
+    'Tobacco tax rises on 1 January each year with inflation, so past years cost a little less than today’s price suggests.',
     'Free help to quit: Quitline, 0800 778 778 or text 4006.',
   ],
   sources: ['health-tobacco'],

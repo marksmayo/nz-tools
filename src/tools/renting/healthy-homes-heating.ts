@@ -3,6 +3,9 @@ import { defineTool, ToolError } from '../../lib/types';
 
 const LEVELS = { good: 'Well insulated, double glazed', average: 'Insulated ceiling and floor, single glazed', poor: 'Little insulation, draughty' } as const;
 const FACTOR = { good: 1.2, average: 1.8, poor: 2.5 };
+/** The standard does not count a fixed heater smaller than this, in kW. source: tenancy */
+const SMALLEST = 1.5;
+
 export default defineTool({
   slug: 'healthy-homes-heating',
   category: 'renting',
@@ -20,13 +23,14 @@ export default defineTool({
   how: [
     'Heat needed = room volume x heat loss per cubic metre per degree x the rise to 18°C. The heat loss values (1.2, 1.8 and 2.5 watts) are our rough estimates, not official figures.',
     'This is not a compliance check. The healthy homes standard needs a fixed heater that can heat the main living room to 18°C, sized with the Tenancy Services heating assessment tool, which also uses window, wall and location details.',
+    'Under the standard each fixed heater must be at least 1.5 kW, so smaller answers are lifted to that. If the room needs more than 2.4 kW, an electric heater that is not a heat pump cannot be the main heater. Open fires and unflued gas heaters never count.',
   ],
   sources: ['tenancy'],
   run({ length, width, height, insulation, outside, heater }) {
     if (outside >= 18) throw new ToolError('Enter an outside temperature below 18°C, the temperature the room needs to reach.');
     const volume = length * width * height;
     const need = (level: keyof typeof FACTOR) => (volume * FACTOR[level] * (18 - outside)) / 1000;
-    const kw = need(insulation);
+    const kw = Math.max(SMALLEST, need(insulation));
     return {
       results: [
         { label: 'Estimated heater size', value: `${fixed(kw, 1)} kW` },
@@ -35,7 +39,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Same room, different insulation', head: ['Insulation', 'Heater size'],
-        rows: (['good', 'average', 'poor'] as const).map((l) => [LEVELS[l], `${fixed(need(l), 1)} kW`]),
+        rows: (['good', 'average', 'poor'] as const).map((l) => [LEVELS[l], `${fixed(Math.max(SMALLEST, need(l)), 1)} kW`]),
       }],
     };
   },

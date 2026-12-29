@@ -1,5 +1,5 @@
 import { clock, longDate, minutes } from '../../lib/dates';
-import { nzToUtc, zoneTime } from '../../lib/dates-time';
+import { nzToUtc, zoneTime } from '../../lib/zones';
 import { CITIES, CITY_OPTIONS } from '../../lib/travel-distance';
 import { defineTool, ToolError } from '../../lib/types';
 

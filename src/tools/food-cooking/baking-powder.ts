@@ -1,4 +1,4 @@
-import { quarters } from '../../lib/food-cooking';
+import { teaspoons } from '../../lib/food-cooking';
 import { num } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
@@ -26,10 +26,10 @@ export default defineTool({
     return {
       results: [
         ...(leaven === 'powder'
-          ? [{ label: 'Baking powder', value: `${quarters(powder)} tsp` }]
+          ? [{ label: 'Baking powder', value: teaspoons(powder) }]
           : [
-            { label: 'Baking soda', value: `${quarters(powder / 4)} tsp` },
-            { label: 'Cream of tartar', value: `${quarters(powder / 2)} tsp` },
+            { label: 'Baking soda', value: teaspoons(powder / 4, 8) },
+            { label: 'Cream of tartar', value: teaspoons(powder / 2) },
           ]),
         { label: 'Plain flour', value: `${num(cups * 125, 0)} g` },
         { label: 'Plain flour in cups', value: num(cups) },

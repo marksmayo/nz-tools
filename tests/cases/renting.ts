@@ -44,6 +44,12 @@ const cases: Cases = {
       error: "at least one bedroom",
       why: "No floor area at all, so rent per square metre has no answer.",
     },
+    {
+      in: { rent: '600', shared: '20', rooms: 'Front, 20, 2\nSpare, 10, 0' },
+      out: { 'Front pays': '$480.00', 'Spare pays': '$120.00' },
+      note: 'A room with nobody in it',
+      why: '50 m² at $12 each. Front 20 x 12 + all 240 of the shared space = 480. The empty room is still 10 x 12 = 120.',
+    },
   ],
   "flat-bill-split": [
     {
@@ -152,7 +158,7 @@ const cases: Cases = {
     },
     {
       in: { last: "2024-05-01", notice: "2027-01-01" },
-      out: { "Earliest the new rent can start": "Tuesday, 2 March 2027", "What sets the date": "60 days' notice" },
+      out: { "Earliest the new rent can start": "Tuesday, 2 March 2027", "What sets the date": "60 days’ notice" },
       why: "12 months passed long ago; 1 January + 60 days = 2 March 2027.",
     },
   ],
@@ -213,6 +219,11 @@ const cases: Cases = {
       out: { "Give notice no later than": "Wednesday, 10 March 2027", "Notice window opens": "Thursday, 31 December 2026", "Status on the day you chose": "Window closed, both sides must agree" },
       why: "31 March - 21 days = 10 March, - 90 days = 31 December. 11 March is 20 days before the end.",
     },
+    {
+      in: { end: '2026-12-01', today: '2026-12-29' },
+      out: { 'Status on the day you chose': 'Term has ended: now periodic unless notice was given', 'Becomes periodic from, if nobody acts': 'Wednesday, 2 December 2026' },
+      why: 'The day checked is four weeks after the term ended.',
+    },
   ],
   "healthy-homes-heating": [
     {
@@ -222,13 +233,18 @@ const cases: Cases = {
     },
     {
       in: { length: "5", width: "5", height: "2.4", insulation: "good", outside: "8", heater: "2" },
-      out: { "Estimated heater size": "0.7 kW", "Your fixed heating": "Looks big enough" },
-      why: "60 x 1.2 x 10 = 720 W.",
+      out: { "Estimated heater size": "1.5 kW", "Your fixed heating": "Looks big enough" },
+      why: "60 x 1.2 x 10 = 720 W, lifted to the smallest heater the standard counts.",
     },
     {
       in: { outside: "18" },
       error: "below 18°C",
       why: "No heating is needed when it is already 18°C.",
+    },
+    {
+      in: { length: '4', width: '4', height: '2.4', insulation: 'good', outside: '2', heater: '1' },
+      out: { 'Estimated heater size': '1.5 kW', 'Your fixed heating': 'About 0.5 kW short' },
+      why: '38.4 m³ x 1.2 x 16 = 0.74 kW, but the standard does not count a heater under 1.5 kW.',
     },
   ],
   "healthy-homes-ventilation": [
@@ -267,16 +283,26 @@ const cases: Cases = {
       why: "310 - 10 = 300 x 70% = 210, held at 165; less 25% of 100 = 25 gives 140.",
     },
   ],
-  "boarder-income-tax": [
+  'boarder-income-tax': [
     {
-      in: { boarders: "2", board: "300", weeks: "40", cost: "245", rate: "30.0" },
-      out: { "Do you pay tax?": "Yes, on part of it", "Taxable income": "$4,400", "Estimated tax": "$1,320.00", "Weekly board with no tax": "$490 for 2 boarders" },
-      why: "2 x 55 over x 40 weeks = 4,400; 30% = 1,320.",
+      in: { boarders: '1', board: '400', weeks: '52', people: '3', home: 'own', price: '480000', supplement: '0', transport: '0', cost: '245', rate: '30.0' },
+      out: { 'Do you pay tax?': 'Yes, on part of it', 'Board received': '$20,800', 'Standard costs in total': '$19,140', 'Taxable income': '$1,660', 'Estimated tax': '$498.00', 'Weekly board with no tax': '$368 for 1 boarder' },
+      why: 'The IR1255 owner example: 4% of 480,000 = 19,200, a third is 6,400. Plus 245 x 52 = 12,740 is 19,140. 20,800 - 19,140 = 1,660 x 30%.',
     },
     {
-      in: { boarders: "1", board: "240", weeks: "50", cost: "245", rate: "33.0" },
-      out: { "Do you pay tax?": "No tax to pay", "Board received": "$12,000", "Estimated tax": "$0.00" },
-      why: "240 a week is under the 245 standard cost.",
+      in: { boarders: '1', board: '300', weeks: '48', people: '2', home: 'rent', rent: '350', supplement: '0', transport: '0', cost: '245', rate: '30.0' },
+      out: { 'Do you pay tax?': 'No tax to pay', 'Standard costs in total': '$20,160', 'Taxable income': '$0', 'Estimated tax': '$0.00' },
+      why: 'The IR1255 renter example: rent of 18,200 x 1/2 x 48/52 = 8,400 (they round 48/52 to 0.92 and get 8,372). Plus 245 x 48 = 11,760.',
+    },
+    {
+      in: { boarders: '2', board: '500', weeks: '26', people: '4', home: 'rent', rent: '400', supplement: '4800', transport: '600', cost: '245', rate: '17.5' },
+      out: { 'Board received': '$26,000', 'Standard costs in total': '$17,340', 'Taxable income': '$8,660', 'Estimated tax': '$1,515.50' },
+      why: '(20,800 - 4,800) x 2/4 x 26/52 = 4,000. Weekly 2 x 245 x 26 = 12,740. Plus 600 transport = 17,340. 26,000 - 17,340 = 8,660 x 17.5%.',
+    },
+    {
+      in: { boarders: '3', people: '3' },
+      error: 'Count yourself',
+      why: 'Someone other than the boarders has to live there.',
     },
   ],
   "airbnb-income": [

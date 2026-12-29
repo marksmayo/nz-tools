@@ -23,8 +23,10 @@ const cases: Cases = {
     { in: { temp: '-10', wind: '20' }, out: { 'Feels like': '-17.9 °C', 'Colder than the air by': '7.9 °C', 'What it means': 'Very cold: high risk of hypothermia without full cover' }, why: 'The published wind chill chart gives -18 at -10 °C and 20 km/h; the formula worked separately gives -17.86.' },
     { in: { temp: '5', wind: '40' }, out: { 'Feels like': '-0.7 °C', 'What it means': 'Cold: wear windproof layers, hat and gloves' }, why: '40^0.16 = 1.8043. 13.12 + 3.1075 - 20.515 + 3.577 = -0.71.' },
     { in: { temp: '10', wind: '10' }, out: { 'Feels like': '8.6 °C', 'What it means': 'Cool: keep a windproof layer handy' }, why: '10^0.16 = 1.44544. 13.12 + 6.215 + 1.44544 x (3.965 - 11.37) = 8.63.' },
-    { in: { temp: '-20', wind: '50' }, out: { 'Feels like': '-35.4 °C', 'What it means': 'Bare skin can freeze within about 30 minutes' }, why: 'The published chart gives -35 at -20 °C and 50 km/h; formula -35.40.' },
+    { in: { temp: '-20', wind: '50' }, out: { 'Feels like': '-35.4 °C', 'What it means': 'Bare skin can freeze in 10 to 30 minutes' }, why: 'The published chart gives -35 at -20 °C and 50 km/h; formula -35.40.' },
     { in: { temp: '5', wind: '3' }, error: 'at least 5 km/h', why: 'The index is not defined for wind under about 5 km/h.' },
+    { in: { temp: '-30', wind: '80' }, out: { 'Feels like': '-52.4 °C', 'What it means': 'Bare skin can freeze in 2 to 5 minutes' }, why: '80^0.16 = 2.0160. 13.12 - 18.645 - 22.922 - 23.980 = -52.43.' },
+    { in: { temp: '-25', wind: '50' }, out: { 'What it means': 'Bare skin can freeze in 5 to 10 minutes' }, why: 'The published chart gives -42 at -25 °C and 50 km/h.' },
   ],
   'heat-index': [
     { in: { temp: '32.2222', humidity: '70' }, out: { 'Feels like': '41.1 °C', 'Heat stress level': 'Danger', 'In full sun, up to': '49.1 °C' }, why: 'The US chart gives 106 °F at 90 °F and 70%. The regression gives 105.92 °F = 41.07 °C.' },
@@ -53,6 +55,7 @@ const cases: Cases = {
     { in: { uv: '12', skin: 'ii', ground: 'grass', spf: '50' }, out: { 'Skin can start to burn in': '13 min', 'With sunscreen as most people apply it': '2 h', 'Sun protection': 'Needed: cover up, shade, hat, sunscreen, sunglasses' }, why: '250 J / (1.5 x 12) = 13.9 min, rounded down. x 16.7 is over the 2 h cap.' },
     { in: { uv: '2', skin: 'i', ground: 'grass', spf: '1' }, out: { 'Skin can start to burn in': '1 h 6 min', 'With sunscreen as most people apply it': '1 h 6 min', 'Sun protection': 'Usually not needed, except near snow or water' }, why: '200 / 3 = 66.7 min. SPF 1 adds nothing.' },
     { in: { uv: '10', skin: 'i', ground: 'sand', spf: '9' }, out: { 'Skin can start to burn in': '11 min', 'With sunscreen as most people apply it': '34 min' }, why: '200 / (15 x 1.15) = 11.6 min. A third of SPF 9 is 3, so 34.8 min.' },
+    { in: { uv: '3', skin: 'vi', ground: 'grass', spf: '50' }, out: { 'Skin can start to burn in': '3 h 42 min', 'With sunscreen as most people apply it': 'Put it on again every 2 hours' }, why: '1,000 / 4.5 = 222 min, longer than sunscreen lasts.' },
   ],
   'sunscreen-amount': [
     { in: { adults: '2', children: '2', wear: 'shorts', hours: '4', days: '7', childShare: '50', bottle: '200', price: '20' }, out: { 'Sunscreen needed': '1,050 mL', 'Bottles to buy': '6 bottles', Cost: '$120.00', 'Each adult, each time': '25 mL (5 teaspoons)', 'Times a day': '2' }, why: '25 mL x (2 + 1) x 2 times x 7 days = 1,050 mL, which is 5.25 bottles, so 6.' },
@@ -61,9 +64,10 @@ const cases: Cases = {
   'uv-by-month': [
     { in: { town: 'auckland', month: 'm1', ozone: '290' }, out: { 'Clear-sky peak UV index': '11.7', Level: 'Extreme', 'Highest month': 'December' }, why: 'A separate solar position calculation puts the 21 January noon sun at 73 degrees, and the formula gives 11.71.' },
     { in: { town: 'timaru', month: 'm1', ozone: '290' }, out: { 'Clear-sky peak UV index': '10.4', Level: 'Very high', 'Months at 3 or more': '9' }, why: 'Separate calculation: 10.38, with May, June and July at 1.7, 1.2 and 1.6.' },
-    { in: { town: 'auckland', month: 'm3', ozone: '290' }, out: { 'Clear-sky peak UV index': '7.6', Level: 'High' }, why: 'Separate calculation: 7.56 on 21 March.' },
+    { in: { town: 'auckland', month: 'm3', ozone: '290' }, out: { 'Clear-sky peak UV index': '7.6', Level: 'Very high' }, why: 'Separate calculation: 7.56 on 21 March, reported as 8.' },
     { in: { town: 'auckland', month: 'm4', ozone: '290' }, out: { 'Clear-sky peak UV index': '4.8', Level: 'Moderate' }, why: 'Separate calculation: 4.78 on 21 April.' },
-    { in: { town: 'invercargill', month: 'm6', ozone: '290' }, out: { 'Clear-sky peak UV index': '1.0', Level: 'Low', 'Months at 3 or more': '7' }, why: 'Separate calculation: 0.99. April to August are all under 3.' },
+    { in: { town: 'invercargill', month: 'm6', ozone: '290' }, out: { 'Clear-sky peak UV index': '1.0', Level: 'Low', 'Months at 3 or more': '9' }, why: 'Separate calculation: 0.99. Only May, June and July stay under 3: April is 2.8 and August 2.7, both reported as 3.' },
+    { in: { town: 'wellington', month: 'm1', ozone: '290' }, out: { 'Clear-sky peak UV index': '11.0', Level: 'Extreme' }, why: 'Rounds to 11, where extreme starts.' },
   ],
   'beaufort-wind': [
     { in: { speed: '34', unit: 'knots' }, out: { 'Beaufort force': 'Force 8: Gale', 'Kilometres an hour': '63.0 km/h', 'Metres a second': '17.5 m/s' }, why: 'Gale starts at 34 knots. 34 x 1.852 = 62.97 km/h = 17.49 m/s.' },
@@ -125,11 +129,13 @@ const cases: Cases = {
     { in: { width: '8', depth: '0.3', deepest: '0.4', float: '10', seconds: '15', thigh: '0.6', signs: '' }, out: { Decision: 'No limit reached, but if in doubt stay out', 'Surface speed': '0.67 m/s (2.4 km/h)', 'River flow': '1.36 cumecs', 'Depth times speed': '0.27', 'Reasons against': '0' }, why: '10 / 15 = 0.667 m/s. 8 x 0.3 x 0.667 x 0.85 = 1.36. 0.4 x 0.667 = 0.267.' },
     { in: { deepest: '0.7', float: '10', seconds: '5', thigh: '0.6', signs: 'dirty' }, out: { Decision: 'Do not cross', 'Surface speed': '2.00 m/s (7.2 km/h)', 'Depth times speed': '1.40', 'Reasons against': '4' }, why: '0.7 is over 0.6, 2 m/s is over 1, 1.4 is over 0.5 and a warning sign is ticked.' },
     { in: { deepest: '0.6', float: '10', seconds: '20', thigh: '0.6', signs: '' }, out: { Decision: 'Do not cross', 'Reasons against': '1' }, why: 'Exactly thigh deep is too deep, even at 0.5 m/s (0.3 depth times speed).' },
+    { in: { depth: '1.5', deepest: '0.4', float: '10', seconds: '25', thigh: '0.6', signs: '' }, out: { Decision: 'Do not cross', 'Depth times speed': '0.60', 'Reasons against': '2' }, why: 'An average of 1.5 m means some of it is at least that deep, whatever was typed for the deepest part. 1.5 x 0.4 = 0.6.' },
   ],
   'star-darkness': [
     { in: { town: 'timaru', date: '2026-12-28' }, out: { 'Fully dark from': '11:50 pm', 'Fully dark until': '3:25 am', 'Hours of full darkness': '3 h 35 min', Sunset: '9:20 pm', Moonlight: 'Bright: hides faint stars while the moon is up' }, why: 'Separate minute-by-minute solar altitude scan: -18° at 23:48.9 and 03:24.2, sunset 21:21.7. The moon is 4 days past full.' },
     { in: { town: 'auckland', date: '2026-06-21' }, out: { 'Fully dark from': '6:45 pm', 'Fully dark until': '6:00 am', 'Hours of full darkness': '11 h 15 min', Sunset: '5:10 pm', Moonlight: 'Some moonlight' }, why: 'Separate scan: 18:44.8, 06:00.8 and sunset 17:11.7. The moon is just before first quarter.' },
     { in: { town: 'timaru', date: '2027-07-04' }, out: { 'Fully dark until': '6:25 am', 'Moon lit at midnight': '0%', Moonlight: 'Dark: good for faint stars' }, why: 'Separate scan: 06:26.4. New moon is on 4 July 2027.' },
+    { in: { town: 'auckland', date: '2027-09-25' }, out: { 'Fully dark from': '7:45 pm', 'Fully dark until': '5:40 am', 'Hours of full darkness': '8 h 55 min' }, why: 'Clocks go forward at 2 am on 26 September, so 9 h 55 min by the clock is an hour less in fact, close to the night before (8 h 55 min).' },
   ],
 };
 export default cases;

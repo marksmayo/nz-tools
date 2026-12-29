@@ -209,6 +209,22 @@ const cases: Cases = {
       error: 'break is longer than the shift',
       why: 'A 90 minute break does not fit in one hour.',
     },
+    {
+      in: { shifts: 'Mon 08:30-12:00, 13:00-17:00' },
+      error: 'split shift on its own line',
+      why: 'Counting only one half would underpay by 3.5 hours.',
+    },
+    {
+      in: { shifts: '2026-12-01 08:30-12:00\n2026-12-01 13:00-17:00', rate: '28' },
+      out: { 'Total hours': '7 h 30 min', 'Gross pay': '$210.00' },
+      why: 'The same split shift on two lines: 3.5 + 4 = 7.5 hours x 28.',
+    },
+    {
+      in: { shifts: 'Mon 09:00-05:30' },
+      out: { 'Total hours': '20 h 30 min' },
+      note: '5:30 in the afternoon is 17:30',
+      why: '05:30 is before 09:00, so it is read as the next morning: 24 - 3.5 = 20.5 hours.',
+    },
   ],
   'shift-pay': [
     {

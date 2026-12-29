@@ -2,6 +2,7 @@ import { addDays, clock, MONTHS, ymd, year } from '../../lib/dates';
 import { hm, pct } from '../../lib/format';
 import { illumination, nzTime } from '../../lib/outdoors';
 import { sunTimes } from '../../lib/sun';
+import { nightLength } from '../../lib/zones';
 import { defineTool } from '../../lib/types';
 import { town, TOWN_OPTIONS, type Town } from '../../data/towns';
 
@@ -32,7 +33,7 @@ export default defineTool({
       results: [
         { label: 'Fully dark from', value: clock(five(d.from)) },
         { label: 'Fully dark until', value: clock(five(d.to)) },
-        { label: 'Hours of full darkness', value: hm(five(d.to) - five(d.from)) },
+        { label: 'Hours of full darkness', value: hm(nightLength(date, five(d.from), five(d.to))) },
         { label: 'Sunset', value: clock(five(dark(date, p, 90.833).from)) },
         { label: 'Moon lit at midnight', value: pct(moon * 100, 0) },
         { label: 'Moonlight', value: moon < 0.25 ? 'Dark: good for faint stars' : moon < 0.6 ? 'Some moonlight' : 'Bright: hides faint stars while the moon is up' },

@@ -1,5 +1,6 @@
 /** Moon maths for the outdoors tools. Main terms only: phase times are good to about a quarter of an hour. */
-import { clock, isDaylightSaving, shortDate, today } from './dates';
+import { clock, shortDate, today } from './dates';
+import { NZ, nzToUtc, zoneTime } from './zones';
 
 const DAY = 86_400_000;
 const J2000 = Date.UTC(2000, 0, 1, 12);
@@ -27,13 +28,11 @@ export function nextPhase(t: number, angle: number): number {
   return x;
 }
 /** Milliseconds for a NZ clock hour on a date. */
-export const nzTime = (iso: string, hour: number) =>
-  Date.parse(`${iso}T00:00:00Z`) + (hour - (isDaylightSaving(iso) ? 13 : 12)) * 3_600_000;
+export const nzTime = (iso: string, hour: number) => nzToUtc(iso, hour * 60);
 /** NZ calendar date of a moment. */
 export const nzDate = (t: number) => today(new Date(t));
 /** "24 December 2026, about 2 pm" (to the nearest hour) */
 export const nzStamp = (t: number) => {
-  const near = Math.round(t / 3_600_000) * 3_600_000;
-  const iso = nzDate(near);
-  return `${shortDate(iso)}, about ${clock((near - nzTime(iso, 0)) / 60_000).replace(':00', '')}`;
+  const { date, mins } = zoneTime(NZ, Math.round(t / 3_600_000) * 3_600_000);
+  return `${shortDate(date)}, about ${clock(mins).replace(':00', '')}`;
 };

@@ -21,8 +21,9 @@ export default defineTool({
   ],
   run({ from, date, cycle, now }) {
     const due = addDays(date, { period: 252 + cycle, conception: 266, ivf5: 261, ivf3: 263 }[from]);
-    const days = 280 - diffDays(now, due);
-    if (days < 0) throw new ToolError('The progress date is before the pregnancy starts. Check both dates.');
+    // A cycle over 28 days puts the counted start after the last period, so the first days count as 0.
+    const days = Math.max(0, 280 - diffDays(now, due));
+    if (now < date) throw new ToolError('The progress date is before the pregnancy starts. Check both dates.');
     if (days > 308) throw new ToolError('That is more than 44 weeks. Check the dates, and if you are pregnant and past your due date call your midwife now.');
     const start = addDays(due, -280);
     const row = (name: string, weeks: number) => [name, shortDate(addDays(start, weeks * 7))];

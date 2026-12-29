@@ -55,7 +55,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Side by side, per year',
-        head: ['', 'Job A', 'Job B'],
+        head: ['Item', 'Job A', 'Job B'],
         rows: ([['Take-home pay', 'net'], ['Your KiwiSaver', 'own'], ['Employer KiwiSaver after tax', 'boss'], ['Commuting', 'cost'], ['Yearly value', 'total'], ['Value per hour worked', 'hourly']] as const)
           .map(([name, k]) => [name, money(a[k]), money(b[k])]),
       }],

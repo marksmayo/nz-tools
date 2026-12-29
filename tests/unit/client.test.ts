@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { mountSearch, search, type Entry } from '../../src/client/search';
-import { mountTool, readForm, shareFragment, writeForm } from '../../src/client/tool';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadIndex, mountSearch, search, type Entry } from '../../src/client/search';
+import { start } from '../../src/client/start';
+import { mountTool, readForm, readFragment, shareFragment, writeForm } from '../../src/client/tool';
 import { renderFields } from '../../src/lib/form';
 import { defineTool, type Tool } from '../../src/lib/types';
 
@@ -13,15 +14,17 @@ const tool = defineTool({
     extra: { type: 'text', label: 'E', default: 'hi', showIf: { field: 's', in: ['b'] } },
     m: { type: 'multi', label: 'M', options: { x: 'X', y: 'Y' }, default: ['x'] },
     c: { type: 'checkbox', label: 'C', default: false },
+    d: { type: 'date', label: 'D', default: '2026-01-01' },
   },
   run: (v) => ({
     results: [{ label: 'Double', value: String(v.n * 2) }, { label: 'Rest', value: `${v.m.join('+')}/${v.c}` }],
     charts: [{ type: 'bar', title: 'C', labels: ['a', 'b'], series: [{ name: 'S', values: [v.n, 1] }] }],
+    tables: [{ caption: 'T', head: ['A'], rows: [[String(v.n)]] }],
   }),
 }) as unknown as Tool;
 
 const page = (share = true) => {
-  document.body.innerHTML = `<div id="tool"><form>${renderFields(tool.inputs)}${share ? '<button type="button" data-action="share"></button>' : ''}<button type="button" data-action="reset"></button><span class="copied"></span></form><p class="problem"></p><div class="result"></div></div>`;
+  document.body.innerHTML = `<div id="tool"><form>${renderFields(tool.inputs)}${share ? '<button type="button" data-action="share"></button>' : ''}<button type="button" data-action="reset"></button><span class="copied"></span></form><p class="problem"></p><div class="result"></div><p class="spoken" role="status"></p></div>`;
   const root = document.getElementById('tool')!;
   mountTool(root, tool);
   return root;
@@ -106,8 +109,75 @@ describe('tool page', () => {
     page();
     const form = $<HTMLFormElement>('form');
     writeForm(form, tool, { n: '3', c: 'true', m: 'y' });
-    expect(readForm(form, tool)).toEqual({ n: '3', s: 'a', extra: 'hi', m: 'y', c: 'true' });
+    expect(readForm(form, tool)).toEqual({ n: '3', s: 'a', extra: 'hi', m: 'y', c: 'true', d: '2026-01-01' });
     expect(shareFragment(tool, readForm(form, tool))).toBe('n=3&m=y&c=true');
+  });
+  it('always puts a date that starts as today in the link, as tomorrow it would be a different day', () => {
+    const dated = { inputs: { on: { type: 'date', label: 'On', default: 'today' } } } as unknown as Tool;
+    expect(shareFragment(dated, { on: '2026-12-29' })).toBe('on=2026-12-29');
+  });
+  it('reads only its own inputs from the address', () => {
+    expect(readFragment(tool, '#n=7&zebra=1')).toEqual({ n: '7' });
+    expect(readFragment(tool, '#main')).toBeUndefined();
+    expect(readFragment(tool, '#toString=1')).toBeUndefined();
+    expect(readFragment(tool, '')).toBeUndefined();
+  });
+  it('updates when a shared link opens in the same tab, and ignores other fragments', () => {
+    page();
+    type('#f-n', '50');
+    history.replaceState(null, '', '#n=8');
+    window.dispatchEvent(new Event('hashchange'));
+    expect($('.headline dd').textContent).toBe('16');
+    type('#f-n', '9');
+    history.replaceState(null, '', '#main');
+    window.dispatchEvent(new Event('hashchange'));
+    expect($('.headline dd').textContent).toBe('18');
+  });
+  it('redraws only when the width changes', () => {
+    page();
+    const before = $('.headline');
+    window.dispatchEvent(new Event('resize'));
+    expect($('.headline')).toBe(before);
+    Object.defineProperty($('.result'), 'clientWidth', { value: 400, configurable: true });
+    window.dispatchEvent(new Event('resize'));
+    expect($('.headline')).not.toBe(before);
+    expect($('.plot svg').getAttribute('viewBox')).toContain(' 400 ');
+  });
+  it('keeps a table open while you type', () => {
+    page();
+    $<HTMLDetailsElement>('details').open = true;
+    type('#f-n', '6');
+    expect($<HTMLDetailsElement>('details').open).toBe(true);
+  });
+  describe('with a screen reader', () => {
+    beforeEach(() => { vi.useFakeTimers(); });
+    afterEach(() => { vi.useRealTimers(); });
+    it('speaks the main answer once typing stops, not on every key', () => {
+      page();
+      vi.advanceTimersByTime(1000);
+      expect($('.spoken').textContent).toBe('');
+      type('#f-n', '1');
+      vi.advanceTimersByTime(300);
+      type('#f-n', '12');
+      vi.advanceTimersByTime(300);
+      expect($('.spoken').textContent).toBe('');
+      vi.advanceTimersByTime(300);
+      expect($('.spoken').textContent).toBe('Double: 24');
+    });
+    it('speaks a problem', () => {
+      page();
+      type('#f-n', 'zebra');
+      vi.advanceTimersByTime(600);
+      expect($('.spoken').textContent).toBe('Check the highlighted fields.');
+    });
+  });
+  it('starts the tool named on the page', async () => {
+    page();
+    const root = document.getElementById('tool')!;
+    delete root.dataset.ready;
+    root.dataset.tool = 'y/x';
+    await start({ '../tools/y/x.ts': async () => ({ default: tool }) });
+    expect(root.dataset.ready).toBe('true');
   });
 });
 
@@ -152,6 +222,41 @@ describe('search', () => {
     type('input', '');
     await tick();
     expect(status()).toBe('');
+  });
+  it('ignores apostrophes of either kind', () => {
+    const kings = [{ ...entries[0], title: 'King’s Birthday' }];
+    for (const q of ['kings', "king's", 'king’s']) expect(search(kings, q)).toHaveLength(1);
+  });
+  it('says so when a long list is cut short', async () => {
+    document.body.innerHTML = '<div id="s"><input><p role="status"></p><ul></ul></div>';
+    mountSearch(document.getElementById('s')!, async () => Array.from({ length: 20 }, (_, i) => ({ ...entries[0], url: `/${i}/` })));
+    type('input', 'mortgage');
+    await tick();
+    expect($('ul').children).toHaveLength(12);
+    expect($('[role="status"]').textContent).toBe('Best 12 matches');
+  });
+  it('explains a failed download and tries again on the next key', async () => {
+    document.body.innerHTML = '<div id="s"><input><p role="status"></p><ul><li>old</li></ul></div>';
+    const load = vi.fn().mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(entries);
+    mountSearch(document.getElementById('s')!, load);
+    $('input').dispatchEvent(new Event('focus'));
+    await tick();
+    type('input', 'mort');
+    await tick();
+    expect($('[role="status"]').textContent).toBe('Search did not load. Check your connection and try again.');
+    expect($('ul').children).toHaveLength(0);
+    type('input', 'mortgage');
+    await tick();
+    expect($('[role="status"]').textContent).toBe('3 tools found');
+    expect(load).toHaveBeenCalledTimes(3);
+  });
+  it('downloads the index', async () => {
+    const fetched = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => entries }).mockResolvedValueOnce({ ok: false, status: 503 });
+    vi.stubGlobal('fetch', fetched);
+    expect(await loadIndex()).toEqual(entries);
+    expect(fetched).toHaveBeenCalledWith('/search.json');
+    await expect(loadIndex()).rejects.toThrow('503');
+    vi.unstubAllGlobals();
   });
   it('loads on focus and copes without a form', async () => {
     document.body.innerHTML = '<div id="s"><input><p role="status"></p><ul></ul></div>';

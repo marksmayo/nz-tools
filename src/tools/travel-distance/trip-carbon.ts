@@ -1,7 +1,7 @@
 import { town, TOWN_OPTIONS } from '../../data/towns';
 import { distanceKm } from '../../lib/geo';
 import { kgText, kmText, requireDifferent, ROAD_NOTE, route } from '../../lib/travel-distance';
-import { defineTool } from '../../lib/types';
+import { defineTool, ToolError } from '../../lib/types';
 
 const factor = (label: string, value: number, unit: string, help: string) =>
   ({ type: 'number', label, default: value, min: 0, max: 2, suffix: unit, help } as const);
@@ -29,6 +29,7 @@ export default defineTool({
   run({ from, to, people, car, ev, bus, train, plane }) {
     requireDifferent(from, to);
     const r = route(from, to);
+    if (r.km === 0) throw new ToolError('This trip is all ferry, and ferry emissions are not included here. Choose a town further on.');
     const air = distanceKm(town(from), town(to));
     const modes: [string, number][] = [
       ['Petrol car', r.km * car], ['Electric car', r.km * ev], ['Coach', r.km * bus * people],

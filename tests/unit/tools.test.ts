@@ -50,6 +50,10 @@ for (const { id } of CATEGORIES.filter((c) => !only || c.id === only)) {
           const labels = run.output.results.map((r) => r.label);
           expect(new Set(labels).size).toBe(labels.length);
           expect(renderOutput(run.output)).not.toMatch(/NaN|Infinity|undefined/);
+          for (const t of run.output.tables ?? []) {
+            expect(t.head.every((h) => h.trim() !== ''), `every column of "${t.caption}" needs a heading`).toBe(true);
+            for (const r of t.rows) expect(r).toHaveLength(t.head.length);
+          }
           for (const c of run.output.charts ?? []) {
             expect(c.series.length).toBeLessThanOrEqual(4);
             for (const s of c.series) expect(s.values).toHaveLength(c.labels.length);
@@ -65,6 +69,7 @@ for (const { id } of CATEGORIES.filter((c) => !only || c.id === only)) {
           if (!run.ok) throw new Error(`${run.message} ${JSON.stringify(run.fields)}`);
           const got = Object.fromEntries(run.output.results.map((r) => [r.label, r.value]));
           expect(got).toMatchObject(c.out!);
+          if (c.note !== undefined) expect((run.output.notes ?? []).join(' ')).toContain(c.note);
           expect(renderOutput(run.output)).not.toMatch(/NaN|Infinity|undefined/);
         }));
       });

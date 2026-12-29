@@ -1,6 +1,6 @@
 import { num } from '../../lib/format';
 import { parseTime, duration } from '../../lib/health-fitness';
-import { defineTool } from '../../lib/types';
+import { defineTool, ToolError } from '../../lib/types';
 
 export default defineTool({
   slug: 'swim-pace',
@@ -22,6 +22,7 @@ export default defineTool({
   run({ pool, own, distance, time, goal }) {
     const size = { 25: 25, 33: 100 / 3, 50: 50, own }[pool];
     const perM = parseTime(time) / distance;
+    if (perM < 0.4) throw new ToolError('That is faster than any swimmer. Check the distance and time. Write hours as 1:05:00, not 1:05.');
     const lengths = (m: number) => Math.ceil(m / size - 1e-9);
     return {
       results: [

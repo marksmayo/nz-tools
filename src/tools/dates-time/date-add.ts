@@ -26,14 +26,20 @@ export default defineTool({
       return unit === 'days' ? addDays(date, k) : unit === 'weeks' ? addDays(date, k * 7) : addMonths(date, unit === 'months' ? k : k * 12);
     };
     const end = shift(amount);
-    const steps = [1, 2, 3, 4, 5, 6].map((i) => i * Math.max(1, amount));
+    const rows = [1, 2, 3, 4, 5, 6].map((i) => i * Math.max(1, amount)).flatMap((n) => {
+      try {
+        return [[String(n), longDate(shift(n))]];
+      } catch {
+        return []; // Past the year 9999. The answer above is still fine.
+      }
+    });
     return {
       results: [
         { label: 'Date', value: longDate(end) },
         { label: 'Days from the start date', value: plural(Math.abs(diffDays(date, end)), 'day') },
         { label: 'Start date', value: longDate(date) },
       ],
-      tables: [{ caption: 'Keep going', head: [UNITS[unit], 'Date'], rows: steps.map((n) => [String(n), longDate(shift(n))]) }],
+      tables: [{ caption: 'Keep going', head: [UNITS[unit], 'Date'], rows }],
     };
   },
 });

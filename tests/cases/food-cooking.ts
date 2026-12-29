@@ -32,6 +32,10 @@ const cases: Cases = {
     { in: { ingredients: '2 400 g cans tomatoes', serves: '4', want: '8' }, out: { 'First amount becomes': '4 x 400 g cans tomatoes' }, why: 'Two cans become four; the 400 g can size stays.' },
     { in: { ingredients: '1/0 cup oil' }, error: 'cannot be 0', why: 'A fraction over zero has no value.' },
     { in: { ingredients: 'Salt' }, error: 'No amounts found', why: 'There is no number to scale.' },
+    { in: { ingredients: '.5 cup oil', serves: '2', want: '4' }, out: { 'First amount becomes': '1 cup oil' }, why: '0.5 x 2 = 1, with no 0 before the point.' },
+    { in: { ingredients: '2-3 carrots', serves: '2', want: '4' }, out: { 'First amount becomes': '4-6 carrots' }, why: 'Both ends of a range are doubled.' },
+    { in: { ingredients: '1-1/2 cups flour', serves: '2', want: '4' }, out: { 'First amount becomes': '3 cups flour' }, why: 'Some recipes write one and a half this way: 1.5 x 2 = 3.' },
+    { in: { ingredients: '123456789 g flour' }, error: 'too big to scale', why: 'A barcode or a slip of the keyboard, not an amount.' },
   ],
   'cake-tin': [
     { in: { fromShape: 'round', fromSize: '20', toShape: 'square', toSize: '20', eggs: '3' }, out: { 'Multiply the recipe by': '1.27', 'Eggs to use': '3.8', 'Depth if you do not scale': '79% of the recipe depth', Verdict: 'Scale up, your tin is bigger' }, why: '400 / (pi x 100 = 314.16) = 1.273; 3 x 1.273 = 3.8; 1 / 1.273 = 78.5%.' },
@@ -50,7 +54,8 @@ const cases: Cases = {
   'christmas-ham': [
     { in: { people: '12', leftovers: '6', cut: 'bone', portion: '200', serve: '13:00' }, out: { 'Ham to buy': '5.5 kg', 'Glaze to make': '330 ml', 'Oven time at 160°C': '1 h 50 min', 'Put it in at': '10:50 am', 'Glaze it at': '12:00 pm', 'Meat needed': '3.6 kg' }, why: '18 x 200 = 3,600 g / 0.7 = 5,143 g, up to 5.5 kg; x 60 = 330 ml; x 20 = 110 min; out at 12:40.' },
     { in: { people: '2', leftovers: '0', cut: 'boneless', portion: '200' }, out: { 'Ham to buy': '0.5 kg', 'Oven time at 160°C': '1 h', 'Meat needed': '400 g' }, why: '400 / 0.95 = 421 g, up to 500 g; 10 min is lifted to the 60 min minimum.' },
-    { in: { people: '100', leftovers: '0', cut: 'bone', portion: '200' }, out: { 'Ham to buy': '29 kg' }, why: '20,000 / 0.7 = 28,571 g, up to 29 kg.' },
+    { in: { people: '100', leftovers: '0', cut: 'bone', portion: '200' }, out: { 'Ham to buy': '3 hams of 10 kg each', 'Glaze to make': '1,800 ml', 'Oven time at 160°C': '3 h 20 min' }, why: '20,000 / 0.7 = 28,571 g, more than two 10 kg hams. A third each is 9.52, up to 10 kg. 30 x 60 = 1,800 ml and 10 x 20 = 200 min.' },
+    { in: { people: '25', leftovers: '0', cut: 'bone', portion: '210' }, out: { 'Ham to buy': '7.5 kg' }, why: '5,250 / 0.7 is exactly 7,500 g, so there is nothing to round up.' },
   ],
   'roast-chicken': [
     { in: { size: '16', style: 'plain', serve: '18:00' }, out: { 'Roasting time': '1 h 24 min', 'Put it in the oven at': '4:21 pm', 'Check it at': '5:35 pm' }, why: '1.6 kg = 3.2 lots x 20 + 20 = 84 min; out at 17:45, in at 16:21.' },
@@ -58,15 +63,20 @@ const cases: Cases = {
   ],
   'turkey-calculator': [
     { in: { people: '10', each: '500', state: 'frozen', date: '2026-12-25', serve: '13:00' }, out: { 'Turkey to buy': '5 kg', 'Move to the fridge on': 'Monday, 21 December 2026', 'Fridge thawing time': '3 days', 'Roasting time': '3 h 20 min', 'Put it in the oven at': '9:10 am' }, why: '5 kg / 2 = 2.5, up to 3 days, plus 1 spare: 4 days before Friday 25 December. 5 x 40 = 200 min; 13:00 - 0:30 - 3:20 = 9:10.' },
-    { in: { people: '20', each: '500', state: 'fresh', date: '2026-12-25', serve: '13:00' }, out: { 'Turkey to buy': '10 kg', 'Roasting time': '6 h 40 min', 'Put it in the oven at': '5:50 am' }, why: '20 x 0.5 = 10 kg x 40 = 400 min; 12:30 - 6:40 = 5:50.' },
+    { in: { people: '20', each: '500', state: 'fresh', date: '2026-12-25', serve: '13:00' }, out: { 'Turkey to buy': '2 turkeys of 5 kg each', 'Roasting time': '3 h 20 min', 'Put it in the oven at': '9:10 am' }, why: '20 x 0.5 = 10 kg, over 8 kg, so two birds of 5 kg. 5 x 40 = 200 min; 12:30 - 3:20 = 9:10.' },
+    { in: { people: '40', each: '500', state: 'frozen', date: '2026-12-25', serve: '13:00' }, out: { 'Turkey to buy': '3 turkeys of 7 kg each', 'Move to the fridge on': 'Sunday, 20 December 2026', 'Fridge thawing time': '4 days', 'Roasting time': '4 h 40 min', 'Put it in the oven at': '7:50 am' }, why: '20 kg needs 3 birds of up to 8 kg: 6.67, up to 7 kg each. 7 / 2 = 3.5, up to 4 days, plus 1 spare. 7 x 40 = 280 min before 12:30.' },
+    { in: { people: '1', each: '500', state: 'fresh' }, out: { 'Turkey to buy': '3 kg', 'Roasting time': '2 h' }, why: 'Half a kilogram is not a whole turkey, so the smallest usual size of 3 kg is used: 3 x 40 = 120 min.' },
+    { in: { people: '16', each: '500', state: 'fresh', serve: '05:00' }, out: { 'Turkey to buy': '8 kg', 'Put it in the oven at': '11:10 pm (day before)' }, why: '8 x 40 = 320 min and 30 min rest before 5:00 am is 11:10 pm the night before.' },
   ],
   'hangi-planner': [
     { in: { people: '50', meat: '400', stones: '1.5', heat: '3', cook: '3', serve: '13:00' }, out: { 'Meat to buy': '20 kg', 'Total food': '47.75 kg', 'Stones or irons': '72 kg', 'Light the fire at': '6:00 am', 'Lay the food at': '9:00 am', 'Lift the hāngī at': '12:30 pm' }, why: '400 + 150 + 150 + 100 + 75 + 80 = 955 g x 50 = 47.75 kg; x 1.5 = 71.6. 13:00 back 0:30, 3:00, 0:30, 3:00.' },
     { in: { people: '10', meat: '500', stones: '2', heat: '2', cook: '4', serve: '18:00' }, out: { 'Meat to buy': '5 kg', 'Total food': '10.55 kg', 'Stones or irons': '21 kg', 'Light the fire at': '11:00 am' }, why: '1,055 g x 10 = 10.55 kg; x 2 = 21.1. 18:00 - 0:30 - 4:00 - 0:30 - 2:00 = 11:00.' },
+    { in: { people: '50', heat: '6', cook: '6', serve: '12:00' }, out: { 'Light the fire at': '11:00 pm (day before)', 'Lay the food at': '5:00 am' }, why: '12:00 back 0:30, 6:00, 0:30 is 5:00 am, and 6 more hours is 11 pm the night before.' },
   ],
   'bbq-planner': [
-    { in: { adults: '12', kids: '6', vegetarian: '2', appetite: 'normal' }, out: { Sausages: '27', 'Steaks, chops or patties': '14', 'Vegetarian portions': '4', 'Slices of bread': '30', 'Salad and sides': '3 kg', Sauce: '600 ml', 'Loaves of bread': '2' }, why: '15 adult serves; 2 of 18 people is 1.67 serves, leaving 13.33: x 2 = 26.7 sausages; 1.67 x 2 = 3.3; 30 slices / 18.' },
+    { in: { adults: '12', kids: '6', vegetarian: '2', appetite: 'normal' }, out: { Sausages: '26', 'Steaks, chops or patties': '13', 'Vegetarian portions': '4', 'Slices of bread': '30', 'Salad and sides': '3 kg', Sauce: '600 ml', 'Loaves of bread': '2' }, why: '15 adult serves, 2 of them vegetarian: 13 x 2 = 26 sausages and 2 x 2 = 4 portions. 30 slices / 18.' },
     { in: { adults: '4', kids: '0', vegetarian: '0', appetite: 'light' }, out: { Sausages: '6', 'Steaks, chops or patties': '3', 'Vegetarian portions': '0', 'Salad and sides': '600 g' }, why: '4 serves x 0.75 = 3: 6 sausages, 3 steaks and 600 g of salad.' },
+    { in: { adults: '2', kids: '10', vegetarian: '4', appetite: 'normal' }, out: { 'Vegetarian portions': '6', Sausages: '8' }, why: '2 adults and 2 kids do not eat meat: 3 serves x 2 = 6 portions. 7 - 3 = 4 meat serves x 2 sausages.' },
   ],
   'steak-timer': [
     { in: { thickness: '2.5', doneness: 'mediumRare' }, out: { 'Each side': '3 min 30 s', 'Total cooking': '7 min 00 s', Rest: '4 min' }, why: '2.5 x 1.4 = 3.5 min a side; rest half of 7 = 3.5, shown as 4 min.' },
@@ -89,6 +99,8 @@ const cases: Cases = {
   'baking-powder': [
     { in: { amount: '2', unit: 'cup', leaven: 'powder' }, out: { 'Baking powder': '4 tsp', 'Plain flour': '250 g' }, why: '2 teaspoons a cup x 2 cups; 2 x 125 g.' },
     { in: { amount: '250', unit: 'g', leaven: 'soda' }, out: { 'Baking soda': '1 tsp', 'Cream of tartar': '2 tsp', 'Plain flour in cups': '2' }, why: '250 g is 2 cups needing 4 tsp of powder: 4 x 1/4 and 4 x 1/2.' },
+    { in: { amount: '0.25', unit: 'cup', leaven: 'soda' }, out: { 'Baking soda': '1/8 tsp', 'Cream of tartar': '1/4 tsp' }, why: 'A quarter cup needs 1/2 tsp of powder: a quarter of that is 1/8 and half of it is 1/4.' },
+    { in: { amount: '5', unit: 'g', leaven: 'powder' }, out: { 'Baking powder': 'A pinch' }, why: '5 / 125 x 2 = 0.08 tsp, too little for a measuring spoon.' },
   ],
   'yeast-converter': [
     { in: { from: 'fresh', grams: '20', flour: '500' }, out: { 'Instant yeast': '6.6 g', 'Instant yeast in teaspoons': '2.1 tsp', 'Active dried yeast': '8 g', 'Instant yeast as a share of flour': '1.32%' }, why: '20 x 0.33 = 6.6, / 3.1 = 2.13; 20 x 0.4 = 8; 6.6 / 500 = 1.32%.' },
@@ -112,16 +124,19 @@ const cases: Cases = {
   'coffee-ratio': [
     { in: { method: 'plunger', cups: '2', ml: '250', price: '16', bag: '200' }, out: { Coffee: '33.3 g', 'Level tablespoons, about': '6.7', Water: '500 ml', 'Cost per cup': '$1.33', 'Cups from a bag': '12' }, why: '500 / 15 = 33.3 g, 16.67 g a cup; / 200 x 16 = 1.33; 200 / 16.67 = 12.' },
     { in: { method: 'custom', ratio: '10', cups: '1', ml: '200', price: '16', bag: '200' }, out: { Coffee: '20 g', 'Cost per cup': '$1.60', 'Cups from a bag': '10' }, why: '200 / 10 = 20 g, a tenth of a $16 bag.' },
+    { in: { method: 'espresso', cups: '2', price: '16', bag: '200' }, out: { Coffee: '36 g', Water: '72 ml', 'Cost per cup': '$1.44' }, why: 'Two 36 ml doubles at 1:2 is 72 / 2 = 36 g, 18 g a cup x $0.08 a gram.' },
   ],
   'rice-pasta-portions': [
     { in: { food: 'white', people: '4', serve: 'main' }, out: { 'Weigh out uncooked': '300 g', 'Per person': '75 g', 'Cooked weight, about': '840 g', Water: '450 ml' }, why: '4 x 75 = 300; x 2.8 = 840; x 1.5 = 450.' },
     { in: { food: 'pasta', people: '2', serve: 'big' }, out: { 'Weigh out uncooked': '280 g', 'Cooked weight, about': '616 g', Water: '2.8 L, then drain' }, why: '100 x 1.4 x 2 = 280; x 2.2 = 616; 1 L per 100 g.' },
   ],
   'food-safety-time': [
-    { in: { food: 'leftovers', date: '2026-12-26', now: '2026-12-28', hours: '1' }, out: { Verdict: 'OK to eat or keep chilled', 'Last day to eat it': 'Monday, 28 December 2026', 'Time out of the fridge': 'Under 2 hours: fine' }, why: 'Two days after the 26th is the 28th, so today is the last day.' },
-    { in: { food: 'leftovers', date: '2026-12-25', now: '2026-12-28', hours: '1' }, out: { Verdict: 'Throw it out: more than 2 days old' }, why: 'Three days is over the 2 day limit.' },
-    { in: { food: 'leftovers', date: '2026-12-28', now: '2026-12-28', hours: '5' }, out: { Verdict: 'Throw it out: too long out of the fridge', 'Time out of the fridge': 'Over 4 hours: bin it' }, why: '5 hours is over the 4 hour limit.' },
-    { in: { food: 'leftovers', date: '2026-12-28', now: '2026-12-28', hours: '3' }, out: { Verdict: 'Eat it now, do not put it back in the fridge', 'Time out of the fridge': '2 to 4 hours: eat now' }, why: '3 hours is between 2 and 4.' },
+    { in: { food: 'leftovers', date: '2026-12-24', now: '2026-12-28', hours: '1' }, out: { Verdict: 'OK to eat or keep chilled', 'Last day to eat it': 'Monday, 28 December 2026', 'Time out of the fridge': 'Under 2 hours: fine' }, why: 'Four days after the 24th is the 28th, so today is the last day.' },
+    { in: { food: 'leftovers', date: '2026-12-23', now: '2026-12-28', hours: '1' }, out: { Verdict: 'Throw it out: more than 4 days old', 'Last day to eat it': 'Sunday, 27 December 2026' }, why: 'Five days is over the 4 day limit for leftovers you reheat.' },
+    { in: { food: 'cold', date: '2026-12-25', now: '2026-12-28', hours: '1' }, out: { Verdict: 'Throw it out: more than 2 days old' }, why: 'Three days is over the 2 day limit for rice and food eaten cold.' },
+    { in: { food: 'ham', date: '2026-12-25', now: '2027-01-01', hours: '1' }, out: { Verdict: 'OK to eat or keep chilled', 'Last day to eat it': 'Friday, 1 January 2027' }, why: 'Seven days after Christmas Day is New Year’s Day.' },
+    { in: { food: 'leftovers', date: '2026-12-28', now: '2026-12-28', hours: '5' }, out: { Verdict: 'Throw it out: too long out of the fridge', 'Last day to eat it': 'Do not eat it', 'Time out of the fridge': 'Over 4 hours: bin it' }, why: '5 hours is over the 4 hour limit, so no later date is safe.' },
+    { in: { food: 'leftovers', date: '2026-12-28', now: '2026-12-28', hours: '3' }, out: { Verdict: 'Eat it now or throw it out, do not keep it', 'Last day to eat it': 'Now', 'Time out of the fridge': '2 to 4 hours: eat now' }, why: '3 hours is between 2 and 4.' },
     { in: { food: 'useBy', date: '2026-12-27', now: '2026-12-28', hours: '0' }, out: { Verdict: 'Do not eat it: past its use-by date' }, why: 'One day past a use-by date.' },
     { in: { food: 'bestBefore', date: '2026-12-27', now: '2026-12-28', hours: '0' }, out: { Verdict: 'Past its best but may be fine: check it first', 'Best until': 'Sunday, 27 December 2026' }, why: 'Best-before is about quality, not safety.' },
   ],

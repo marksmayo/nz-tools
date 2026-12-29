@@ -1,4 +1,4 @@
-import { clock, minutes } from '../../lib/dates';
+import { clock, clockDay, minutes } from '../../lib/dates';
 import { hm } from '../../lib/format';
 import { defineTool, ToolError } from '../../lib/types';
 
@@ -21,7 +21,7 @@ export default defineTool({
     finish: { type: 'time', label: 'Time you want to be out by', default: '17:00', help: 'Pick a time well before dark.' },
   },
   how: [
-    "The fit setting is Naismith's rule: 5 km an hour on the flat plus an hour for every 600 m of climbing. The other two settings use slower rates.",
+    "The fit setting is Naismith’s rule: 5 km an hour on the flat plus an hour for every 600 m of climbing. The other two settings use slower rates.",
     'Terrain multiplies the walking time, then breaks are added. The terrain, average and slow allowances are estimates, not official figures. Track signs from the Department of Conservation take priority over this tool.',
   ],
   sources: ['doc'],
@@ -35,7 +35,7 @@ export default defineTool({
       results: [
         { label: 'Total time', value: hm(total) },
         { label: 'Walking time', value: hm(walking) },
-        { label: 'Arrival time', value: clock(minutes(start) + total) },
+        { label: 'Arrival time', value: clockDay(minutes(start) + total) },
         { label: 'Latest start', value: latest < 0 ? 'The day before' : clock(latest) },
       ],
       notes: [

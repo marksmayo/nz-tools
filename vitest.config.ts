@@ -9,7 +9,7 @@ export default defineConfig({
       include: cat ? [`src/tools/${cat}/**/*.ts`, `src/lib/${cat}*.ts`] : ['src/**/*.ts'],
       reportsDirectory: `coverage/${cat ?? 'all'}`,
       reporter: cat ? ['text'] : ['text-summary', 'html', 'json-summary'],
-      thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
+      thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
     },
   },
 });

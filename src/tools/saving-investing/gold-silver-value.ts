@@ -23,8 +23,8 @@ export default defineTool({
       type: 'select', label: 'Silver purity', default: '925', showIf: { field: 'metal', in: ['silver'] },
       options: { '800': '800 silver', '925': 'Sterling (925)', '999': 'Fine silver (999)' },
     },
-    goldSpot: dollars('Gold spot price', 7000, { min: 1, suffix: 'per troy oz', help: 'A placeholder, not today\'s price. Look up the NZ dollar spot price.', showIf: { field: 'metal', in: ['gold'] } }),
-    silverSpot: dollars('Silver spot price', 80, { min: 0.01, suffix: 'per troy oz', help: 'A placeholder, not today\'s price. Look up the NZ dollar spot price.', showIf: { field: 'metal', in: ['silver'] } }),
+    goldSpot: dollars('Gold spot price', 7000, { min: 1, suffix: 'per troy oz', help: 'A placeholder, not today’s price. Look up the NZ dollar spot price.', showIf: { field: 'metal', in: ['gold'] } }),
+    silverSpot: dollars('Silver spot price', 80, { min: 0.01, suffix: 'per troy oz', help: 'A placeholder, not today’s price. Look up the NZ dollar spot price.', showIf: { field: 'metal', in: ['silver'] } }),
     offer: percent('Buyer pays', 80, { suffix: '% of metal value', help: 'An estimate. Get a few quotes, as offers vary a lot.' }),
   },
   how: [

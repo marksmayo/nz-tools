@@ -3,7 +3,8 @@ import { minutes } from '../../lib/dates';
 import { defineTool, ToolError } from '../../lib/types';
 
 const TIME = '([01]\\d|2[0-3]|\\d):([0-5]\\d)';
-const LINE = new RegExp(`^(.*?)\\s*\\b${TIME}\\s*(?:-|to)\\s*${TIME}(?:\\s+(\\d{1,3}))?$`, 'i');
+/** The name cannot hold a time, or a split shift on one line would lose its first half. */
+const LINE = new RegExp(`^((?:(?!\\d:[0-5]\\d).)*?)\\s*\\b${TIME}\\s*(?:-|to)\\s*${TIME}(?:\\s+(\\d{1,3}))?$`, 'i');
 
 export default defineTool({
   slug: 'hours-worked',
@@ -22,7 +23,7 @@ export default defineTool({
   run({ shifts, rate }) {
     const rows = shifts.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
       const m = LINE.exec(line);
-      if (!m) throw new ToolError(`Could not read "${line}". Write it like: Mon 08:30-17:00 30`);
+      if (!m) throw new ToolError(`Could not read "${line}". Write it like: Mon 08:30-17:00 30. Put each half of a split shift on its own line.`);
       const start = minutes(`${m[2].padStart(2, '0')}:${m[3]}`);
       const finish = minutes(`${m[4].padStart(2, '0')}:${m[5]}`);
       const rest = Number(m[6] ?? 0);
@@ -39,6 +40,7 @@ export default defineTool({
         { label: 'Average shift', value: hm(total / rows.length) },
         { label: 'Shifts', value: plural(rows.length, 'shift') },
       ],
+      notes: rows.some((r) => r.worked > 960) ? ['One of these shifts is over 16 hours. Use 24 hour time: 5:30 in the afternoon is 17:30.'] : [],
       tables: [{
         caption: 'Hours by shift', head: ['Shift', 'Break', 'Hours', 'Decimal'],
         rows: rows.map((r) => [r.line, hm(r.rest), hm(r.worked), num(r.worked / 60)]),

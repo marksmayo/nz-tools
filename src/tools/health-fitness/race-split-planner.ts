@@ -1,5 +1,5 @@
 import { num } from '../../lib/format';
-import { parseTime, duration } from '../../lib/health-fitness';
+import { checkPace, parseTime, duration } from '../../lib/health-fitness';
 import { defineTool, ToolError } from '../../lib/types';
 
 export default defineTool({
@@ -20,6 +20,7 @@ export default defineTool({
   ],
   run({ distance, goal, lap, change }) {
     const total = parseTime(goal);
+    checkPace(total / distance);
     if (distance / lap > 120) throw new ToolError('That makes more than 120 splits. Use a longer lap.');
     if (lap > distance) throw new ToolError('The split is longer than the race. Make it shorter.');
     const first = total / (2 - change / 100);

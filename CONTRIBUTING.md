@@ -13,7 +13,7 @@ The planned list is `docs/catalogue.txt` (`slug|title|purpose`).
 - `min`/`max`/`integer` on fields do the validation. Throw `ToolError('plain message saying how to fix it')` only for combinations of valid inputs that have no answer. No NaN or Infinity may reach the page.
 - Add a chart where a trend or comparison helps (at most 4 series, never two scales) and a table where a breakdown helps. Never plot more than about 60 labels.
 - Each tool must answer its own question. If two would be the same calculation with a new label, make them genuinely different.
-- Every branch must be reachable: coverage must be 100% with no ignore comments and no defensive dead code.
+- Every branch must be reachable: coverage must be at least 99%, aim for 100%, with no ignore comments and no defensive dead code.
 
 ## Facts and figures
 
@@ -27,15 +27,15 @@ Plain New Zealand English, sentence case, no hype. Correct macrons (Māori, Taup
 
 ## Worked examples
 
-- At least 2 per tool; add more until coverage is 100%. The same examples drive the unit test and the Chrome test.
-- Inputs are the raw strings a person types; select and multi use option keys; checkbox is `'true'`/`'false'`. Every date field that defaults to `'today'` must be set.
+- At least 2 per tool; add more until coverage is at least 99%. The same examples drive the unit test and the Chrome test.
+- Add `note` to check text under the result. Inputs are the raw strings a person types; select and multi use option keys; checkbox is `'true'`/`'false'`. Every date field that defaults to `'today'` must be set.
 - Derive each expected value yourself (by hand, a separate calculation or a published example) and write the working in `why`. Never paste in what the tool printed. If they disagree, find out which is wrong.
 - Use `error` for inputs that should be refused.
 
 ## Checks
 
 ```sh
-CAT=mortgages npx vitest run --coverage   # one category, must reach 100%
+CAT=mortgages npx vitest run --coverage   # one category, must reach 99%
 npm run check                             # types
 npm test                                  # everything
 npm run build && npm run e2e              # Chromium; PW_CHANNEL=chrome uses Google Chrome

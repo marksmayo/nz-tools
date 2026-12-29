@@ -39,7 +39,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Where the sale money goes',
-        head: ['', 'Amount'],
+        head: ['Item', 'Amount'],
         rows: [['Sale price', sell], ['Mortgage', -mortgage], ['Agent commission', -agent], ['Other costs', -costs], ['Smaller home', -buy], ['Cash freed up', cash]]
           .map(([name, v]) => [name as string, money(v as number, 0)]),
       }],

@@ -1,5 +1,4 @@
 import { TOWNS, slugify, town, type Town } from '../data/towns';
-import { clock } from './dates';
 import { num } from './format';
 import { distanceKm, type Point } from './geo';
 import { ToolError } from './types';
@@ -9,7 +8,7 @@ const LINKS: readonly (readonly [string, string, number, number])[] = [
   ['kaitaia', 'kerikeri', 88, 75], ['kaitaia', 'whangarei', 155, 130], ['kerikeri', 'whangarei', 84, 70],
   ['whangarei', 'auckland', 158, 130], ['auckland', 'hamilton', 125, 90], ['auckland', 'thames', 115, 85],
   ['auckland', 'tauranga', 208, 160], ['thames', 'whitianga', 92, 90], ['thames', 'hamilton', 105, 85],
-  ['thames', 'tauranga', 115, 95], ['whitianga', 'tauranga', 165, 150], ['hamilton', 'tauranga', 107, 85],
+  ['thames', 'tauranga', 115, 95], ['thames', 'rotorua', 146, 110], ['thames', 'taupo', 206, 155], ['whitianga', 'tauranga', 165, 150], ['hamilton', 'tauranga', 107, 85],
   ['hamilton', 'rotorua', 107, 80], ['hamilton', 'taupo', 153, 110], ['hamilton', 'new-plymouth', 240, 200],
   ['hamilton', 'whanganui', 328, 255], ['tauranga', 'whakatane', 93, 75], ['tauranga', 'rotorua', 65, 55],
   ['rotorua', 'whakatane', 85, 65], ['rotorua', 'taupo', 80, 60], ['rotorua', 'new-plymouth', 301, 235],
@@ -23,7 +22,7 @@ const LINKS: readonly (readonly [string, string, number, number])[] = [
   ['blenheim', 'kaikoura', 129, 100], ['blenheim', 'westport', 261, 210], ['blenheim', 'greymouth', 320, 250],
   ['nelson', 'westport', 222, 190], ['nelson', 'greymouth', 290, 230], ['nelson', 'christchurch', 418, 315],
   ['kaikoura', 'christchurch', 181, 150], ['kaikoura', 'westport', 330, 270], ['kaikoura', 'greymouth', 330, 270],
-  ['westport', 'greymouth', 101, 85], ['westport', 'christchurch', 333, 270], ['greymouth', 'christchurch', 243, 210],
+  ['westport', 'greymouth', 101, 85], ['westport', 'christchurch', 333, 270], ['greymouth', 'christchurch', 243, 210], ['greymouth', 'timaru', 314, 230],
   ['greymouth', 'wanaka', 460, 365], ['christchurch', 'timaru', 163, 125], ['christchurch', 'wanaka', 424, 330],
   ['christchurch', 'queenstown', 483, 365], ['timaru', 'oamaru', 84, 65], ['timaru', 'wanaka', 277, 225],
   ['timaru', 'queenstown', 337, 270], ['oamaru', 'dunedin', 113, 90], ['oamaru', 'queenstown', 291, 225],
@@ -87,13 +86,6 @@ export const kmText = (km: number) => `${num(km, 0)} km`;
 export const kgText = (kg: number) => `${num(kg, 0)} kg`;
 export const ROAD_NOTE = 'Road distances and times are approximate. They come from typical highway routes between town centres and leave out stops, traffic, roadworks and closures. Check NZTA Journey Planner before you go.';
 export const FERRY_NOTE = 'This route crosses Cook Strait. Kilometres and driving time cover the road only. The ferry adds about 3 h 30 min at sea and about an hour for vehicle check-in.';
-
-/** Clock time for minutes after midnight on a starting day, naming the day when it changes. */
-export function clockDay(mins: number): string {
-  const d = Math.floor(Math.round(mins) / 1440);
-  const day = d === 0 ? '' : d === 1 ? ' (next day)' : d === -1 ? ' (day before)' : ` (${Math.abs(d)} days ${d > 0 ? 'later' : 'before'})`;
-  return clock(mins) + day;
-}
 
 export const NZ_AIRPORTS: Readonly<Record<string, Point & { name: string }>> = {
   akl: { name: 'Auckland', lat: -37.008, lon: 174.792 }, wlg: { name: 'Wellington', lat: -41.327, lon: 174.805 },

@@ -1,6 +1,10 @@
+import { amortise, periodsToRepay } from '../../lib/finance';
 import { money } from '../../lib/format';
-import { clearLoan, dollars, duration, yearlyRate } from '../../lib/mortgages';
+import { dollars, duration, yearlyRate } from '../../lib/mortgages';
 import { defineTool, ToolError } from '../../lib/types';
+
+/** 100 years of months. */
+const LONGEST = 1200;
 
 export default defineTool({
   slug: 'mortgage-revolving-credit',
@@ -38,14 +42,16 @@ export default defineTool({
       balance += i - surplus;
       months++;
     }
-    const other = clearLoan(limit, fixed / 1200, surplus, 12);
-    const gain = other.interest - interest;
+    // A small surplus can clear the revolving credit, where your pay cuts the interest, but not the fixed loan.
+    const clears = periodsToRepay(limit, fixed / 1200, surplus) <= LONGEST;
+    const other = clears ? amortise(limit, fixed / 1200, surplus).interest : Infinity;
+    const gain = other - interest;
     return {
       results: [
         { label: 'Better option', value: gain >= 0 ? 'Revolving credit' : 'Fixed loan' },
-        { label: 'Better by', value: money(Math.abs(gain), 0) },
+        { label: 'Better by', value: clears ? money(Math.abs(gain), 0) : 'The fixed loan would take over 100 years' },
         { label: 'Revolving credit interest', value: money(interest, 0) },
-        { label: 'Fixed loan interest', value: money(other.interest, 0) },
+        { label: 'Fixed loan interest', value: clears ? money(other, 0) : 'Never cleared at this surplus' },
         { label: 'Time to clear the revolving credit', value: duration(months) },
         { label: 'Monthly surplus', value: money(surplus, 0) },
       ],

@@ -41,7 +41,7 @@ export default defineTool({
         { label: 'Cheaper agent', value: gap < 0.005 ? 'Both the same' : a.total < b.total ? 'Agent 1' : 'Agent 2' },
         { label: 'Difference', value: money(gap) },
       ],
-      tables: [{ caption: 'Commission breakdown', head: ['', 'Before GST', 'GST', 'Total', 'Share of price'], rows: [row('Agent 1', a), row('Agent 2', b)] }],
+      tables: [{ caption: 'Commission breakdown', head: ['Agent', 'Before GST', 'GST', 'Total', 'Share of price'], rows: [row('Agent 1', a), row('Agent 2', b)] }],
       charts: [{
         type: 'line', title: 'Commission with GST by sale price', labels: prices.map((p) => money(p, 0)), xLabel: 'Sale price', format: 'money',
         series: terms.map((t, i) => ({ name: `Agent ${i + 1}`, values: prices.map((p) => commission(p, t).total) })),

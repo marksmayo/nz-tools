@@ -1,4 +1,4 @@
-import { clock, minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { hm, num } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
@@ -23,7 +23,7 @@ export default defineTool({
     leave: { type: 'time', label: 'Leaving at', default: '08:00' },
   },
   how: [
-    'Time is distance divided by speed, plus one minute for every 10 metres you climb. That is Naismith\'s walking rule, and we use it for bikes as well, so cycling uphill is a rough figure.',
+    'Time is distance divided by speed, plus one minute for every 10 metres you climb. That is Naismith’s walking rule, and we use it for bikes as well, so cycling uphill is a rough figure.',
     'Energy uses standard activity values (METs) for each pace: METs times weight times hours. It includes the energy you would burn at rest. Treat it as a guide, because fitness, wind and hills all change it.',
   ],
   run({ km, climb, walk, bike, weight, leave }) {
@@ -37,8 +37,8 @@ export default defineTool({
       results: [
         { label: 'Walking time', value: hm(w.min) },
         { label: 'Cycling time', value: hm(b.min) },
-        { label: 'Walk arrives', value: clock(minutes(leave) + w.min) },
-        { label: 'Bike arrives', value: clock(minutes(leave) + b.min) },
+        { label: 'Walk arrives', value: clockDay(minutes(leave) + w.min) },
+        { label: 'Bike arrives', value: clockDay(minutes(leave) + b.min) },
         { label: 'Energy walking', value: `${num(w.kcal, 0)} kcal (${num(w.kcal * 4.184, 0)} kJ)` },
         { label: 'Energy cycling', value: `${num(b.kcal, 0)} kcal (${num(b.kcal * 4.184, 0)} kJ)` },
       ],

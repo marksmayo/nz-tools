@@ -38,7 +38,7 @@ export default defineTool({
         { label: 'Repayment to do that', value: `${money(fast.pay)} a month` },
       ],
       tables: [{
-        caption: 'Interest and fees by option', head: ['', 'Monthly', 'Years', 'Interest and fees', 'Total paid'],
+        caption: 'Interest and fees by option', head: ['Option', 'Monthly', 'Years', 'Interest and fees', 'Total paid'],
         rows: [slow, personal, fast].map((o) => [o.name, money(o.pay), String(o.y), money(o.cost, 0), money(o.cost + amount, 0)]),
       }],
     };

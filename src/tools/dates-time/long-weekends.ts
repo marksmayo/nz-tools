@@ -1,4 +1,4 @@
-import { addDays, diffDays, HOLIDAY_YEARS, isWeekend, shortDate, WEEKDAYS, weekday } from '../../lib/dates';
+import { addDays, diffDays, HOLIDAY_YEARS, isWeekend, publicHolidays, shortDate, type Region, WEEKDAYS, weekday } from '../../lib/dates';
 import { holidays, REGION_OPTIONS } from '../../lib/dates-time';
 import { num, plural } from '../../lib/format';
 import { defineTool } from '../../lib/types';
@@ -16,12 +16,14 @@ export default defineTool({
   },
   how: [
     'A break is a run of days off in a row, made of weekends and public holidays, for someone who works Monday to Friday. Any run of three days or more is listed.',
-    'For leave, the tool adds your leave days one at a time straight after or straight before each break and shows the longest run you can get. The New Year break can start in the last days of December. A break at the end of the year is counted only as far as the holidays of that year and the weekend next to them.',
+    'For leave, the tool adds your leave days one at a time straight after or straight before each break and shows the longest run you can get. Breaks can run across New Year, so a few days of leave can join Christmas to the New Year holidays.',
   ],
   sources: ['public-holidays'],
   run({ year, region, leave }) {
     const list = holidays(year, region);
-    const days = new Set(list.map((h) => h.observed));
+    // The years either side let a break run from Christmas through to New Year.
+    const near = [year - 1, year + 1].flatMap((y) => publicHolidays(y, region === 'none' ? undefined : region as Region));
+    const days = new Set([...near, ...list].map((h) => h.observed));
     const off = (d: string) => isWeekend(d) || days.has(d);
     /** Walk from a day off in one direction, using leave on working days, and return the last day off. */
     const walk = (from: string, step: 1 | -1, spend: number) => {

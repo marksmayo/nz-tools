@@ -17,7 +17,7 @@ export default defineTool({
   },
   how: [
     'You can earn any amount and still get your full NZ Super. Both are taxable, so the wages push some of your income into higher brackets.',
-    'Your bigger income uses tax code M and the smaller one a secondary code. The tool works out tax on both together at 2026/27 rates. The ACC levy applies to the wages and not to NZ Super.',
+    'Your bigger income uses tax code M and the smaller one a secondary code. The tool works out tax on both together at 2026/27 rates. The ACC levy applies to the wages and not to NZ Super. Student loan repayments come off both once they pass the threshold.',
     'KiwiSaver from wages is left out. After 65 you can keep contributing, but the government contribution stops and your employer does not have to pay in. Extra help such as a supplementary benefit or Community Services Card can depend on income.',
   ],
   sources: ['wi-super', 'ird-tax-rates', 'ird-acc', 'ird-tax-codes', 'ird-student-loan'],
@@ -33,7 +33,7 @@ export default defineTool({
     const wagesMain = wages > pension;
     return {
       results: [
-        { label: 'Total in the hand a fortnight', value: money((total - incomeTax(total) - acc - sl) / 26) },
+        { label: 'Total in the hand a fortnight', value: money((total - incomeTax(total) - acc - (loan ? studentLoan(total) : 0)) / 26) },
         { label: 'Wages you keep a year', value: money(kept) },
         { label: 'Share of wages you keep', value: pct((kept / wages) * 100, 1) },
         { label: 'Total income before tax', value: money(total) },
@@ -42,7 +42,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'What comes off your wages in a year',
-        head: ['', 'Amount'],
+        head: ['Item', 'Amount'],
         rows: [['Wages before tax', money(wages)], ['Extra income tax', money(extraTax)], ['ACC levy', money(acc)], ['Student loan', money(sl)], ['Wages you keep', money(kept)]],
       }],
     };

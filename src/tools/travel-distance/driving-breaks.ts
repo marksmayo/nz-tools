@@ -1,7 +1,7 @@
-import { minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { TOWN_OPTIONS } from '../../data/towns';
 import { hm, num } from '../../lib/format';
-import { clockDay, requireDifferent, ROAD_NOTE, route } from '../../lib/travel-distance';
+import { requireDifferent, ROAD_NOTE, route } from '../../lib/travel-distance';
 import { defineTool, ToolError } from '../../lib/types';
 
 export default defineTool({

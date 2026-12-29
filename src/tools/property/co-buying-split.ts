@@ -48,7 +48,7 @@ export default defineTool({
         { label: 'Money to share', value: money(pot, 0) },
       ],
       tables: [{
-        caption: 'Split in detail', head: ['', 'Put in', 'Gets', 'Share', 'Gain or loss'],
+        caption: 'Split in detail', head: ['Owner', 'Put in', 'Gets', 'Share', 'Gain or loss'],
         rows: shares.map((p) => [p.name, money(p.deposit + p.paid, 0), money(p.payout, 0), pct((p.payout / pot) * 100, 1), money(p.gain, 0)]),
       }],
     };

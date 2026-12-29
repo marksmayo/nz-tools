@@ -18,8 +18,8 @@ export default defineTool({
     from: { type: 'number', label: 'Charge from', default: 20, min: 0, max: 99, suffix: '%' },
     to: { type: 'number', label: 'Charge to', default: 80, min: 1, max: 100, suffix: '%' },
     charger: { type: 'select', label: 'Charger', options: NAMES, default: 'wall' },
-    ac: { type: 'number', label: 'Car\'s AC limit', default: 7.4, min: 1, max: 44, suffix: 'kW', help: 'The size of the onboard charger, used for plugs and wall chargers.' },
-    dc: { type: 'number', label: 'Car\'s average fast charging speed', default: 80, min: 10, max: 400, suffix: 'kW', help: 'The average from 10% to 80%, which is lower than the advertised peak.' },
+    ac: { type: 'number', label: 'Car’s AC limit', default: 7.4, min: 1, max: 44, suffix: 'kW', help: 'The size of the onboard charger, used for plugs and wall chargers.' },
+    dc: { type: 'number', label: 'Car’s average fast charging speed', default: 80, min: 10, max: 400, suffix: 'kW', help: 'The average from 10% to 80%, which is lower than the advertised peak.' },
   },
   how: ['Power is the lower of what the charger supplies and what the car accepts. Plugs and wall chargers lose about 10% on the way to the battery.', 'On fast chargers, charging above 80% is counted at half speed because the car slows down to protect the battery. This is an estimate: cold batteries and shared chargers are slower.'],
   run({ battery, from, to, charger, ac, dc }) {

@@ -5,7 +5,7 @@ export default defineTool({
   slug: 'feed-demand',
   category: 'farm-garden',
   title: 'Livestock feed demand',
-  summary: 'Add up the dry matter your sheep, cattle and deer eat each day and find the feed gap your supplement has to fill.',
+  summary: 'Add up the dry matter your sheep, beef and dairy cattle eat each day and find the feed gap your supplement has to fill.',
   keywords: ['feed demand calculator nz', 'kg dm per day cow', 'how much does a ewe eat', 'feed budget calculator'],
   inputs: {
     cows: { type: 'number', label: 'Milking cows', default: 0, min: 0, max: 100_000, integer: true },

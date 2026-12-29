@@ -1,6 +1,6 @@
 import { num } from '../../lib/format';
-import { parseTime, duration, RACES } from '../../lib/health-fitness';
-import { defineTool, ToolError } from '../../lib/types';
+import { checkPace, parseTime, duration, RACES } from '../../lib/health-fitness';
+import { defineTool } from '../../lib/types';
 
 export default defineTool({
   slug: 'running-pace',
@@ -21,7 +21,7 @@ export default defineTool({
   run({ find, distance, time, pace }) {
     const secs = find === 'pace' ? parseTime(time) / distance : parseTime(pace);
     const km = find === 'distance' ? parseTime(time) / secs : distance;
-    if (secs < 60 || secs > 7200) throw new ToolError('That pace is not one a person can run or walk. Check the distance and time.');
+    checkPace(secs);
     const answers = { pace: `${duration(secs)} per km`, time: duration(secs * km), distance: `${num(km)} km` };
     const all = [{ label: 'Pace', value: answers.pace }, { label: 'Finish time', value: answers.time }, { label: 'Distance', value: answers.distance }];
     const first = { pace: 0, time: 1, distance: 2 }[find];

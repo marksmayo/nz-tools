@@ -34,7 +34,7 @@ export default defineTool({
       results: [
         { label: 'Packs to buy', value: plural(packs, 'pack') },
         { label: 'Total R-value', value: `R${fixed(total, 1)}` },
-        { label: 'Against your target', value: total >= want ? `Meets R${fixed(want, 1)}` : `Below R${fixed(want, 1)}` },
+        { label: 'Against your target', value: total + 1e-9 >= want ? `Meets R${fixed(want, 1)}` : `Below R${fixed(want, 1)}` },
         { label: 'Cost', value: money(packs * price, 0) },
         { label: 'Heat loss at 15 °C difference', value: `${num((area * 15) / total, 0)} W` },
       ],

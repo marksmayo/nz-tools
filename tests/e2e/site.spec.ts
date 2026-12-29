@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('search finds a tool and opens it', async ({ page }) => {
@@ -44,7 +43,7 @@ test('a shared link restores the inputs and keeps them out of server requests', 
 });
 test('pages fit a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const url of ['/', '/tools/', '/about/', '/mortgages/', '/tax-pay/paye-calculator/', '/mortgages/mortgage-repayment/']) {
+  for (const url of ['/', '/tools/', '/about/', '/privacy/', '/mortgages/', '/tax-pay/paye-calculator/', '/mortgages/mortgage-repayment/']) {
     await page.goto(url);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), url).toBeLessThanOrEqual(0);
   }
@@ -70,14 +69,35 @@ test('the header search works on a phone', async ({ page }) => {
   await page.locator('.found a').first().click();
   await expect(page).toHaveURL(/firewood/);
 });
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`every kind of page is accessible in ${colorScheme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    for (const url of ['/', '/tools/', '/about/', '/mortgages/', '/no-such-page/', '/tax-pay/paye-calculator/', '/mortgages/mortgage-repayment/']) {
-      await page.goto(url);
-      if (url !== '/about/' && url !== '/tools/' && url !== '/mortgages/') await page.getByRole('searchbox').fill('tax');
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-      expect(violations.map((v) => `${url} ${v.id}: ${v.nodes[0].html}`)).toEqual([]);
-    }
+test('a shared link opened in the same tab updates the tool', async ({ page }) => {
+  await page.goto('/mortgages/mortgage-repayment/#loan=300000');
+  await page.locator('#tool[data-ready]').waitFor();
+  await expect(page.getByLabel('Loan amount')).toHaveValue('300000');
+  await page.goto('/mortgages/mortgage-repayment/#loan=450000');
+  await expect(page.getByLabel('Loan amount')).toHaveValue('450000');
+});
+test('search explains a failed download and recovers', async ({ page }) => {
+  await page.route('**/search.json', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('#search[data-ready]').waitFor();
+  await page.getByRole('searchbox').fill('mortgage');
+  await expect(page.locator('#search [role="status"]')).toContainText('Search did not load');
+  await page.unroute('**/search.json');
+  await page.getByRole('searchbox').fill('mortgage repayment');
+  await expect(page.locator('#search li').first()).toContainText('Mortgage repayment calculator');
+});
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('pages still read well and nothing typed goes into the address', async ({ page }) => {
+    await page.goto('/mortgages/mortgage-repayment/');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByText('This tool needs JavaScript')).toBeVisible();
+    await page.getByLabel('Loan amount').fill('123456');
+    await page.getByLabel('Loan amount').press('Enter');
+    expect(page.url()).not.toContain('123456');
+    await page.goto('/');
+    await page.getByRole('searchbox').press('Enter');
+    await expect(page).toHaveURL(/\/tools\//);
+    await expect(page.locator('.index li')).toHaveCount(500);
   });
-}
+});

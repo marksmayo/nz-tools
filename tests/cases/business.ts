@@ -117,12 +117,17 @@ const cases: Cases = {
     {
       in: { profit: '51500', salary: '0', costs: '1500', rest: 'dividend' },
       out: { 'Total tax with a company': '$14,000', 'In your pocket with a company': '$36,000' },
-      why: '50,000 x 28% = 14,000 is more than personal tax of 7,658, and the extra credit is not refunded.',
+      why: '50,000 x 28% = 14,000 is more than personal tax of 7,658, and with no salary there is no other tax for the extra credit to reduce.',
     },
     {
       in: { profit: '150000', salary: '149000', costs: '1500', rest: 'keep' },
       error: 'more than the profit',
       why: '149,000 + 1,500 is over 150,000.',
+    },
+    {
+      in: { profit: '60000', salary: '40000', costs: '1500', rest: 'dividend' },
+      out: { 'Company compared with sole trader': '$1,050 worse off', 'Total tax with a company': '$9,771' },
+      why: 'Personal tax on 58,500 is 8,270.50 + 5,000 x 30% = 9,770.50, more than the 5,180 of company tax, so all the credits are used. Sole trader tax is 10,220.50: saves 450, costs 1,500.',
     },
   ],
   'home-office-claim': [
@@ -220,6 +225,16 @@ const cases: Cases = {
       in: { value: '20000', basis: 'boosted', days: '90', paid: '0', rate: '49.25' },
       out: { 'FBT for the quarter': '$1,019.48', 'Taxable value': '$2,070.00' },
       why: '10.35% of 20,000 = 2,070 x 49.25% = 1,019.475.',
+    },
+    {
+      in: { value: '2000', basis: 'book', days: '90', paid: '0', rate: '63.93' },
+      out: { 'FBT for the quarter': '$479.46', 'Taxable value': '$749.97' },
+      why: 'Below the minimum book value of 8,333: x 9% = 749.97 x 63.93% = 479.46.',
+    },
+    {
+      in: { value: '2000', basis: 'boosted', days: '90', paid: '0', rate: '63.93' },
+      out: { 'FBT for the quarter': '$484.15' },
+      why: 'The minimum after Investment Boost is 7,317: x 10.35% x 63.93% = 484.15.',
     },
   ],
   'contractor-day-rate': [
@@ -337,6 +352,11 @@ const cases: Cases = {
       in: { date: '2020-01-31', terms: 'days', days: '7', shift: 'true' },
       error: '2022 to 2035',
       why: 'Before the first year covered.',
+    },
+    {
+      in: { date: '2028-11-20', terms: 'monthEnd', shift: 'true' },
+      out: { 'Due date': 'Wednesday, 3 January 2029' },
+      why: '31 December 2028 is a Sunday, and Monday 1 and Tuesday 2 January 2029 are the New Year holidays.',
     },
   ],
   'late-payment-interest': [

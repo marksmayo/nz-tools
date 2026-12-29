@@ -1,9 +1,12 @@
-import { clock, minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { weight } from '../../lib/food-cooking';
 import { hm, num } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
 const CUT = { bone: 'Bone in', boneless: 'Boneless' } as const;
+
+/** Hams rarely come bigger than this, in kg. */
+const LARGEST = 10;
 
 export default defineTool({
   slug: 'christmas-ham',
@@ -28,19 +31,21 @@ export default defineTool({
   run({ people, leftovers, cut, portion, serve }) {
     const grams = ((people + leftovers) * portion) / (cut === 'bone' ? 0.7 : 0.95);
     // Round up to the next half kilogram, the way hams are sold.
-    const kg = Math.ceil(grams / 500) / 2;
+    const half = (g: number) => Math.ceil(g / 500 - 1e-9) / 2;
+    const hams = Math.ceil(half(grams) / LARGEST);
+    const kg = half(grams / hams);
     const mins = Math.max(60, kg * 20);
     const out = minutes(serve) - 20;
     return {
       results: [
-        { label: 'Ham to buy', value: `${num(kg)} kg` },
-        { label: 'Glaze to make', value: `${num(kg * 60)} ml` },
+        { label: 'Ham to buy', value: hams === 1 ? `${num(kg)} kg` : `${hams} hams of ${num(kg)} kg each` },
+        { label: 'Glaze to make', value: `${num(kg * hams * 60)} ml` },
         { label: 'Oven time at 160°C', value: hm(mins) },
-        { label: 'Put it in at', value: clock(out - mins) },
-        { label: 'Glaze it at', value: clock(out - 40) },
+        { label: 'Put it in at', value: clockDay(out - mins) },
+        { label: 'Glaze it at', value: clockDay(out - 40) },
         { label: 'Meat needed', value: weight((people + leftovers) * portion) },
       ],
-      notes: kg > 10 ? ['Hams rarely come bigger than about 10 kg. Buy two smaller ones and heat them separately.'] : [],
+      notes: hams > 1 ? ['Hams rarely come bigger than about 10 kg, so this is shared between several. The time is for one ham at a time.'] : [],
     };
   },
 });

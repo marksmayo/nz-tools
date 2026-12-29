@@ -5,10 +5,10 @@ export default defineTool({
   slug: 'pocket-money',
   category: 'family-benefits',
   title: 'Pocket money calculator',
-  summary: "Set weekly pocket money from your child's age and chores, split it into save, spend and give, and see the yearly total.",
+  summary: 'Set weekly pocket money from your child’s age and chores, split it into save, spend and give, and see the yearly total.',
   keywords: ['pocket money nz', 'how much pocket money by age', 'pocket money chores', 'kids allowance calculator'],
   inputs: {
-    age: { type: 'number', label: "Child's age", default: 9, min: 3, max: 18, integer: true, suffix: 'years' },
+    age: { type: 'number', label: "Child’s age", default: 9, min: 3, max: 18, integer: true, suffix: 'years' },
     perYear: { type: 'number', label: 'Base for each year of age', default: 1, min: 0, max: 50, prefix: '$', help: '$1 a week per year of age is a common starting point, not a rule.' },
     chores: { type: 'number', label: 'Paid chores a week', default: 3, min: 0, max: 50, integer: true },
     perChore: { type: 'number', label: 'Paid for each chore', default: 1, min: 0, max: 100, prefix: '$' },

@@ -21,7 +21,7 @@ export default defineTool({
   },
   how: [
     'Pay is taxed on its own at 2026/27 rates for a full year, then childcare, transport, other costs and any drop in Working for Families come off.',
-    "KiwiSaver comes off take-home pay here, though it is still your money. The result leaves out your employer's KiwiSaver contribution, future pay rises and time with your child, which may matter more than the weekly figure.",
+    "KiwiSaver comes off take-home pay here, though it is still your money. The result leaves out your employer’s KiwiSaver contribution, future pay rises and time with your child, which may matter more than the weekly figure.",
   ],
   sources: ['ird-tax-rates', 'ird-acc', 'ird-wff'],
   run({ hourly, hours, kiwisaver, loan, childcare, travel, other, wff }) {

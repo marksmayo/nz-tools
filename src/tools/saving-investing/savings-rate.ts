@@ -20,7 +20,7 @@ export default defineTool({
   },
   how: [
     'Savings rate = (take-home pay - spending) / take-home pay.',
-    'The independence target is your yearly spending divided by the share you draw each year. We then find how long your savings take to grow to it, saving the same amount each year in today\'s dollars.',
+    'The independence target is your yearly spending divided by the share you draw each year. We then find how long your savings take to grow to it, saving the same amount each year in today’s dollars.',
     'NZ Super is not counted and would lower the target for later life. This is a rough guide, not financial advice.',
   ],
   run({ income, spending, invested, growth, draw }) {

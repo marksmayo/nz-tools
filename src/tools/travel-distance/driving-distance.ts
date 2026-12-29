@@ -23,9 +23,11 @@ export default defineTool({
     const r = route(from, to);
     return {
       results: [
-        { label: 'Driving distance', value: `About ${kmText(r.km)}` },
-        { label: 'Driving time without stops', value: `About ${hm(r.min)}` },
-        { label: 'Average speed', value: `${num((r.km / r.min) * 60, 0)} km/h` },
+        { label: 'Driving distance', value: r.km ? `About ${kmText(r.km)}` : 'None: the ferry goes the whole way' },
+        ...(r.km ? [
+          { label: 'Driving time without stops', value: `About ${hm(r.min)}` },
+          { label: 'Average speed', value: `${num((r.km / r.min) * 60, 0)} km/h` },
+        ] : []),
         { label: 'Cook Strait ferry', value: r.ferries ? 'Yes, 1 crossing' : 'Not needed' },
         { label: 'Total time with ferry and check-in', value: `About ${hm(r.total)}` },
       ],

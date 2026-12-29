@@ -1,6 +1,5 @@
-import { minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { hm } from '../../lib/format';
-import { clockDay } from '../../lib/travel-distance';
 import { defineTool } from '../../lib/types';
 
 const FLIGHT = {

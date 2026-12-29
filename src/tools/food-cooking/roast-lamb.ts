@@ -1,4 +1,4 @@
-import { clock, minutes } from '../../lib/dates';
+import { clockDay, minutes } from '../../lib/dates';
 import { hm } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
@@ -33,8 +33,8 @@ export default defineTool({
     return {
       results: [
         { label: 'Roasting time', value: hm(mins) },
-        { label: 'Put it in the oven at', value: clock(at - rest - mins) },
-        { label: 'Take it out at', value: clock(at - rest) },
+        { label: 'Put it in the oven at', value: clockDay(at - rest - mins) },
+        { label: 'Take it out at', value: clockDay(at - rest) },
         { label: 'Oven, conventional bake', value: `${oven}°C` },
         { label: 'Centre temperature', value: centre },
         { label: 'Rest before carving', value: `${rest} min` },

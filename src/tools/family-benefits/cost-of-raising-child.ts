@@ -9,7 +9,7 @@ export default defineTool({
   summary: 'Add up food, clothes, childcare, school and housing for one child until they turn 18, with prices rising each year.',
   keywords: ['cost of raising a child nz', 'how much does a child cost', 'cost of having a baby nz', 'raising kids budget'],
   inputs: {
-    age: { type: 'number', label: "Child's age now", default: 0, min: 0, max: 17, integer: true, suffix: 'years' },
+    age: { type: 'number', label: "Child’s age now", default: 0, min: 0, max: 17, integer: true, suffix: 'years' },
     everyday: { type: 'number', label: 'Food, clothes and health', default: 95, min: 0, max: 10_000, prefix: '$', suffix: 'a week', help: 'All costs are estimates to replace with your own.' },
     childcare: { type: 'number', label: 'Childcare until age 5', default: 150, min: 0, max: 10_000, prefix: '$', suffix: 'a week' },
     school: { type: 'number', label: 'School, sport and activities from age 5', default: 40, min: 0, max: 10_000, prefix: '$', suffix: 'a week' },

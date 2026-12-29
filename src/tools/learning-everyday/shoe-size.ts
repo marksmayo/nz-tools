@@ -1,7 +1,7 @@
 import { num } from '../../lib/format';
 import { defineTool, ToolError } from '../../lib/types';
 
-const WHO = { men: "Men's", women: "Women's", kids: "Kids' (to size 13)" } as const;
+const WHO = { men: "Men’s", women: "Women’s", kids: "Kids’ (to size 13)" } as const;
 const SYSTEMS = { nz: 'NZ / Australia', uk: 'UK', us: 'US', eu: 'EU', foot: 'Foot length in cm' } as const;
 /** UK size + base = last length in thirds of an inch. nz and us are added to the UK size. */
 const RULE = {
@@ -15,7 +15,7 @@ export default defineTool({
   slug: 'shoe-size',
   category: 'learning-everyday',
   title: 'Shoe size converter',
-  summary: "Convert men's, women's and kids' shoe sizes between New Zealand, UK, US and EU, or start from your foot length in cm.",
+  summary: 'Convert men’s, women’s and kids’ shoe sizes between New Zealand, UK, US and EU, or start from your foot length in cm.',
   keywords: ['shoe size conversion nz', 'nz to eu shoe size', 'us womens shoe size to nz', 'kids shoe size cm nz'],
   inputs: {
     who: { type: 'select', label: 'Shoes for', options: WHO, default: 'women' },
@@ -23,7 +23,7 @@ export default defineTool({
     size: { type: 'number', label: 'Size', default: 39, min: 0.5, max: 60 },
   },
   how: [
-    "In New Zealand, men's and kids' shoes normally use UK sizes, and women's normally use US sizes, two above the UK size. US men's and kids' sizes are one above UK.",
+    "In New Zealand, men’s and kids’ shoes normally use UK sizes, and women’s normally use US sizes, two above the UK size. US men’s and kids’ sizes are one above UK.",
     'A UK size step is a third of an inch and an EU step is two thirds of a centimetre, so the two never line up exactly. Results are rounded to the nearest half size, or whole size for EU. Foot length allows about 13 mm of room in the shoe.',
     'Brands differ by up to a full size, so check the size chart of the brand and measure both feet at the end of the day.',
   ],

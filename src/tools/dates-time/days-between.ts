@@ -1,7 +1,7 @@
 import { addDays, age, diffDays, isWeekend, longDate } from '../../lib/dates';
 import { dateRange } from '../../lib/dates-time';
 import { num, plural } from '../../lib/format';
-import { defineTool, ToolError } from '../../lib/types';
+import { defineTool } from '../../lib/types';
 
 export default defineTool({
   slug: 'days-between',
@@ -22,7 +22,6 @@ export default defineTool({
     const [a, last] = start <= end ? [start, end] : [end, start];
     const b = both ? addDays(last, 1) : last;
     const days = diffDays(a, b);
-    if (days > 200_000) throw new ToolError('Choose dates less than 500 years apart.');
     const gap = age(a, b);
     const weekdays = dateRange(a, addDays(b, -1)).filter((d) => !isWeekend(d)).length;
     return {

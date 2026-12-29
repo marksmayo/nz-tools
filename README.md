@@ -18,12 +18,22 @@ npm run build      # static site in dist/
 
 ```sh
 npm run check      # types
-npm test           # unit tests; fails below 100% coverage
+npm test           # unit tests; fails below 99% coverage
 npx playwright install chrome
 npm run build && PW_CHANNEL=chrome npm run e2e
 ```
 
 Every tool has at least two worked examples in `tests/cases/`, each with its working. The same examples drive the unit tests and a Chrome test that fills in the real page. Coverage is measured on all TypeScript in `src/`. Astro templates are covered by the browser tests, not the coverage figure.
+
+The rest of the browser tests check the whole site, served with the headers in `vercel.json`:
+
+| Test | What it guards |
+|---|---|
+| `tests/unit/limits.test.ts` | Every tool at the edges of its inputs: no crash, `NaN` or endless wait |
+| `tests/e2e/seo.spec.ts` | Titles, descriptions, headings, structured data and links on every page |
+| `tests/e2e/accessibility.spec.ts` | WCAG 2.2 AA in light and dark, keyboard use, screen reader messages, zoom |
+| `tests/e2e/performance.spec.ts` | Download budgets, load time and layout shift on a slow phone |
+| `tests/e2e/security.spec.ts` | Security headers, no injected code, nothing stored or sent elsewhere |
 
 ## How it fits together
 

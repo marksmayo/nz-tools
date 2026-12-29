@@ -10,7 +10,7 @@ export default defineTool({
   keywords: ['how much rent can i afford nz', 'rent to income ratio', '30 percent rent rule', 'rent affordability calculator'],
   inputs: {
     income: { type: 'number', label: 'Your pay before tax', default: 70_000, min: 0, max: 5_000_000, prefix: '$', suffix: 'a year' },
-    partner: { type: 'number', label: "Partner's pay before tax", default: 0, min: 0, max: 5_000_000, prefix: '$', suffix: 'a year' },
+    partner: { type: 'number', label: "Partner’s pay before tax", default: 0, min: 0, max: 5_000_000, prefix: '$', suffix: 'a year' },
     kiwisaver: { type: 'number', label: 'KiwiSaver contribution', default: 3.5, min: 0, max: 10, suffix: '%' },
     loan: { type: 'checkbox', label: 'I have a student loan', default: false },
     costs: { type: 'number', label: 'Other weekly costs', default: 450, min: 0, max: 100_000, prefix: '$', help: 'Food, power, transport, insurance and debt. Replace this estimate with your own figure.' },

@@ -200,8 +200,8 @@ const cases: Cases = {
     },
     {
       in: { limit: '100000', rate: '0', fixed: '9', pay: '7000', spend: '6500', style: 'even' },
-      error: 'would not clear this loan within 100 years',
-      why: 'Balance 100,000 at 0% clears with 500 a month, but at a fixed 9% the interest alone is 750 a month.',
+      out: { 'Better option': 'Revolving credit', 'Better by': 'The fixed loan would take over 100 years', 'Revolving credit interest': '$0', 'Fixed loan interest': 'Never cleared at this surplus', 'Time to clear the revolving credit': '16 years 8 months' },
+      why: 'Balance 100,000 at 0% clears with 500 a month in 200 months, but at a fixed 9% the interest alone is 750 a month.',
     },
   ],
   'mortgage-term-comparison': [
@@ -234,7 +234,7 @@ const cases: Cases = {
     },
     {
       in: { loan: '500000', rate: '6', pay: '2500', frequency: 'monthly', next: '2027-01-04' },
-      error: 'first period\'s interest is $2,500.00',
+      error: 'first period’s interest is $2,500.00',
       why: 'Interest is 500,000 x 6% / 12 = 2,500 a month, so 2,500 never reduces the loan.',
     },
   ],
@@ -266,6 +266,11 @@ const cases: Cases = {
       error: 'cannot be longer than the loan term',
       why: 'Three years of comparison does not fit a two year loan.',
     },
+    {
+      in: { years: '30', claw: '36', loan: '300000', rateA: '5', cashA: '0', rateB: '5', cashB: '0', term: '1', leave: '12' },
+      out: { 'Cheaper offer': 'Both the same', 'Cheaper by': '$0' },
+      why: 'Same rate and no cashback on either.',
+    },
   ],
   'mortgage-switch-bank': [
     {
@@ -287,6 +292,11 @@ const cases: Cases = {
       in: { loan: '500000', years: '2', current: '5', offer: '5', legal: '1000', breakFee: '0', clawback: '0', cashback: '3000', horizon: '3' },
       error: 'no further than the years left',
       why: 'Looking 3 years ahead does not fit 2 years left.',
+    },
+    {
+      in: { loan: '500000', years: '25', current: '4.99', offer: '5.29', legal: '1200', breakFee: '0', clawback: '0', cashback: '5000', horizon: '3' },
+      out: { 'After the period you are': '$662 worse off', 'Time to break even': 'Ahead at first, worse off after 2 years 7 months', 'Upfront gain': '$3,800' },
+      why: 'The 3,800 of net cashback is worth about 30 months of the extra 0.3% interest, which starts at 125 a month.',
     },
   ],
   'mortgage-low-equity-margin': [

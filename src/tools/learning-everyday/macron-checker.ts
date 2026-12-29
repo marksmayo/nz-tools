@@ -2,9 +2,9 @@ import { num } from '../../lib/format';
 import { defineTool } from '../../lib/types';
 
 /** Words whose plain spelling has one clear form with macrons. */
-const WORDS = `Māori Pākehā whānau hapū kūmara hāngī tūī kākāpō kererū kōwhai pūkeko pōhutukawa mānuka kānuka tōtara mataī pūriri pūhā
-kōrero kāinga kāwanatanga tūrangawaewae mātauranga rūnanga kōhanga pōwhiri pāua pēpi ngā Ngāi Ngāti Ngāpuhi Tūhoe Kīngitanga
-Tāwhirimātea Papatūānuku pūtea hīkoi mōrena kāore pānui rāhui kōura wētā tīeke pīwakawaka kōkako kārearea kōtare kōtuku kākāriki takahē
+const WORDS = `Māori Pākehā whānau hapū kūmara hāngī tūī kākāpō kererū kōwhai pūkeko pōhutukawa mānuka kānuka tōtara pūriri pūhā
+kōrero kāwanatanga tūrangawaewae mātauranga rūnanga kōhanga pōwhiri pāua pēpi ngā Ngāi Ngāti Ngāpuhi Tūhoe Kīngitanga
+Tāwhirimātea Papatūānuku pūtea hīkoi mōrena kāore pānui rāhui wētā tīeke pīwakawaka kōkako kārearea kōtare kōtuku kākāriki takahē
 hāpuku kōkopu īnanga mōhio tūmeke kōhatu
 Taupō Whangārei Whakatāne Ōpōtiki Ōtaki Ōhakune Tūrangi Wānaka Hāwea Kaikōura Paekākāriki Kāpiti Pāuatahanui Ōrewa Kūiti Ōtorohanga
 Ngāruawāhia Tākaka Manawatū Rangitīkei Ōhope Waitematā Māngere Ōrākei Ōtāhuhu Ōtara Tāmaki Ōtautahi Ōtepoti Pōneke Whangamatā Kāwhia
@@ -23,16 +23,17 @@ export default defineTool({
   },
   how: [
     `Each word is looked up in a built-in list of ${WORDS.length} common words and place names. If yours is written without macrons, they are added and your capitals are kept. Words not in the list are left alone.`,
-    'A macron marks a long vowel and can change the meaning, so this list leaves out words that are correct both ways, such as wahine (woman) and wāhine (women), tangata (person) and tāngata (people), matua (parent) and mātua (parents). Check those by hand in Te Aka.',
+    'A macron marks a long vowel and can change the meaning, so this list leaves out words that are correct both ways, such as wahine (woman) and wāhine (women), tangata (person) and tāngata (people), kainga (eaten) and kāinga (home). Check those by hand in Te Aka.',
     'Names of people and organisations may choose not to use macrons, and some iwi write double vowels instead, as in Waikato-Tainui. Follow the spelling they use.',
   ],
   sources: ['maori-language', 'linz'],
   run({ text }) {
     const fixes = new Map<string, string>();
     let count = 0;
-    const out = text.replace(/\p{L}+/gu, (word) => {
+    // Some apps store ō as o plus a separate macron. NFC joins them, so the word is seen as already correct.
+    const out = text.normalize('NFC').replace(/\p{L}+/gu, (word) => {
       const right = LOOKUP.get(plain(word).toLowerCase());
-      if (right === undefined || right === word.normalize('NFC').toLowerCase()) return word;
+      if (right === undefined || right === word.toLowerCase()) return word;
       const letters = [...plain(word)];
       const fixed = [...right].map((c, i) => (letters[i] === letters[i].toLowerCase() ? c : c.toUpperCase())).join('');
       fixes.set(word, fixed);

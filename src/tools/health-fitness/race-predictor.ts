@@ -1,4 +1,4 @@
-import { parseTime, duration, RACES } from '../../lib/health-fitness';
+import { checkPace, parseTime, duration, RACES } from '../../lib/health-fitness';
 import { defineTool } from '../../lib/types';
 
 export default defineTool({
@@ -19,6 +19,7 @@ export default defineTool({
   ],
   run({ from, time, to, fatigue }) {
     const known = parseTime(time);
+    checkPace(known / Number(from));
     const predict = (km: number) => known * (km / Number(from)) ** fatigue;
     const goal = predict(Number(to));
     return {

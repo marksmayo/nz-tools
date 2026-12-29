@@ -40,7 +40,7 @@ export default defineTool({
         { label: 'Extra a year if every rate rises 1%', value: money(total / 100, 0) },
       ],
       tables: [{
-        caption: 'Each split', head: ['', 'Amount', 'Share', 'Rate', 'Repayment'],
+        caption: 'Each split', head: ['Part', 'Amount', 'Share', 'Rate', 'Repayment'],
         rows: splits.map((s) => [s.name, money(s.amount, 0), pct((s.amount / total) * 100, 1), pct(s.rate), money(s.pay)]),
       }],
       notes: ['The 1% figure is the extra interest in the first year, before any change to the balance.'],

@@ -21,7 +21,10 @@ export default defineTool({
     if (wind < 5) throw new ToolError('Wind chill needs a wind of at least 5 km/h. In lighter wind it feels about the same as the air temperature.');
     const w = chill(temp, wind);
     const winds = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-    const risk = w <= -28 ? 'Bare skin can freeze within about 30 minutes'
+    // Frostbite times are from Environment Canada's wind chill chart.
+    const risk = w <= -48 ? 'Bare skin can freeze in 2 to 5 minutes'
+      : w <= -40 ? 'Bare skin can freeze in 5 to 10 minutes'
+      : w <= -28 ? 'Bare skin can freeze in 10 to 30 minutes'
       : w <= -10 ? 'Very cold: high risk of hypothermia without full cover'
       : w <= 0 ? 'Cold: wear windproof layers, hat and gloves' : 'Cool: keep a windproof layer handy';
     return {

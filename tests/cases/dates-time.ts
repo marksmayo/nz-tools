@@ -12,6 +12,7 @@ const cases: Cases = {
       out: { 'Public holidays': '11', 'Moved from a weekend': '3', 'First after New Year': 'Monday, 7 February 2028', 'Longest gap between holidays': '101 days' },
       why: '1 and 2 January 2028 are a weekend and 6 February is a Sunday. Matariki 14 July to Labour Day 23 October is 101 days.',
     },
+    { in: { year: '2022', region: 'southcanterbury' }, out: { 'Public holidays': '13' }, why: 'The usual 11 and South Canterbury Day, plus the one-off Queen Elizabeth II Memorial Day on 26 September.' },
   ],
   'next-public-holiday': [
     { in: { date: '2026-12-28', region: 'auckland' }, out: { 'Next public holiday': 'Boxing Day', Date: 'Monday, 28 December 2026', 'Time to go': 'It is today' }, why: '26 December 2026 is a Saturday, so the day off is Monday the 28th.' },
@@ -28,18 +29,23 @@ const cases: Cases = {
   'long-weekends': [
     {
       in: { year: '2027', region: 'none', leave: '1' },
-      out: { 'Long weekends': '8', 'Longest without leave': '4 days from 1 January 2027', 'Best use of 1 leave day': "5 days off around New Year's Day", 'Midweek holidays': '0' },
-      why: 'New Year, Waitangi, Easter, ANZAC, King\'s Birthday, Matariki, Labour and Christmas all touch a weekend. 1 to 4 January is Friday to Monday; one more day makes 5.',
+      out: { 'Long weekends': '8', 'Longest without leave': '4 days from 1 January 2027', 'Best use of 1 leave day': "5 days off around New Year’s Day", 'Midweek holidays': '0' },
+      why: 'New Year, Waitangi, Easter, ANZAC, King’s Birthday, Matariki, Labour and Christmas all touch a weekend. 1 to 4 January is Friday to Monday; one more day makes 5.',
     },
     {
       in: { year: '2025', region: 'none', leave: '3' },
-      out: { 'Long weekends': '6', 'Longest without leave': '4 days from 18 April 2025', 'Best use of 3 leave days': '10 days off around Good Friday', 'Midweek holidays': '2' },
-      why: 'Leave on 22, 23 and 24 April joins Easter (18 to 21) to ANZAC weekend (25 to 27): 10 days. 1 and 2 January were Wednesday and Thursday, and 6 February a Thursday.',
+      out: { 'Long weekends': '6', 'Longest without leave': '4 days from 18 April 2025', 'Best use of 3 leave days': '11 days off around Christmas Day', 'Midweek holidays': '2' },
+      why: 'Leave on 29, 30 and 31 December joins Christmas Day (Thursday) to Sunday 4 January 2026: 11 days, one more than linking Easter to ANZAC Day. 1 and 2 January were Wednesday and Thursday, and 6 February a Thursday.',
     },
     {
       in: { year: '2025', region: 'auckland', leave: '0' },
       out: { 'Long weekends': '7', 'Longest without leave': '4 days from 18 April 2025', 'Best use of 0 leave days': '4 days off around Good Friday' },
       why: 'Auckland Anniversary (27 January) adds a 3 day weekend to the six national ones. Easter is the first 4 day break.',
+    },
+    {
+      in: { year: '2026', region: 'auckland', leave: '3' },
+      out: { 'Best use of 3 leave days': "11 days off around New Year’s Day" },
+      why: 'Leave on 29, 30 and 31 December 2025 joins Thursday 25 December 2025 to Sunday 4 January 2026: 11 days. The end of 2026 gives 11 as well.',
     },
   ],
   'matariki-date': [
@@ -51,12 +57,13 @@ const cases: Cases = {
     { in: { year: '2027' }, out: { 'Easter Sunday': 'Sunday, 28 March 2027', 'Good Friday': 'Friday, 26 March 2027', 'Easter Monday': 'Monday, 29 March 2027', 'Shrove Tuesday (pancake day)': 'Tuesday, 9 February 2027', 'ANZAC Day': 'Not close to Easter' }, why: 'Published dates. 47 days before 28 March is 9 February.' },
     { in: { year: '2030' }, out: { 'Easter Sunday': 'Sunday, 21 April 2030', 'ANZAC Day': 'Within a week after Easter Monday' }, why: 'Easter Monday is 22 April, three days before ANZAC Day.' },
     { in: { year: '2038' }, out: { 'Easter Sunday': 'Sunday, 25 April 2038', 'ANZAC Day': 'Falls inside the Easter weekend' }, why: '2038 has the latest possible Easter, 25 April.' },
+    { in: { year: '2011' }, out: { 'Easter Monday': 'Monday, 25 April 2011', 'ANZAC Day': 'Falls inside the Easter weekend' }, why: 'ANZAC Day was Easter Monday itself.' },
   ],
   'school-terms': [
     { in: { date: '2027-05-12' }, out: { 'On this date': 'Term 2, 2027', 'Week of term': '3', 'Term ends': 'Friday, 2 July 2027' }, why: 'Term 2 starts Tuesday 27 April (week of the 26th), so the week of 10 May is week 3.' },
     { in: { date: '2026-12-28' }, out: { 'On this date': 'School holidays', 'Week of term': 'Not in term', 'Next term starts': 'Wednesday, 3 February 2027', 'Next term': 'Term 1, 2027' }, why: 'Summer break. The latest Term 1 start is 3 February.' },
     { in: { date: '2027-02-01' }, out: { 'On this date': 'Depends on your school' }, why: 'Schools can start from 28 January to 3 February.' },
-    { in: { date: '2027-06-07' }, out: { 'On this date': 'Term 2, 2027, but schools are closed that day', 'Week of term': '7' }, why: "King's Birthday is Monday 7 June 2027, six weeks after 26 April." },
+    { in: { date: '2027-06-07' }, out: { 'On this date': 'Term 2, 2027, but schools are closed that day', 'Week of term': '7' }, why: "King’s Birthday is Monday 7 June 2027, six weeks after 26 April." },
     { in: { date: '2027-03-30' }, out: { 'On this date': 'Term 1, 2027, but schools are closed that day' }, why: 'Schools close on Easter Tuesday, 30 March 2027.' },
     { in: { date: '2028-12-16' }, error: '22 December 2026 to 15 December 2028', why: 'Dates for 2029 are not held.' },
     { in: { date: '2026-11-01' }, error: '22 December 2026 to 15 December 2028', why: 'Dates for 2026 are not held.' },
@@ -76,13 +83,15 @@ const cases: Cases = {
   'days-between': [
     { in: { start: '2027-01-01', end: '2027-12-25', both: 'false' }, out: { Days: '358 days', 'Weeks and days': '51 weeks 1 day', 'Years, months and days': '0 years 11 months 24 days', Weekdays: '256', 'Weekend days': '102' }, why: 'Christmas is day 359 of the year, so 358 later. 51 x 7 = 357. Python counts 256 weekdays.' },
     { in: { start: '2027-03-01', end: '2024-02-29', both: 'true' }, out: { Days: '1,097 days', Weekdays: '783', 'From and to': 'Thursday, 29 February 2024 to Monday, 1 March 2027' }, why: 'Order does not matter. Python: 1,096 days apart, plus one for counting both ends.' },
-    { in: { start: '0100-01-01', end: '2027-01-01' }, error: 'less than 500 years apart', why: 'Nearly 2,000 years apart.' },
+    { in: { start: '0100-01-01', end: '2027-01-01' }, error: 'Enter a year from 1800 to 2200', why: 'A year like 0100 is a slip of the keyboard.' },
   ],
   'date-add': [
     { in: { date: '2027-01-01', way: 'after', amount: '90', unit: 'days' }, out: { Date: 'Thursday, 1 April 2027' }, why: '30 days left in January + 28 + 31 = 89, so day 90 is 1 April.' },
     { in: { date: '2027-03-31', way: 'before', amount: '6', unit: 'weeks' }, out: { Date: 'Wednesday, 17 February 2027', 'Days from the start date': '42 days' }, why: '42 days back: 31 to the end of February, then 11 more is the 17th.' },
     { in: { date: '2027-01-31', way: 'after', amount: '1', unit: 'months' }, out: { Date: 'Sunday, 28 February 2027' }, why: 'February has no 31st, so the last day is used.' },
     { in: { date: '2028-02-29', way: 'after', amount: '1', unit: 'years' }, out: { Date: 'Wednesday, 28 February 2029', 'Days from the start date': '365 days' }, why: '2029 is not a leap year.' },
+    { in: { date: '2026-12-29', way: 'after', amount: '1500', unit: 'years' }, out: { Date: 'Wednesday, 29 December 3526' }, why: '2026 + 1,500 = 3526, a Wednesday in Python. The table below stops before the year 10000.' },
+    { in: { date: '2026-12-29', way: 'after', amount: '9000', unit: 'years' }, error: 'a date we cannot show', why: 'The year 11026 does not fit a four digit year.' },
   ],
   'working-day-add': [
     { in: { date: '2027-01-11', days: '20', rule: 'standard', region: 'none' }, out: { Deadline: 'Tuesday, 9 February 2027', 'Calendar days': '29 days', 'Weekend days skipped': '8', 'Public holidays skipped': '1', 'Other summer close-down days skipped': '0' }, why: '12-15 Jan is 4, 18-22 is 9, 25-29 is 14, 1-5 Feb is 19. Monday 8 February is Waitangi Day observed, so day 20 is the 9th.' },
@@ -143,6 +152,7 @@ const cases: Cases = {
   'sunrise-sunset': [
     { in: { place: 'invercargill', date: '2027-06-22' }, out: { Sunrise: '8:31 am', Sunset: '5:06 pm', Daylight: '8 h 35 min', 'First light': '7:56 am', 'Last light': '5:41 pm' }, why: 'Separate Python run of the full NOAA (Meeus) method: 8:30.9, 17:06.0, 7:55.9, 17:41.1. Published shortest day is 8 h 35 min.' },
     { in: { place: 'invercargill', date: '2027-12-22' }, out: { Daylight: '15 h 49 min', Sunset: '9:39 pm' }, why: 'Same Python method: 15 h 48.98 min, and sunset 21:39.3 in daylight time. Published day length is 15 h 48 min.' },
+    { in: { place: 'auckland', date: '1970-01-15' }, out: { Sunrise: '5:17 am', Sunset: '7:42 pm' }, why: 'New Zealand had no daylight saving in January 1970, so times are an hour earlier than the same day now.' },
   ],
   'day-length': [
     { in: { place: 'invercargill', other: 'auckland', year: '2027' }, out: { 'Shortest day': '8 h 35 min, about 22 June 2027', 'Longest day': '15 h 49 min, about 22 December 2027', 'Other town, shortest': '9 h 38 min' }, why: 'The 2027 solstices fall on 22 June and 22 December New Zealand time. Python Meeus method: 8 h 35.1, 15 h 49.0 and, for Auckland, 9 h 38.0.' },

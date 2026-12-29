@@ -14,7 +14,7 @@ export default defineTool({
   slug: 'notice-period-landlord',
   category: 'renting',
   title: 'Landlord notice date calculator',
-  summary: "Find the earliest end date when a landlord gives 90 or 42 days' notice on a periodic tenancy, and check which period applies.",
+  summary: 'Find the earliest end date when a landlord gives 90 or 42 days’ notice on a periodic tenancy, and check which period applies.',
   keywords: ['landlord notice period nz', '90 day notice tenancy', '42 day notice tenant', 'how much notice does landlord have to give'],
   inputs: {
     reason: {

@@ -13,7 +13,7 @@ export default defineTool({
   summary: 'Compare a prepay pack with a monthly mobile plan for the data you use, including the extra pack 28-day renewals add each year.',
   keywords: ['prepay vs plan nz', 'mobile plan comparison nz', '28 day prepay pack', 'cheapest mobile plan nz'],
   inputs: {
-    use: gb('Data you use in a month', 5, 'Your phone settings or your provider\'s app will show this.'),
+    use: gb('Data you use in a month', 5, 'Your phone settings or your provider’s app will show this.'),
     pack: dollars('Prepay: price of a pack', 20, { max: 1000 }),
     days: whole('Prepay: each pack lasts', 28, { min: 1, max: 366, suffix: 'days' }),
     packData: gb('Prepay: data in a pack', 4),

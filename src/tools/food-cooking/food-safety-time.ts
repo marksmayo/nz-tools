@@ -2,9 +2,11 @@ import { addDays, longDate } from '../../lib/dates';
 import { defineTool } from '../../lib/types';
 
 const FOODS = {
-  leftovers: 'Cooked leftovers or takeaways', useBy: 'Packet with a use-by date', bestBefore: 'Packet with a best-before date',
+  leftovers: 'Leftovers or takeaways you will reheat', cold: 'Rice dishes, or leftovers eaten cold', ham: 'Cooked ham kept in a ham bag',
+  useBy: 'Packet with a use-by date', bestBefore: 'Packet with a best-before date',
 } as const;
-const MAX_DAYS = 2;
+/** Days in the fridge at home. source: mpi-leftovers */
+const DAYS: Partial<Record<keyof typeof FOODS, number>> = { leftovers: 4, cold: 2, ham: 7 };
 
 export default defineTool({
   slug: 'food-safety-time',
@@ -19,23 +21,24 @@ export default defineTool({
     hours: { type: 'number', label: 'Hours out of the fridge in total', default: 1, min: 0, max: 72, suffix: 'hours', help: 'Add up all the time it has been between 5°C and 60°C, including the table and the car.' },
   },
   how: [
-    'Bacteria grow fastest between 5°C and 60°C. If chilled or cooked food has been in that range for less than 2 hours you can put it back in the fridge. From 2 to 4 hours, eat it now and do not store it again. After 4 hours, throw it out. On a hot day be stricter.',
-    'New Zealand Food Safety advises chilling leftovers within 2 hours and eating them within 2 days, or freezing them. Reheat leftovers until steaming hot, and only once.',
+    'Bacteria grow fastest between 5°C and 60°C. If chilled or cooked food has been in that range for less than 2 hours you can put it back in the fridge. From 2 to 4 hours, eat it now or throw it out. After 4 hours, throw it out. On a hot day be stricter. The 2 to 4 hour step comes from guidance for food businesses.',
+    'New Zealand Food Safety says to chill leftovers within 2 hours or throw them away. Eat leftovers you reheat within 4 days, and rice dishes and food eaten cold within 2 days. A ham kept in a ham bag and eaten cold lasts up to 7 days. Reheat until piping hot, over 75°C, and only once.',
     'A use-by date is about safety, so do not eat food after it. A best-before date is about quality, and the food may still be fine after it if it was stored properly.',
   ],
-  sources: ['mpi'],
+  sources: ['mpi-leftovers', 'mpi'],
   run({ food, date, now, hours }) {
-    const last = food === 'leftovers' ? addDays(date, MAX_DAYS) : date;
+    const keeps = DAYS[food];
+    const last = addDays(date, keeps ?? 0);
     const late = now > last;
     const dateBad = late && food !== 'bestBefore';
     const verdict = hours > 4 ? 'Throw it out: too long out of the fridge'
-      : dateBad ? (food === 'leftovers' ? 'Throw it out: more than 2 days old' : 'Do not eat it: past its use-by date')
-        : hours >= 2 ? 'Eat it now, do not put it back in the fridge'
+      : dateBad ? (keeps ? `Throw it out: more than ${keeps} days old` : 'Do not eat it: past its use-by date')
+        : hours >= 2 ? 'Eat it now or throw it out, do not keep it'
           : late ? 'Past its best but may be fine: check it first' : 'OK to eat or keep chilled';
     return {
       results: [
         { label: 'Verdict', value: verdict },
-        { label: food === 'bestBefore' ? 'Best until' : 'Last day to eat it', value: longDate(last) },
+        { label: food === 'bestBefore' ? 'Best until' : 'Last day to eat it', value: hours > 4 ? 'Do not eat it' : hours >= 2 && !dateBad ? 'Now' : longDate(last) },
         { label: 'Time out of the fridge', value: hours < 2 ? 'Under 2 hours: fine' : hours <= 4 ? '2 to 4 hours: eat now' : 'Over 4 hours: bin it' },
       ],
       notes: [

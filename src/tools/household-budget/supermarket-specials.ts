@@ -34,6 +34,7 @@ export default defineTool({
       off: [2, single * (2 - off / 100)],
     }[deal];
     const each = cost / items;
+    const need = Math.ceil(cost / single - 1e-9);
     const real = each / (used / 100);
     return {
       results: [
@@ -42,7 +43,7 @@ export default defineTool({
         { label: 'Price per item you use', value: money(real) },
         { label: 'Saving on the shelf price', value: pct((1 - each / single) * 100, 1) },
         { label: 'Cost of the deal', value: money(cost) },
-        { label: 'Items to use before it pays off', value: num(Math.ceil(cost / single - 1e-9)) },
+        { label: 'Items to use before it pays off', value: need > items ? 'Never at this price' : num(need) },
       ],
     };
   },

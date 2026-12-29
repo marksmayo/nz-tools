@@ -9,6 +9,7 @@ import { renderOutput } from '../../src/lib/render';
 import { defaultRaw, isShown, parseField, runTool } from '../../src/lib/run';
 import { noonElevation, sunTimes } from '../../src/lib/sun';
 import * as tax from '../../src/lib/tax';
+import { nightLength, nzOffset, nzToUtc, zoneTime } from '../../src/lib/zones';
 import { defineTool, ToolError, type Chart, type Fields } from '../../src/lib/types';
 import { slugify, town, TOWN_OPTIONS, TOWNS } from '../../src/data/towns';
 
@@ -67,9 +68,9 @@ describe('dates', () => {
   it('Mondayises 2027 holidays', () => {
     const h = Object.fromEntries(d.publicHolidays(2027).map((x) => [x.name, x.observed]));
     expect(h).toMatchObject({
-      "New Year's Day": '2027-01-01', "Day after New Year's Day": '2027-01-04', 'Waitangi Day': '2027-02-08',
+      "New Year’s Day": '2027-01-01', "Day after New Year’s Day": '2027-01-04', 'Waitangi Day': '2027-02-08',
       'Good Friday': '2027-03-26', 'Easter Monday': '2027-03-29', 'ANZAC Day': '2027-04-26',
-      "King's Birthday": '2027-06-07', Matariki: '2027-06-25', 'Labour Day': '2027-10-25',
+      "King’s Birthday": '2027-06-07', Matariki: '2027-06-25', 'Labour Day': '2027-10-25',
       'Christmas Day': '2027-12-27', 'Boxing Day': '2027-12-28',
     });
   });
@@ -158,11 +159,29 @@ describe('geography and sun', () => {
     expect(noonElevation('2026-12-21', -36.85)).toBeCloseTo(76.6, 0);
   });
   it('lists towns', () => {
-    expect(slugify("Whangārei / Hawke's")).toBe('whangarei-hawkes');
+    expect(slugify("Whangārei / Hawke’s")).toBe('whangarei-hawkes');
     expect(Object.keys(TOWN_OPTIONS)).toHaveLength(TOWNS.length);
   });
 });
 
+describe('time zones', () => {
+  it('uses the daylight saving rules of the time', () => {
+    expect(nzOffset('2027-01-15')).toBe(780);
+    expect(nzOffset('2027-07-15')).toBe(720);
+    expect(nzOffset('1970-01-15')).toBe(720);
+    // Daylight saving ended two weeks earlier until 2007.
+    expect([nzOffset('2006-03-25'), nzOffset('2008-03-25')]).toEqual([720, 780]);
+  });
+  it('allows for a clock change in the length of a night', () => {
+    expect(nightLength('2027-06-01', 1080, 1800)).toBe(720);
+    expect(nightLength('2027-09-25', 1080, 1800)).toBe(660);
+    expect(nightLength('2027-04-03', 1080, 1800)).toBe(780);
+  });
+  it('turns New Zealand clock times into instants', () => {
+    expect(new Date(nzToUtc('2027-01-15', 9 * 60)).toISOString()).toBe('2027-01-14T20:00:00.000Z');
+    expect(zoneTime('Europe/London', Date.UTC(2027, 6, 1, 12))).toEqual({ date: '2027-07-01', mins: 780 });
+  });
+});
 describe('charts', () => {
   const base: Chart = { type: 'line', title: 'T', labels: ['a', 'b', 'c'], series: [{ name: 'S', values: [1, 2, 3] }] };
   it('formats values', () => {
@@ -252,6 +271,12 @@ describe('running a tool', () => {
     expect(bad('s', 'q')).toBe('Choose an option');
     expect(bad('d', '2027-02-30')).toBe('Enter a valid date');
     expect(bad('t', '25:00')).toBe('Enter a valid time');
+    // A half-typed year, and names every JavaScript object has.
+    expect(bad('d', '0202-01-01')).toBe('Enter a year from 1800 to 2200');
+    expect(bad('d', '2201-01-01')).toBe('Enter a year from 1800 to 2200');
+    expect(parseField(fields.d, '1800-01-01')).toEqual({ value: '1800-01-01' });
+    expect(bad('s', 'toString')).toBe('Choose an option');
+    expect(parseField(fields.m, 'x,constructor')).toEqual({ value: ['x'] });
     expect(parseField(fields.t, '23:59')).toEqual({ value: '23:59' });
     expect(parseField(fields.area, '')).toEqual({ value: '' });
     expect(parseField(fields.plain, '$1,000')).toEqual({ value: 1000 });
@@ -274,6 +299,9 @@ describe('rendering', () => {
     expect(html).toContain('id="h-n"');
     expect(renderFields({ p: { type: 'text', label: 'P', default: '', masked: true } })).toContain('type="password"');
     expect(renderFields({ m: fields.m })).toContain('value="x" checked');
+    // Phone number pads often have no minus key.
+    expect(renderFields({ t: { type: 'number', label: 'T', default: 0, min: -10 } })).toContain('inputmode="text"');
+    expect(renderFields({ t: { type: 'number', label: 'T', default: 0, min: 0 } })).toContain('inputmode="decimal"');
   });
   it('renders results, charts, tables and notes, escaped', () => {
     const chart: Chart = { type: 'bar', title: 'C', labels: ['a'], series: [{ name: 'P', values: [1] }, { name: 'Q', values: [2] }] };

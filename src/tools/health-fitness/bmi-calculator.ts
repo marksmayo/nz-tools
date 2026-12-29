@@ -24,7 +24,8 @@ export default defineTool({
   ],
   sources: ['moh-weight'],
   run({ age, height, weight }) {
-    const value = bmi(weight, height);
+    // The ranges are set for one decimal place, so 24.98 is 25.0.
+    const value = Number(bmi(weight, height).toFixed(1));
     const m2 = (height / 100) ** 2;
     return {
       results: [

@@ -23,7 +23,7 @@ export default defineTool({
   how: [
     'Cost per year = price / years of use + running costs. The lower figure is better value.',
     'The break-even is the repair price that makes the two equal. If the quote is above it, replacing wins.',
-    'Check your rights first. Under the Consumer Guarantees Act a shop must put right a fault if the product did not last a reasonable time, even after the manufacturer\'s warranty has ended.',
+    'Check your rights first. Under the Consumer Guarantees Act a shop must put right a fault if the product did not last a reasonable time, even after the manufacturer’s warranty has ended.',
   ],
   run({ repair, repairYears, repairRun, replace, replaceYears, replaceRun }) {
     const old = repair / repairYears + repairRun;

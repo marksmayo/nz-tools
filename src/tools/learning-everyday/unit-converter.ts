@@ -32,7 +32,11 @@ export default defineTool({
     const [, kind, size, first] = U[unit];
     const base = amount * size;
     const keys = (Object.keys(U) as Unit[]).filter((k) => U[k][1] === kind && k !== unit);
-    const show = (k: Unit) => num(base / U[k][2], 4);
+    const show = (k: Unit) => {
+      const n = base / U[k][2];
+      // A square foot is 0.000023 acres, not 0.
+      return n < 0.001 ? n.toLocaleString('en-NZ', { maximumSignificantDigits: 3 }) : num(n, 4);
+    };
     return {
       results: [
         { label: UNITS[first], value: show(first) },

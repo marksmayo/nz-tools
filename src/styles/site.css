@@ -22,7 +22,9 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 5.5rem; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 'Hanken Grotesk Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* Hanken Grotesk, cut down to the characters used in English and te reo Māori and to weights 400 to 800. Licence: src/fonts/OFL.txt */
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 400 800; font-display: swap; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2rem); }
 h1, h2, h3 { line-height: 1.12; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 700; letter-spacing: -0.028em; }
@@ -31,6 +33,7 @@ h3 { font-size: 1.1rem; font-weight: 650; }
 p { text-wrap: pretty; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.spoken { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--panel); padding: 0.5rem; z-index: 30; }
 .icon { display: inline-flex; flex: none; } .icon svg { width: 1.4rem; height: 1.4rem; stroke-width: 1.75; }
 ul:where(.picks, .topics, .cards, .legend, .index ul, .sources, .sources ul, .found ul, .jump ul, .sitemap ul) { list-style: none; padding: 0; margin: 0; }
@@ -110,10 +113,14 @@ button { cursor: pointer; background: none; border: 1px solid var(--line); borde
 .copied { color: var(--soft); font-size: 0.96rem; }
 .output { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.6rem 1.6rem; box-shadow: var(--lift); min-width: 0; }
 .output > .problem { margin: 0; padding: 1rem 1rem 0; }
+/* Shown only if the script is off, slow or fails to download. */
+.waiting { margin: 0; padding: 1rem 1rem 0; animation: wait 0s 2s backwards; } [data-ready] .waiting { display: none; }
+@keyframes wait { from { visibility: hidden; } }
 .result > :not(.headline) { margin-inline: 1.1rem; }
 dl { margin: 0; } dd { margin: 0; font-variant-numeric: tabular-nums; }
 .headline { background: var(--deep); color: var(--deep-ink); border-radius: 11px; padding: 1.35rem 1.4rem 1.45rem; }
 .headline dt { color: var(--deep-soft); font-weight: 550; } .headline dd { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.012em; font-variant-numeric: normal; line-height: 1.1; margin-top: 0.3rem; overflow-wrap: anywhere; }
+.headline dd.long { font-size: 1.15rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; white-space: pre-wrap; }
 .results { margin-top: 0.7rem; } .results > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); } .results > div:last-child { border: 0; } .results dt { color: var(--soft); } .results dd { font-weight: 650; text-align: right; overflow-wrap: break-word; }
 .notes { padding: 1rem 1.1rem 1rem 2.2rem; margin-block: 1.4rem 0; background: var(--band); border-radius: var(--r-s); color: var(--soft); font-size: 0.99rem; } .notes li + li { margin-top: 0.35rem; }
 .scroll { overflow-x: auto; margin-top: 1.7rem; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.98rem; } caption { text-align: left; font-weight: 650; padding-bottom: 0.6rem; } th, td { text-align: right; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); } th { color: var(--soft); font-weight: 600; font-size: 0.94rem; } th:first-child, td:first-child { text-align: left; padding-left: 0; } td:last-child, th:last-child { padding-right: 0; } tbody tr:last-child td { border: 0; }
@@ -128,7 +135,7 @@ dl { margin: 0; } dd { margin: 0; font-variant-numeric: tabular-nums; }
 summary { cursor: pointer; padding: 0.6rem 0; color: var(--link); font-weight: 580; width: fit-content; }
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 1rem 4rem; } .detail > section > h2 { margin-top: 3.5rem; }
 .prose { max-width: 66ch; } .prose p { margin: 0 0 1rem; } .sources li { padding: 0.75rem 0; border-top: 1px solid var(--line); line-height: 1.4; } .sources small { display: block; margin-top: 0.2rem; font-size: 0.93rem; color: var(--soft); }
-.about > p { max-width: 66ch; } .about .sources { columns: 22rem; column-gap: 2.5rem; } .about .sources li { break-inside: avoid; }
+.about > p { max-width: 66ch; } section > h3 { margin: 2rem 0 0.7rem; } .about .sources { columns: 22rem; column-gap: 2.5rem; } .about .sources li { break-inside: avoid; }
 
 /* Keep the answer in view beside a long form */
 @media (min-width: 56.01rem) { .tool:not(.brief) .output { position: sticky; top: 5.75rem; } }
@@ -140,7 +147,7 @@ summary { cursor: pointer; padding: 0.6rem 0; color: var(--link); font-weight: 5
 /* Footer */
 footer { margin-top: 5rem; background: var(--band); border-top: 1px solid var(--line); font-size: 0.97rem; } footer .wrap { padding-block: 3rem 2.5rem; }
 .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 2rem 1.5rem; } .sitemap h2 { font-size: 1rem; letter-spacing: 0; margin: 0 0 0.6rem; } .sitemap a { display: block; padding: 0.25rem 0; color: var(--soft); text-decoration: none; line-height: 1.4; } .sitemap a:hover { color: var(--link); text-decoration: underline; }
-.small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--soft); } .small p { margin: 0; max-width: 66ch; } .small a { color: var(--ink); } .small a + a { margin-left: 1.5rem; }
+.small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--soft); } .small p { margin: 0; max-width: 66ch; } .small a { color: var(--ink); } .small a:not(:last-child) { margin-right: 1.5rem; }
 
 @media (max-width: 64rem) { .group { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; } .group h3 { padding: 0 0 0 0.9rem; } .topics { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 56rem) {

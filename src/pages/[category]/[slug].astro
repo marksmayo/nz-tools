@@ -2,18 +2,19 @@
 import ToolPanel from '../../components/ToolPanel.astro';
 import { SOURCES } from '../../data/sources';
 import Base from '../../layouts/Base.astro';
+import { describe, pageTitle } from '../../lib/seo';
 import { byCategory, related, toolUrl } from '../../registry';
 export const getStaticPaths = () => byCategory.flatMap((c) => c.tools.map((tool) => ({
   params: { category: c.id, slug: tool.slug }, props: { tool, categoryName: c.name },
 })));
 const { tool, categoryName } = Astro.props;
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.title, description: tool.summary,
-  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en-NZ',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'NZD' },
+const schema = {
+  '@type': ['WebPage', 'WebApplication'], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+  isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'NZD' },
 };
+const trail = [{ name: categoryName, path: `/${tool.category}/` }, { name: tool.title, path: toolUrl(tool) }];
 ---
-<Base title={`${tool.title} | NZ Tools`} description={tool.summary} jsonLd={jsonLd}>
+<Base title={pageTitle(tool.title)} name={tool.title} description={describe(tool.summary)} schema={schema} trail={trail}>
   <div class="head"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href={`/${tool.category}/`}>{categoryName}</a></nav>
     <h1>{tool.title}</h1><p>{tool.summary}</p>

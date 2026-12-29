@@ -18,7 +18,7 @@ export default defineTool({
   },
   how: [
     'Your pay is scaled to a full year, then taxed through the 2026/27 brackets as your main job (tax code M).',
-    "The ACC earners' levy is 1.75% on earnings up to $156,641. KiwiSaver comes off pay before tax, and student loans take 12% of earnings over $24,128.",
+    "The ACC earners’ levy is 1.75% on earnings up to $156,641. KiwiSaver comes off pay before tax, and student loans take 12% of earnings over $24,128.",
   ],
   sources: ['ird-tax-rates', 'ird-acc', 'ird-kiwisaver', 'ird-student-loan'],
   run({ pay, period, kiwisaver, loan }) {
@@ -37,7 +37,7 @@ export default defineTool({
       ],
       tables: [{
         caption: 'Where your pay goes',
-        head: ['', 'Year', 'Month', 'Fortnight', 'Week'],
+        head: ['Item', 'Year', 'Month', 'Fortnight', 'Week'],
         rows: rows.map(([name, v]) => [name, ...[1, 12, 26, 52].map((d) => money(v / d))]),
       }],
     };

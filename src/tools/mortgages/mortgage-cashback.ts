@@ -34,13 +34,13 @@ export default defineTool({
     const back = Math.max(0, 1 - leave / claw);
     return {
       results: [
-        { label: 'Cheaper offer', value: best.name },
+        { label: 'Cheaper offer', value: other.cost - best.cost < 0.005 ? 'Both the same' : best.name },
         { label: 'Cheaper by', value: money(other.cost - best.cost, 0) },
         { label: 'Offer A cashback to repay if you leave', value: money(cashA * back, 0) },
         { label: 'Offer B cashback to repay if you leave', value: money(cashB * back, 0) },
       ],
       tables: [{
-        caption: 'Offers side by side', head: ['', 'Rate', 'Monthly repayment', 'Interest', 'Cashback', 'Net cost'],
+        caption: 'Offers side by side', head: ['Offer', 'Rate', 'Monthly repayment', 'Interest', 'Cashback', 'Net cost'],
         rows: offers.map((o) => [o.name, pct(o.rate), money(o.pay), money(o.interest, 0), money(o.cash, 0), money(o.cost, 0)]),
       }],
     };

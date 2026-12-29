@@ -42,25 +42,6 @@ export function schoolDays(a: string, b: string, region: RegionOption): number {
   return dateRange(a, b).filter((d) => !isWeekend(d) && !closed.has(d) && d !== addDays(easter(year(d)), 2)).length;
 }
 
-/** Local date and minutes after midnight in a time zone. */
-export function zoneTime(zone: string, utc: number): { date: string; mins: number } {
-  const text = new Intl.DateTimeFormat('en-CA', {
-    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
-  }).formatToParts(new Date(utc));
-  const p = Object.fromEntries(text.map((x) => [x.type, x.value]));
-  return { date: `${p.year}-${p.month}-${p.day}`, mins: Number(p.hour) * 60 + Number(p.minute) };
-}
-/** Minutes a time zone is ahead of UTC at an instant that falls on a whole minute. */
-export function zoneOffset(zone: string, utc: number): number {
-  const { date, mins } = zoneTime(zone, utc);
-  return (Date.parse(`${date}T00:00:00Z`) - utc) / 60_000 + mins;
-}
-/** Instant for a New Zealand clock time. In the repeated hour when daylight saving ends, uses the second (standard time). */
-export function nzToUtc(date: string, mins: number): number {
-  const local = Date.parse(`${date}T00:00:00Z`) + mins * 60_000;
-  const guess = local - 720 * 60_000;
-  return local - zoneOffset('Pacific/Auckland', guess) * 60_000;
-}
 /** The first yearly repeat of a date on or after another date. plus shifts it by months, clamping to the month end. */
 export function nextYearly(from: string, on: string, plus = 0): string {
   const n = Math.max(0, year(on) - year(from) - 1);

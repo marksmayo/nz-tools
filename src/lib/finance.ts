@@ -10,6 +10,8 @@ export const balanceAfter = (principal: number, rate: number, pay: number, k: nu
 /** Future value of a lump sum plus a contribution at the end of each period. */
 export const futureValue = (lump: number, contribution: number, rate: number, n: number) =>
   rate === 0 ? lump + contribution * n : lump * (1 + rate) ** n + (contribution * ((1 + rate) ** n - 1)) / rate;
+/** Rate for one period that adds up to `yearly` percent after a year: 5% a year is 0.0939% a week. */
+export const perPeriod = (yearly: number, periods: number) => (1 + yearly / 100) ** (1 / periods) - 1;
 /** Loan a level payment can support. */
 export const presentValue = (pay: number, rate: number, n: number) =>
   rate === 0 ? pay * n : (pay * (1 - (1 + rate) ** -n)) / rate;

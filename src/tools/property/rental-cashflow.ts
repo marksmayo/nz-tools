@@ -39,7 +39,7 @@ export default defineTool({
         { label: 'Rent needed to break even', value: `${money(out / (weeks * kept), 0)} a week` },
       ],
       tables: [{
-        caption: 'Yearly cash flow', head: ['', 'Amount'],
+        caption: 'Yearly cash flow', head: ['Item', 'Amount'],
         rows: [
           ['Rent collected', money(collected, 0)], ['Management', money(-collected * (1 - kept), 0)], ['Mortgage', money(-mortgage, 0)],
           ['Rates, insurance and body corporate', money(-costs, 0)], ['Repairs', money(-upkeep, 0)], ['Left over', money(flow, 0)],

@@ -4,13 +4,13 @@ interface Props { label?: string; placeholder?: string }
 const { label = 'Search all tools', placeholder = 'Search tools' } = Astro.props;
 ---
 <div class="search" id="search">
-  <form role="search">
+  <form role="search" action="/tools/">
     <label for="q">{label}</label>
-    <div class="searchbox"><Icon name="search" /><input id="q" type="search" autocomplete="off" placeholder={placeholder} /></div>
+    <div class="searchbox"><Icon name="search" /><input id="q" type="search" autocomplete="off" enterkeyhint="go" placeholder={placeholder} /></div>
   </form>
-  <div class="found"><p role="status"></p><ul></ul></div>
+  <div class="found" tabindex="-1"><p role="status"></p><ul></ul></div>
 </div>
 <script>
-  import { mountSearch } from '../client/search';
-  mountSearch(document.getElementById('search')!, () => fetch('/search.json').then((r) => r.json()));
+  import { loadIndex, mountSearch } from '../client/search';
+  mountSearch(document.getElementById('search')!, loadIndex);
 </script>

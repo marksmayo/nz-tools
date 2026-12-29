@@ -1,4 +1,4 @@
-import { futureValue } from '../../lib/finance';
+import { futureValue, perPeriod } from '../../lib/finance';
 import { money } from '../../lib/format';
 import { dollars, percent, yearLabels } from '../../lib/saving-investing';
 import { defineTool } from '../../lib/types';
@@ -14,12 +14,12 @@ export default defineTool({
     growth: percent('Return after tax', 4, { max: 20, suffix: '% a year', help: 'About 2% to 3% for a savings account. Higher returns come with more risk.' }),
   },
   how: [
-    'The weekly amount goes in at the end of each week and earns the return every week.',
+    'The weekly amount goes in at the end of each week and grows at the yearly return you enter.',
     'It only works if the money moves. Set up an automatic payment on payday for the amount you cut.',
     'Returns are a guess. Inflation will reduce what the final amount can buy.',
   ],
   run({ cut, growth }) {
-    const r = growth / 5200;
+    const r = perPeriod(growth, 52);
     const labels = yearLabels(10);
     const value = labels.map((_, y) => futureValue(0, cut, r, y * 52));
     const saved = labels.map((_, y) => cut * 52 * y);

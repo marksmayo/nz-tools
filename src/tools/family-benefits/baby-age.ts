@@ -7,7 +7,7 @@ export default defineTool({
   slug: 'baby-age',
   category: 'family-benefits',
   title: 'Baby age calculator in weeks and months',
-  summary: "Find your baby's age in weeks, months and days, plus the corrected age for a baby born early.",
+  summary: 'Find your baby’s age in weeks, months and days, plus the corrected age for a baby born early.',
   keywords: ['baby age calculator', 'baby age in weeks', 'corrected age premature baby', 'how many weeks old is my baby'],
   inputs: {
     birth: { type: 'date', label: 'Birth date', default: '2026-09-01' },

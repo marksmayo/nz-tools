@@ -18,7 +18,7 @@ export default defineTool({
   },
   how: [
     'Water is taken out first, because only dry material carries carbon and nitrogen. The mix ratio is total dry matter divided by the nitrogen each part brings, assuming greens and browns are equally rich in carbon.',
-    'A ratio of about 25 to 35 heats up well. Too low and it smells of ammonia, too high and it breaks down slowly. All ratios are estimates, so adjust by smell, heat and feel.',
+    'A ratio of about 25 to 35 heats up well. The advice allows 5 either side of your target. Too low and it smells of ammonia, too high and it breaks down slowly. All ratios are estimates, so adjust by smell, heat and feel.',
     'Handle compost with care: Legionella bacteria can live in it. Wear a mask and gloves, open bags away from your face, damp it down and wash your hands.',
   ],
   run({ green, greenCn, greenWater, brown, brownCn, brownWater, target }) {
@@ -32,7 +32,7 @@ export default defineTool({
     return {
       results: [
         { label: 'Your mix', value: `${num(ratio, 1)} to 1` },
-        { label: 'What to do', value: ratio < 25 ? 'Add more browns' : ratio > 35 ? 'Add more greens' : 'Good balance' },
+        { label: 'What to do', value: ratio < target - 5 ? 'Add more browns' : ratio > target + 5 ? 'Add more greens' : 'Good balance' },
         { label: 'Browns for your target', value: `${num(needed, 1)} kg` },
         { label: 'Moisture of the mix', value: pct(water, 0) },
       ],

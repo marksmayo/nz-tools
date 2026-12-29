@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { byGroup, TOOLS, toolUrl } from '../registry';
 ---
-<Base title="All tools A to Z by topic | NZ Tools" description={`The full list of ${TOOLS.length} free New Zealand calculators and tools, grouped by topic.`}>
+<Base trail={[{ name: 'All tools', path: '/tools/' }]} schema={{ '@type': 'CollectionPage' }} title="All tools A to Z by topic | NZ Tools" description={`The full list of ${TOOLS.length} free New Zealand calculators and tools, grouped into 20 topics from tax, mortgages and KiwiSaver to tramping, DIY and baking.`}>
   <div class="head"><div class="wrap"><h1>All {TOOLS.length} tools</h1><p>Every calculator on the site, grouped by topic.</p></div></div>
   <div class="wrap all">
     <nav class="jump" aria-label="Jump to a topic">{byGroup.map((g) => <><p>{g.name}</p><ul>{g.topics.map((c) => <li><a href={`#${c.id}`}>{c.name}</a></li>)}</ul></>)}</nav>

@@ -51,6 +51,11 @@ const cases: Cases = {
       error: 'matching measures',
       why: 'Weight cannot be compared with volume.',
     },
+    {
+      in: { priceA: '2', sizeA: '200', unitA: 'each', priceB: '2.25', sizeB: '300', unitB: 'each' },
+      out: { 'Better value': 'Pack B', 'Pack A unit price': '1c per item', 'Pack B unit price': '0.75c per item', 'Saving on the same amount': '25%' },
+      why: '200 / 200 = 1 cent and 225 / 300 = 0.75 cents.',
+    },
   ],
   'supermarket-specials': [
     {
@@ -72,6 +77,11 @@ const cases: Cases = {
       in: { single: '4', deal: 'off', off: '50', used: '100' },
       out: { 'Price each in the deal': '$3.00', 'Saving on the shelf price': '25%', 'Cost of the deal': '$6.00' },
       why: '4 + 2 = 6 for two.',
+    },
+    {
+      in: { single: '3.8', deal: 'multi', count: '3', total: '12', used: '100' },
+      out: { 'Better buy': 'Single items', 'Items to use before it pays off': 'Never at this price' },
+      why: '12 / 3.80 = 3.2, so you would need to use 4 of a pack of 3.',
     },
   ],
   'annual-bills-smoothing': [
@@ -372,8 +382,8 @@ const cases: Cases = {
   'spending-cut-impact': [
     {
       in: { cut: '10', growth: '5.2' },
-      out: { 'After 10 years': '$6,816', 'After 5 years': '$2,968', 'After 1 year': '$533.48', 'Of the 10-year total, growth is': '$1,616' },
-      why: 'Adding 10 a week at 0.1% a week, step by step: 533.48 after 52, 2,967.62 after 260 and 6,815.91 after 520 weeks.',
+      out: { 'After 10 years': '$6,769', 'After 5 years': '$2,958', 'After 1 year': '$533.15', 'Of the 10-year total, growth is': '$1,569' },
+      why: 'Adding 10 a week, growing at 1.052^(1/52) a week, step by step: 533.15 after 52, 2,957.76 after 260 and 6,768.78 after 520 weeks.',
     },
     {
       in: { cut: '20', growth: '0' },

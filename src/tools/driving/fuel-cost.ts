@@ -6,7 +6,7 @@ export default defineTool({
   slug: 'fuel-cost',
   category: 'driving',
   title: 'Trip fuel cost calculator',
-  summary: 'Work out the fuel cost and litres for any trip from the distance, your car\'s fuel use and the price at the pump.',
+  summary: 'Work out the fuel cost and litres for any trip from the distance, your car’s fuel use and the price at the pump.',
   keywords: ['fuel cost calculator nz', 'petrol cost for trip', 'how much petrol will I use'],
   inputs: {
     km: { type: 'number', label: 'Distance one way', default: 220, min: 0.1, max: 100_000, suffix: 'km' },

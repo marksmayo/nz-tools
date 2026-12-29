@@ -250,6 +250,11 @@ const cases: Cases = {
       error: 'Pay more than $20.00',
       why: 'Interest is 1,000 x 2% = 20 a month.',
     },
+    {
+      in: { balance: '5000', rate: '20.95', pay: '250', minPct: '1.8', minAmount: '10' },
+      out: { 'Paying only the minimum takes': 'More than 100 years', 'Interest on minimum payments': 'More than $65,487' },
+      why: 'A separate run still owes $1,789.43 after 1,200 months, so the debt falls, but only just.',
+    },
   ],
   'personal-loan': [
     {
@@ -334,8 +339,8 @@ const cases: Cases = {
   'lotto-money-invested': [
     {
       in: { spend: '14', game: 'lotto', growth: '5.2', years: '10' },
-      out: { 'Invested instead': '$9,542', 'Spent on tickets': '$7,280', 'Growth you miss out on': '$2,262', 'Lines each week': '20', 'Chance of the top prize over that time': 'About 1 in 370' },
-      why: '14 a week at 0.1% a week for 520 weeks is 9,542.27. 20 lines x 520 = 10,400 lines at 1 in 3,838,380 is about 1 in 370.',
+      out: { 'Invested instead': '$9,476', 'Spent on tickets': '$7,280', 'Growth you miss out on': '$2,196', 'Lines each week': '20', 'Chance of the top prize over that time': 'About 1 in 370' },
+      why: '14 a week for 520 weeks, growing at 1.052^(1/52) a week, is 9,476.30. 20 lines x 520 = 10,400 lines at 1 in 3,838,380 is about 1 in 370.',
     },
     {
       in: { spend: '15', game: 'powerball', growth: '0', years: '10' },
@@ -375,6 +380,16 @@ const cases: Cases = {
       in: { amount: '10', fee: '10' },
       error: 'fee is more than',
       why: 'The fee takes the whole amount.',
+    },
+    {
+      in: { currency: 'JPY', rate: '0.85' },
+      error: 'far more than 0.85 JPY',
+      why: 'The Australian dollar rate left in place for yen would be about 100 times out.',
+    },
+    {
+      in: { currency: 'USD', rate: '90' },
+      error: 'far less than 90 USD',
+      why: 'A yen rate left in place for US dollars.',
     },
   ],
   'gold-silver-value': [
