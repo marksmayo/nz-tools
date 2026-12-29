@@ -1,0 +1,35 @@
+---
+/** Lucide icons, inlined at build time. Decorative only: always pair one with text. */
+import arrow from 'lucide-static/icons/arrow-right.svg?raw';
+import baby from 'lucide-static/icons/baby.svg?raw';
+import basket from 'lucide-static/icons/shopping-basket.svg?raw';
+import briefcase from 'lucide-static/icons/briefcase-business.svg?raw';
+import calendar from 'lucide-static/icons/calendar-days.svg?raw';
+import cap from 'lucide-static/icons/graduation-cap.svg?raw';
+import car from 'lucide-static/icons/car.svg?raw';
+import door from 'lucide-static/icons/door-open.svg?raw';
+import hammer from 'lucide-static/icons/hammer.svg?raw';
+import heart from 'lucide-static/icons/heart-pulse.svg?raw';
+import house from 'lucide-static/icons/house.svg?raw';
+import key from 'lucide-static/icons/key-round.svg?raw';
+import map from 'lucide-static/icons/map.svg?raw';
+import mountain from 'lucide-static/icons/mountain.svg?raw';
+import pig from 'lucide-static/icons/piggy-bank.svg?raw';
+import receipt from 'lucide-static/icons/receipt-text.svg?raw';
+import search from 'lucide-static/icons/search.svg?raw';
+import sprout from 'lucide-static/icons/sprout.svg?raw';
+import trend from 'lucide-static/icons/trending-up.svg?raw';
+import utensils from 'lucide-static/icons/utensils.svg?raw';
+import wallet from 'lucide-static/icons/wallet.svg?raw';
+import zap from 'lucide-static/icons/zap.svg?raw';
+const icons: Record<string, string> = {
+  arrow, search,
+  'tax-pay': wallet, 'kiwisaver-retirement': pig, mortgages: key, property: house, renting: door,
+  'family-benefits': baby, 'work-leave': briefcase, business: receipt, 'saving-investing': trend,
+  'household-budget': basket, energy: zap, driving: car, 'travel-distance': map, 'dates-time': calendar,
+  outdoors: mountain, 'home-diy': hammer, 'farm-garden': sprout, 'health-fitness': heart,
+  'food-cooking': utensils, 'learning-everyday': cap,
+};
+const svg = icons[Astro.props.name].replace(/<!--.*?-->\s*/s, '');
+---
+<span class="icon" aria-hidden="true" set:html={svg} />

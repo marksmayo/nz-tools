@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('search finds a tool and opens it', async ({ page }) => {
@@ -11,7 +12,7 @@ test('search finds a tool and opens it', async ({ page }) => {
 });
 test('every topic page is linked and lists its 25 tools', async ({ page }) => {
   await page.goto('/');
-  const topics = await page.locator('.signs a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  const topics = await page.locator('.topics a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
   expect(topics).toHaveLength(20);
   for (const href of topics) {
     await page.goto(href);
@@ -53,3 +54,30 @@ test('an unknown address gets the not found page', async ({ page }) => {
   expect(response!.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('No track here');
 });
+test('the home page calculator works in place', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#tool[data-ready]').waitFor();
+  await page.getByLabel('Loan amount').fill('300000');
+  await expect(page.locator('.headline dd')).toHaveText('$785.79');
+  await page.getByRole('link', { name: 'Full calculator' }).click();
+  await expect(page).toHaveURL(/\/mortgages\/mortgage-repayment\/$/);
+});
+test('the header search works on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/mortgages/mortgage-repayment/');
+  await page.locator('#search[data-ready]').waitFor();
+  await page.getByRole('searchbox').fill('firewood');
+  await page.locator('.found a').first().click();
+  await expect(page).toHaveURL(/firewood/);
+});
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`every kind of page is accessible in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const url of ['/', '/tools/', '/about/', '/mortgages/', '/no-such-page/', '/tax-pay/paye-calculator/', '/mortgages/mortgage-repayment/']) {
+      await page.goto(url);
+      if (url !== '/about/' && url !== '/tools/' && url !== '/mortgages/') await page.getByRole('searchbox').fill('tax');
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(violations.map((v) => `${url} ${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+    }
+  });
+}

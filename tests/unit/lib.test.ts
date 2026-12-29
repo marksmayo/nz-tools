@@ -174,6 +174,8 @@ describe('charts', () => {
   it('chooses round steps', () => expect([4, 7, 100, 36].map(niceStep)).toEqual([1, 2, 25, 10]));
   it('draws every type, including negatives, zeros and single points', () => {
     expect(chartSvg(base)).toContain('<polyline');
+    expect(chartSvg({ ...base, series: [{ name: 'S', values: base.labels.map((_, i) => i) }] })).toContain('class="area"');
+    expect(chartSvg({ ...base, series: ['A', 'B'].map((name) => ({ name, values: base.labels.map((_, i) => i) })) })).not.toContain('class="area"');
     expect(chartSvg({ ...base, xLabel: 'Year' }, 300)).toContain('Year');
     expect(chartSvg({ ...base, labels: ['a'], series: [{ name: 'S', values: [5] }] })).toContain('points=');
     expect(chartSvg({ ...base, type: 'bar', series: [{ name: 'S', values: [-1, 0, 3] }] })).toContain('class="bar s1"');

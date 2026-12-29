@@ -1,10 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { label?: string; placeholder?: string }
+const { label = 'Search all tools', placeholder = 'Search tools' } = Astro.props;
+---
 <div class="search" id="search">
   <form role="search">
-    <label for="q">What do you need to work out?</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Try mortgage, holiday pay or firewood" />
+    <label for="q">{label}</label>
+    <div class="searchbox"><Icon name="search" /><input id="q" type="search" autocomplete="off" placeholder={placeholder} /></div>
   </form>
-  <p role="status"></p>
-  <ul></ul>
+  <div class="found"><p role="status"></p><ul></ul></div>
 </div>
 <script>
   import { mountSearch } from '../client/search';

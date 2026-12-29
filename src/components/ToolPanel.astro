@@ -1,0 +1,21 @@
+---
+import { renderFields } from '../lib/form';
+import type { Tool } from '../lib/types';
+/** `brief` is the home page version: no buttons, and CSS leaves out the chart. */
+interface Props { tool: Tool; brief?: boolean }
+const { tool, brief = false } = Astro.props;
+---
+<div id="tool" class:list={['tool', { brief }]} data-tool={`${tool.category}/${tool.slug}`}>
+  <form novalidate>
+    <Fragment set:html={renderFields(tool.inputs)} />
+    <div class="actions" hidden={brief}>{!tool.sensitive && <button type="button" class="primary" data-action="share">Copy link to this result</button>}<button type="button" data-action="reset">Reset</button><span class="copied" role="status"></span></div>
+  </form>
+  <div class="output" aria-live="polite"><p class="problem" hidden></p><div class="result"></div><noscript>This tool needs JavaScript to work out an answer.</noscript></div>
+</div>
+<script>
+  import { mountTool } from '../client/tool';
+  import type { Tool } from '../lib/types';
+  const modules = import.meta.glob<{ default: Tool }>('../tools/*/*.ts');
+  const root = document.getElementById('tool')!;
+  modules[`../tools/${root.dataset.tool}.ts`]().then((m) => mountTool(root, m.default));
+</script>

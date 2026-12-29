@@ -1,23 +1,34 @@
 ---
+import Icon from '../components/Icon.astro';
 import Search from '../components/Search.astro';
+import ToolPanel from '../components/ToolPanel.astro';
 import Base from '../layouts/Base.astro';
-import { byCategory, TOOLS, toolUrl } from '../registry';
-const popular = ['paye-calculator', 'mortgage-repayment', 'kiwisaver-projection', 'annual-leave-pay', 'working-for-families', 'gst-calculator', 'driving-distance', 'public-holidays', 'ruc-cost', 'standard-drinks']
-  .flatMap((slug) => TOOLS.find((t) => t.slug === slug) ?? []);
+import { byGroup, TOOLS, toolUrl } from '../registry';
+const pick = (slug: string) => TOOLS.find((t) => t.slug === slug)!;
+const popular = ['paye-calculator', 'kiwisaver-projection', 'annual-leave-pay', 'working-for-families', 'gst-calculator', 'driving-distance', 'public-holidays', 'ruc-cost', 'standard-drinks'].map(pick);
+const demo = pick('mortgage-repayment');
 ---
-<Base title="NZ Tools: free calculators for New Zealanders" description={`${TOOLS.length} free calculators and tools made for New Zealand: tax, mortgages, KiwiSaver, leave, driving, tramping, baking and more.`}>
+<Base ownSearch title="NZ Tools: free calculators for New Zealanders" description={`${TOOLS.length} free calculators and tools made for New Zealand: tax, mortgages, KiwiSaver, leave, driving, tramping, baking and more.`}>
   <section class="hero"><div class="wrap">
-    <h1>{TOOLS.length} tools for life in Aotearoa</h1>
-    <Search />
+    <div class="pitch">
+      <h1>{TOOLS.length} tools for life in Aotearoa</h1>
+      <p>Free calculators built on New Zealand rates and rules. No sign-up, and nothing you type leaves your browser.</p>
+      <Search label="What do you need to work out?" placeholder="Try mortgage or firewood" />
+    </div>
+    <section class="demo" aria-labelledby="demo-title">
+      <header><h2 id="demo-title">Mortgage repayments</h2><a href={toolUrl(demo)}>Full calculator<Icon name="arrow" /></a></header>
+      <ToolPanel tool={demo} brief />
+    </section>
   </div></section>
   <div class="wrap">
     <h2>Good places to start</h2>
-    <ul class="chips">{popular.map((t) => <li><a href={toolUrl(t)}>{t.title}</a></li>)}</ul>
-    <h2>Browse by topic</h2>
-    <ul class="signs">
-      {byCategory.map((c) => (
-        <li><a href={`/${c.id}/`}><strong>{c.name}</strong><span>{c.blurb}</span><em>{c.tools.length} tools</em></a></li>
-      ))}
-    </ul>
+    <ul class="picks">{popular.map((t) => <li><a href={toolUrl(t)}><Icon name={t.category} /><span>{t.title}</span><Icon name="arrow" /></a></li>)}</ul>
+    <h2 id="topics">Browse by topic</h2>
+    {byGroup.map((g) => (
+      <section class="group">
+        <h3>{g.name}</h3>
+        <ul class="topics">{g.topics.map((c) => <li><a href={`/${c.id}/`}><Icon name={c.id} /><strong>{c.name}</strong><span>{c.blurb}</span></a></li>)}</ul>
+      </section>
+    ))}
   </div>
 </Base>

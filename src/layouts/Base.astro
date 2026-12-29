@@ -1,8 +1,11 @@
 ---
-import '@fontsource-variable/overpass';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/site.css';
-interface Props { title: string; description: string; jsonLd?: object }
-const { title, description, jsonLd } = Astro.props;
+import Search from '../components/Search.astro';
+import { byGroup } from '../registry';
+/** `ownSearch`: the page has its own search box, so the header leaves its one out. */
+interface Props { title: string; description: string; jsonLd?: object; ownSearch?: boolean }
+const { title, description, jsonLd, ownSearch = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -14,22 +17,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1512" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top"><div class="wrap">
-      <a class="brand" href="/">NZ Tools</a>
-      <nav aria-label="Main"><a href="/tools/">All tools</a><a href="/about/">About</a></nav>
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M9 23V9l14 14V9" /></svg><span>NZ Tools</span></a>
+      {!ownSearch && <Search />}
+      <nav aria-label="Main"><a href="/tools/">All tools</a><a class="wide" href="/about/">About</a></nav>
     </div></header>
     <main id="main"><slot /></main>
-    <footer class="wrap">
-      <p>General information, not financial, tax, legal or medical advice. Check the linked source before you act on a result.</p>
-      <p>Everything you type stays in your browser.</p>
-    </footer>
+    <footer><div class="wrap">
+      <nav class="sitemap" aria-label="Topics">
+        {byGroup.map((g) => <div><h2>{g.name}</h2><ul>{g.topics.map((c) => <li><a href={`/${c.id}/`}>{c.name}</a></li>)}</ul></div>)}
+      </nav>
+      <div class="small">
+        <p>General information, not financial, tax, legal or medical advice. Check the linked source before you act on a result. Everything you type stays in your browser.</p>
+        <p><a href="/tools/">All tools</a><a href="/about/">About and sources</a></p>
+      </div>
+    </div></footer>
   </body>
 </html>

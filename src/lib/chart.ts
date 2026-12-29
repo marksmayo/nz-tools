@@ -99,6 +99,10 @@ export function chartSvg(c: Chart, width = 640): string {
     return `<rect class="bar ${cls}" x="${r1(cx - w / 2)}" y="${a}" width="${r1(w)}" height="${r1(Math.max(0, b - a))}" rx="${Math.min(3, r1(w / 4))}"/>`;
   };
   if (line) {
+    if (c.series.length === 1) {
+      const points = c.series[0].values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      out.push(`<polygon class="area" points="${x(0)},${y(0)} ${points} ${x(n - 1)},${y(0)}"/>`);
+    }
     c.series.forEach((s, k) => {
       out.push(`<polyline class="line s${k + 1}" points="${s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`);
     });

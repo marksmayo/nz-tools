@@ -20,3 +20,12 @@ export const CATEGORIES = [
   ['food-cooking', 'Food and cooking', 'Hāngī to pavlova: conversions, timings and catering.'],
   ['learning-everyday', 'Learning and everyday', 'NCEA, te reo Māori, NZ checks, units and handy converters.'],
 ] .map(([id, name, blurb]) => ({ id, name, blurb }));
+
+/** How the 20 topics are arranged on the home page, the full list and the footer. */
+export const GROUPS = [
+  { name: 'Money', ids: ['tax-pay', 'kiwisaver-retirement', 'saving-investing', 'household-budget'] },
+  { name: 'Home', ids: ['mortgages', 'property', 'renting', 'energy'] },
+  { name: 'Work and family', ids: ['work-leave', 'business', 'family-benefits', 'learning-everyday'] },
+  { name: 'Out and about', ids: ['driving', 'travel-distance', 'outdoors', 'dates-time'] },
+  { name: 'Daily life', ids: ['home-diy', 'farm-garden', 'food-cooking', 'health-fitness'] },
+];
