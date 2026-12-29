@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { KINDS } from './pages';
 
 /** Most a first visit may download, in kilobytes after compression. Raise one only on purpose. */
-const BUDGET = { document: 45, script: 20, stylesheet: 8, font: 24, total: 70 };
+const BUDGET = { document: 45, script: 20, stylesheet: 8, font: 28, total: 70 };
 
 for (const path of KINDS) {
   test(`${path} is light and quick`, async ({ page }) => {

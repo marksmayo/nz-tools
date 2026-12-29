@@ -15,20 +15,22 @@ const demo = pick('mortgage-repayment');
       <p>Free calculators built on New Zealand rates and rules. No sign-up, and nothing you type leaves your browser.</p>
       <Search label="What do you need to work out?" placeholder="Try mortgage or firewood" />
     </div>
-    <section class="demo" aria-labelledby="demo-title">
-      <header><h2 id="demo-title">Mortgage repayments</h2><a href={toolUrl(demo)}>Full calculator<Icon name="arrow" /></a></header>
+    <section class="demo g-home" aria-labelledby="demo-title">
+      <header><h2 id="demo-title">Mortgage repayments</h2><a href={toolUrl(demo)}>Full calculator</a></header>
       <ToolPanel tool={demo} brief />
     </section>
   </div></section>
   <div class="wrap">
+    <h2 id="topics">Pick a direction</h2>
+    <div class="signs">
+      {byGroup.map((g) => (
+        <section class={`sign g-${g.id}`}>
+          <h3>{g.name}</h3>
+          <ul class="topics">{g.topics.map((c) => <li><a href={`/${c.id}/`}><Icon name={c.id} /><strong>{c.name}</strong></a></li>)}</ul>
+        </section>
+      ))}
+    </div>
     <h2>Good places to start</h2>
-    <ul class="picks">{popular.map((t) => <li><a href={toolUrl(t)}><Icon name={t.category} /><span>{t.title}</span><Icon name="arrow" /></a></li>)}</ul>
-    <h2 id="topics">Browse by topic</h2>
-    {byGroup.map((g) => (
-      <section class="group">
-        <h3>{g.name}</h3>
-        <ul class="topics">{g.topics.map((c) => <li><a href={`/${c.id}/`}><Icon name={c.id} /><strong>{c.name}</strong><span>{c.blurb}</span></a></li>)}</ul>
-      </section>
-    ))}
+    <ul class="picks">{popular.map((t) => <li class={`g-${byGroup.find((g) => g.ids.includes(t.category))!.id}`}><a href={toolUrl(t)}><Icon name={t.category} /><span>{t.title}</span></a></li>)}</ul>
   </div>
 </Base>

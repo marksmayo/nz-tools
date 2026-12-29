@@ -1,7 +1,7 @@
 ---
 import '../styles/site.css';
 import Search from '../components/Search.astro';
-import font from '../fonts/hanken-grotesk.woff2?url';
+import font from '../fonts/overpass.woff2?url';
 import { breadcrumbs, jsonLd, type Crumb } from '../lib/seo';
 import { byGroup } from '../registry';
 interface Props {
@@ -11,6 +11,8 @@ interface Props {
   trail?: Crumb[];
   /** Structured data for the page itself: a schema.org type and any extra properties. */
   schema?: Record<string, unknown>;
+  /** Topic id. Sets the sign colour of the page. */
+  topic?: string;
   /** The page has its own search box, so the header leaves its one out. */
   ownSearch?: boolean;
   /** Keep out of search results. */
@@ -18,7 +20,8 @@ interface Props {
   /** Name for structured data. Defaults to the title. */
   name?: string;
 }
-const { title, description, trail, schema, ownSearch = false, noindex = false, name = title } = Astro.props;
+const { title, description, trail, topic, schema, ownSearch = false, noindex = false, name = title } = Astro.props;
+const group = byGroup.find((g) => g.topics.some((c) => c.id === topic));
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const image = new URL('/og.png', site).href;
@@ -38,8 +41,8 @@ const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, tr
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c1512" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffcb05" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -53,10 +56,10 @@ const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, tr
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" set:html={data} />}
   </head>
-  <body>
+  <body class={group && `g-${group.id}`}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top"><div class="wrap">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M9 23V9l14 14V9" /></svg><span>NZ Tools</span></a>
+      <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)" /><path d="M15 26V14l10 12V14" /></svg><span>NZ Tools</span></a>
       {!ownSearch && <Search />}
       <nav aria-label="Main"><a href="/tools/">All tools</a><a class="wide" href="/about/">About</a></nav>
     </div></header>

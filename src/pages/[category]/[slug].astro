@@ -14,7 +14,7 @@ const schema = {
 };
 const trail = [{ name: categoryName, path: `/${tool.category}/` }, { name: tool.title, path: toolUrl(tool) }];
 ---
-<Base title={pageTitle(tool.title)} name={tool.title} description={describe(tool.summary)} schema={schema} trail={trail}>
+<Base title={pageTitle(tool.title)} name={tool.title} description={describe(tool.summary)} schema={schema} trail={trail} topic={tool.category}>
   <div class="head"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href={`/${tool.category}/`}>{categoryName}</a></nav>
     <h1>{tool.title}</h1><p>{tool.summary}</p>

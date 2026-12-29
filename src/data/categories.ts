@@ -23,9 +23,9 @@ export const CATEGORIES = [
 
 /** How the 20 topics are arranged on the home page, the full list and the footer. */
 export const GROUPS = [
-  { name: 'Money', ids: ['tax-pay', 'kiwisaver-retirement', 'saving-investing', 'household-budget'] },
-  { name: 'Home', ids: ['mortgages', 'property', 'renting', 'energy'] },
-  { name: 'Work and family', ids: ['work-leave', 'business', 'family-benefits', 'learning-everyday'] },
-  { name: 'Out and about', ids: ['driving', 'travel-distance', 'outdoors', 'dates-time'] },
-  { name: 'Daily life', ids: ['home-diy', 'farm-garden', 'food-cooking', 'health-fitness'] },
+  { id: 'money', name: 'Money', ids: ['tax-pay', 'kiwisaver-retirement', 'saving-investing', 'household-budget'] },
+  { id: 'home', name: 'Home', ids: ['mortgages', 'property', 'renting', 'energy'] },
+  { id: 'work', name: 'Work and family', ids: ['work-leave', 'business', 'family-benefits', 'learning-everyday'] },
+  { id: 'out', name: 'Out and about', ids: ['driving', 'travel-distance', 'outdoors', 'dates-time'] },
+  { id: 'daily', name: 'Daily life', ids: ['home-diy', 'farm-garden', 'food-cooking', 'health-fitness'] },
 ];
