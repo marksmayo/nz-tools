@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fingerprints, refresh, saved } from '../../scripts/updated';
-import { changedSince, findKey } from '../../scripts/indexnow';
+import { changedSince, findKey, submit } from '../../scripts/indexnow';
 import { EXAMPLES } from '../../src/data/examples';
 import { CATEGORIES } from '../../src/data/categories';
 import { QUESTIONS } from '../../src/data/questions';
@@ -79,6 +79,23 @@ describe('topic questions', () => {
         expect(TOOLS.some((t) => t.slug === slug && t.category === topic), `${topic}/${slug}`).toBe(true);
       }
     }
+  });
+});
+describe('telling other search engines', () => {
+  const waits: number[] = [];
+  const wait = async (ms: number) => waits.push(ms);
+  it('tries again when refused, and stops once accepted', async () => {
+    const answers = [new Response('key not checked yet', { status: 403 }), new Response(null, { status: 202 })];
+    waits.length = 0;
+    expect(await submit(async () => answers.shift()!, wait)).toBeUndefined();
+    expect(answers).toHaveLength(0);
+    expect(waits).toEqual([30_000]);
+  });
+  it('says what went wrong when it gives up', async () => {
+    waits.length = 0;
+    expect(await submit(async () => new Response('bad\n key', { status: 403 }), wait)).toBe('403 bad key');
+    expect(waits).toEqual([30_000, 60_000, 90_000]);
+    expect(await submit(async () => { throw new Error('offline'); }, wait, 1)).toBe('Error: offline');
   });
 });
 describe('dates pages changed', () => {
