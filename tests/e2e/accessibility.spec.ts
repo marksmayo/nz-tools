@@ -82,10 +82,14 @@ test('text can be spaced out or zoomed without loss', async ({ page }) => {
 });
 test('motion is off for people who ask for less', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  for (const url of ['/', '/mortgages/mortgage-repayment/']) {
+  await page.goto(url);
+  await page.locator('#tool[data-ready]').waitFor();
+  await page.getByLabel('Loan amount').fill('123456');
   const moving = await page.evaluate(() => [...document.querySelectorAll('*')].filter((el) => {
     const s = getComputedStyle(el);
     return [s.transitionDuration, s.animationDuration].some((d) => d.split(',').some((t) => parseFloat(t) > 0.01));
   }).map((el) => el.outerHTML.slice(0, 80)));
   expect(moving).toEqual([]);
+  }
 });

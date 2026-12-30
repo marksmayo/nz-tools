@@ -143,6 +143,22 @@ describe('tool page', () => {
     expect($('.headline')).not.toBe(before);
     expect($('.plot svg').getAttribute('viewBox')).toContain(' 400 ');
   });
+  it('rolls only the digits that changed, then leaves plain text', () => {
+    vi.useFakeTimers();
+    page();
+    expect($('.result').classList.contains('first')).toBe(true);
+    type('#f-n', '12');
+    expect($('.result').classList.contains('first')).toBe(false);
+    type('#f-n', '14');
+    expect($('.headline dd').textContent).toBe('28');
+    expect([...document.querySelectorAll('.roll')].map((s) => s.textContent)).toEqual(['8']);
+    type('#f-n', '14');
+    expect(document.querySelectorAll('.roll')).toHaveLength(0);
+    type('#f-n', '15');
+    vi.advanceTimersByTime(400);
+    expect($('.headline dd').innerHTML).toBe('30');
+    vi.useRealTimers();
+  });
   it('keeps a table open while you type', () => {
     page();
     $<HTMLDetailsElement>('details').open = true;

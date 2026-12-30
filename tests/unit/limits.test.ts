@@ -31,7 +31,8 @@ const only = process.env.CAT;
 for (const topic of byCategory.filter((c) => !only || c.id === only)) {
   describe(`limits: ${topic.id}`, () => {
     for (const tool of topic.tools) {
-      it(tool.slug, () => {
+      // Room for a busy computer. Each single run still has its own one second limit below.
+      it(tool.slug, { timeout: 20_000 }, () => {
         if (process.env.TRACE) writeSync(2, `${tool.slug}\n`);
         const fields = Object.entries(tool.inputs);
         const start: Raw = Object.fromEntries(fields.map(([id, f]) => [id, defaultRaw(f)]));

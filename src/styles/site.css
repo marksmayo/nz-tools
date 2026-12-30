@@ -27,7 +27,9 @@
 html { scroll-padding-top: 5.5rem; }
 /* Overpass, drawn from highway sign lettering, cut down to the characters used in English and te reo Māori and to weights 400 to 900. Licence: src/fonts/OFL.txt */
 @font-face { font-family: Overpass; font-weight: 400 900; font-display: swap; ascent-override: 98%; descent-override: 28%; line-gap-override: 0%; src: url('../fonts/overpass.woff2') format('woff2'); }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 Overpass, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* Shown until Overpass arrives. Arial is the same width to within 2%, so lines do not move when they swap. */
+@font-face { font-family: Stand-in; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); ascent-override: 98%; descent-override: 28%; line-gap-override: 0%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 Overpass, Stand-in, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2rem); }
 h1, h2, h3 { line-height: 1.12; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; }
@@ -167,5 +169,24 @@ footer { --ink: #f4f4f0; --soft: #c5c7be; --line: #45473f; --link: #fff; margin-
   .demo { padding: 1.1rem; } .demo h2 { font-size: 1.08rem; }
 }
 @media (max-width: 22rem) { .top .wrap, .top nav { gap: 0.7rem; } .brand { gap: 0.35rem; font-size: 1.05rem; } .brand svg { width: 2.1rem; height: 2.1rem; } }
+/* Small movements that answer what someone did */
+@media (prefers-reduced-motion: no-preference) {
+  .roll { display: inline-block; animation: roll 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+  .first .plot svg { animation: draw 0.8s cubic-bezier(0.3, 0, 0.2, 1); }
+  button { transition: background 0.15s, border-color 0.15s, scale 0.12s; } button:active { scale: 0.96; }
+  .copied:not(:empty) { animation: arrive 0.25s ease-out; }
+  .brand svg { transition: rotate 0.5s cubic-bezier(0.3, 2.4, 0.5, 0.8); } .brand:hover svg { rotate: 10deg; }
+  .topics .icon, .picks .icon { transition: translate 0.18s ease-out; } .topics a:hover .icon, .picks a:hover .icon { translate: 4px; }
+  /* Headlights catch the sign */
+  @media (hover: hover) {
+    .sign { position: relative; overflow: hidden; } .sign::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, #fff0 35%, #ffffff4d 50%, #fff0 65%); translate: -100%; } .sign:hover::after { translate: 100%; transition: translate 0.7s ease-out; }
+  }
+  /* The road moves as you scroll past it */
+  @supports (animation-timeline: view()) { footer::before { animation: drive linear both; animation-timeline: view(); } }
+}
+@keyframes roll { from { translate: 0 0.55em; opacity: 0; } }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes arrive { from { translate: -6px; opacity: 0; } }
+@keyframes drive { from { background-position-x: 0; } to { background-position-x: -28rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .top, .actions, footer, .cards { display: none; } }

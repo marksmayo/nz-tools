@@ -40,6 +40,22 @@ export function shareFragment(tool: Tool, raw: Raw): string {
   return new URLSearchParams(Object.entries(raw).filter(([k, v]) => v !== base[k] || moves(k))).toString();
 }
 
+/** Roll the digits that changed, like an odometer, then put the plain text back. */
+export function rollDigits(el: HTMLElement, before: string) {
+  const now = el.textContent as string;
+  if (now === before || el.classList.contains('long')) return;
+  // Compare from the right, so $999 to $1,000 lines up cents with cents.
+  const shift = before.length - now.length;
+  el.replaceChildren(...[...now].map((c, i) => {
+    if (!/\d/.test(c) || c === before[i + shift]) return c;
+    const span = document.createElement('span');
+    span.className = 'roll';
+    span.textContent = c;
+    return span;
+  }));
+  setTimeout(() => { if (el.isConnected) el.textContent = now; }, 400);
+}
+
 function hover(result: HTMLElement) {
   result.addEventListener('pointermove', (ev) => {
     const hit = (ev.target as Element).closest<SVGElement>('.hit');
@@ -101,8 +117,12 @@ export function mountTool(root: HTMLElement, tool: Tool) {
     if (run.ok) {
       problem.textContent = '';
       const open = [...result.querySelectorAll('details')].map((d) => d.open);
+      const before = result.querySelector('.headline dd')?.textContent;
       drawn = room();
       result.innerHTML = renderOutput(run.output, drawn);
+      // Only the first chart draws itself in. Doing it on every key would be tiring.
+      result.classList.toggle('first', before === undefined);
+      if (before) rollDigits(result.querySelector('.headline dd') as HTMLElement, before);
       result.querySelectorAll('details').forEach((d, i) => { d.open = open[i] ?? false; });
     } else problem.textContent = run.message;
   };
