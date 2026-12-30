@@ -76,6 +76,15 @@ test('a shared link opened in the same tab updates the tool', async ({ page }) =
   await page.goto('/mortgages/mortgage-repayment/#loan=450000');
   await expect(page.getByLabel('Loan amount')).toHaveValue('450000');
 });
+test('the road in the footer moves with the page', async ({ page }) => {
+  await page.goto('/');
+  const road = () => page.evaluate(() => getComputedStyle(document.querySelector('footer')!, '::before').backgroundPositionX);
+  const footer = await page.locator('footer').evaluate((f) => (f as HTMLElement).offsetTop - innerHeight);
+  await page.evaluate((y) => scrollTo(0, y + 50), footer);
+  const before = await road();
+  await page.evaluate((y) => scrollTo(0, y + 350), footer);
+  await expect.poll(road).not.toBe(before);
+});
 test('search explains a failed download and recovers', async ({ page }) => {
   await page.route('**/search.json', (route) => route.abort());
   await page.goto('/');

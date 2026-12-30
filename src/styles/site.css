@@ -182,7 +182,8 @@ footer { --ink: #f4f4f0; --soft: #c5c7be; --line: #45473f; --link: #fff; margin-
     .sign { position: relative; overflow: hidden; } .sign::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, #fff0 35%, #ffffff4d 50%, #fff0 65%); translate: -100%; } .sign:hover::after { translate: 100%; transition: translate 0.7s ease-out; }
   }
   /* The road moves as you scroll past it */
-  @supports (animation-timeline: view()) { footer::before { animation: drive linear both; animation-timeline: view(); } }
+  /* Written out in full: the build joins the short form with the timeline, which browsers reject. */
+  @supports (animation-timeline: view()) { footer::before { animation-name: drive; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); } }
 }
 @keyframes roll { from { translate: 0 0.55em; opacity: 0; } }
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
