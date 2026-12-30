@@ -8,7 +8,7 @@ const port = Number(process.argv[2] ?? 4321);
 const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
 };
 createServer((req, res) => {
   const { pathname, search } = new URL(req.url, 'http://localhost');

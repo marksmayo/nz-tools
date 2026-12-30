@@ -36,6 +36,7 @@ Plain New Zealand English, sentence case, no hype. Correct macrons (Māori, Taup
 
 ```sh
 CAT=mortgages npx vitest run --coverage   # one category, must reach 99%
+npm run dates                             # note what changed, for the sitemap
 npm run check                             # types
 npm test                                  # everything
 npm run build && npm run e2e              # Chromium; PW_CHANNEL=chrome uses Google Chrome

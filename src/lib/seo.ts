@@ -35,3 +35,17 @@ export function byPublisher<T extends { name: string }>(sources: T[]): { publish
   const many = all.filter((g) => g.sources.length > 1).sort((a, b) => b.sources.length - a.sources.length);
   return [...many, { publisher: 'Other publishers', sources: all.filter((g) => g.sources.length === 1).flatMap((g) => g.sources) }];
 }
+
+/** The schema.org and Google name for what kind of app a tool is, by topic. */
+const APP: Record<string, string> = {
+  'tax-pay': 'FinanceApplication', 'kiwisaver-retirement': 'FinanceApplication', mortgages: 'FinanceApplication',
+  property: 'FinanceApplication', 'saving-investing': 'FinanceApplication', 'household-budget': 'FinanceApplication',
+  business: 'BusinessApplication', 'work-leave': 'BusinessApplication', 'health-fitness': 'HealthApplication',
+  driving: 'TravelApplication', 'travel-distance': 'TravelApplication', outdoors: 'TravelApplication',
+  'learning-everyday': 'EducationalApplication',
+};
+export const appCategory = (topic: string) => APP[topic] ?? 'LifestyleApplication';
+/** Ownership codes from Google Search Console and Bing Webmaster Tools, set in Vercel. */
+export const ownership = (env: Record<string, string | undefined>) =>
+  [['google-site-verification', env.GOOGLE_SITE_VERIFICATION], ['msvalidate.01', env.BING_SITE_VERIFICATION]]
+    .flatMap(([name, content]) => (content ? [{ name: name!, content }] : []));

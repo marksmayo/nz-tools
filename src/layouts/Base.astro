@@ -2,7 +2,7 @@
 import '../styles/site.css';
 import Search from '../components/Search.astro';
 import font from '../fonts/overpass.woff2?url';
-import { breadcrumbs, jsonLd, type Crumb } from '../lib/seo';
+import { breadcrumbs, jsonLd, ownership, type Crumb } from '../lib/seo';
 import { byGroup } from '../registry';
 interface Props {
   title: string;
@@ -24,10 +24,11 @@ const { title, description, trail, topic, schema, ownSearch = false, noindex = f
 const group = byGroup.find((g) => g.topics.some((c) => c.id === topic));
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const image = new URL('/og.png', site).href;
+const image = new URL(topic ? `/share/${topic}.png` : '/og.png', site).href;
+const imageAlt = topic ? `NZ Tools: ${group!.topics.find((c) => c.id === topic)!.name}` : 'NZ Tools: 500 tools for life in Aotearoa';
 const website = { '@type': 'WebSite', '@id': `${site.href}#website`, name: 'NZ Tools', url: site.href, inLanguage: 'en-NZ', publisher: { '@id': `${site.href}#publisher` } };
-const publisher = { '@type': 'Organization', '@id': `${site.href}#publisher`, name: 'NZ Tools', url: site.href, logo: new URL('/apple-touch-icon.png', site).href };
-const page = { '@type': 'WebPage', '@id': canonical, url: canonical, name, description, inLanguage: 'en-NZ', isPartOf: { '@id': website['@id'] }, ...schema };
+const publisher = { '@type': 'Organization', '@id': `${site.href}#publisher`, name: 'NZ Tools', url: site.href, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href, width: 512, height: 512 } };
+const page = { '@type': 'WebPage', '@id': canonical, url: canonical, name, description, inLanguage: 'en-NZ', isPartOf: { '@id': website['@id'] }, publisher: { '@id': publisher['@id'] }, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 }, ...schema };
 const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, trail)] : [])]);
 ---
 <!doctype html>
@@ -37,9 +38,12 @@ const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, tr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="max-image-preview:large, max-snippet:-1" /><link rel="canonical" href={canonical} /></>}
+    {ownership(process.env).map((m) => <meta name={m.name} content={m.content} />)}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffcb05" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
@@ -52,7 +56,7 @@ const data = jsonLd([page, website, publisher, ...(trail ? [breadcrumbs(site, tr
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NZ Tools: 500 tools for life in Aotearoa" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" set:html={data} />}
   </head>

@@ -1,15 +1,22 @@
 ---
 import ToolPanel from '../../components/ToolPanel.astro';
 import { SOURCES } from '../../data/sources';
+import updated from '../../data/updated.json';
 import Base from '../../layouts/Base.astro';
-import { describe, pageTitle } from '../../lib/seo';
+import { shortDate } from '../../lib/dates';
+import { examples } from '../../lib/examples';
+import { table } from '../../lib/render';
+import { appCategory, describe, pageTitle } from '../../lib/seo';
 import { byCategory, related, toolUrl } from '../../registry';
 export const getStaticPaths = () => byCategory.flatMap((c) => c.tools.map((tool) => ({
   params: { category: c.id, slug: tool.slug }, props: { tool, categoryName: c.name },
 })));
 const { tool, categoryName } = Astro.props;
+const changed = (updated as Record<string, { date: string }>)[`${tool.category}/${tool.slug}`].date;
+const sample = examples(tool);
 const schema = {
-  '@type': ['WebPage', 'WebApplication'], applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+  '@type': ['WebPage', 'WebApplication'], applicationCategory: appCategory(tool.category), operatingSystem: 'Any', dateModified: changed,
+  ...(tool.sources && { citation: tool.sources.map((id) => ({ '@type': 'WebPage', name: SOURCES[id].name, url: SOURCES[id].url })) }),
   isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'NZD' },
 };
 const trail = [{ name: categoryName, path: `/${tool.category}/` }, { name: tool.title, path: toolUrl(tool) }];
@@ -22,9 +29,10 @@ const trail = [{ name: categoryName, path: `/${tool.category}/` }, { name: tool.
   <div class="wrap">
     <ToolPanel tool={tool} />
     <div class="detail">
-      <section class="prose"><h2>How it works</h2>{tool.how.map((p) => <p>{p}</p>)}</section>
+      <section class="prose"><h2>How it works</h2>{tool.how.map((p) => <p>{p}</p>)}<p class="changed">Tool last updated <time datetime={changed}>{shortDate(changed)}</time></p></section>
       {tool.sources && <section class="sources"><h2>Sources</h2><ul>{tool.sources.map((id) => <li><a href={SOURCES[id].url}>{SOURCES[id].name}</a><small>Figures as at {SOURCES[id].asAt}</small></li>)}</ul></section>}
     </div>
+    {sample && <section class="examples"><h2>Examples</h2><Fragment set:html={table(sample.table)} />{sample.given.length > 0 && <p>Worked out with {sample.given.join('; ')}. Change any of these above.</p>}</section>}
     <h2>Related tools</h2>
     <ul class="cards">{related(tool).map((t) => <li><a href={toolUrl(t)}>{t.title}</a><p>{t.summary}</p></li>)}</ul>
   </div>

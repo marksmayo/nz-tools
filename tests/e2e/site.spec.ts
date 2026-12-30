@@ -29,7 +29,7 @@ test('a shared link restores the inputs and keeps them out of server requests', 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/mortgages/mortgage-repayment/');
   await page.locator('#tool[data-ready]').waitFor();
-  await page.getByLabel('Loan amount').fill('123456');
+  await page.getByLabel('Loan amount', { exact: true }).fill('123456');
   await page.getByRole('button', { name: 'Copy link' }).click();
   await expect(page.locator('.copied')).toHaveText('Link copied');
   const url = await page.evaluate(() => navigator.clipboard.readText());
@@ -38,7 +38,7 @@ test('a shared link restores the inputs and keeps them out of server requests', 
   const requested: string[] = [];
   other.on('request', (r) => requested.push(r.url()));
   await other.goto(url);
-  await expect(other.getByLabel('Loan amount')).toHaveValue('123456');
+  await expect(other.getByLabel('Loan amount', { exact: true })).toHaveValue('123456');
   expect(requested.filter((r) => new URL(r).search.includes('123456'))).toEqual([]);
 });
 test('pages fit a phone screen', async ({ page }) => {
@@ -56,7 +56,7 @@ test('an unknown address gets the not found page', async ({ page }) => {
 test('the home page calculator works in place', async ({ page }) => {
   await page.goto('/');
   await page.locator('#tool[data-ready]').waitFor();
-  await page.getByLabel('Loan amount').fill('300000');
+  await page.getByLabel('Loan amount', { exact: true }).fill('300000');
   await expect(page.locator('.headline dd')).toHaveText('$785.79');
   await page.getByRole('link', { name: 'Full calculator' }).click();
   await expect(page).toHaveURL(/\/mortgages\/mortgage-repayment\/$/);
@@ -72,9 +72,9 @@ test('the header search works on a phone', async ({ page }) => {
 test('a shared link opened in the same tab updates the tool', async ({ page }) => {
   await page.goto('/mortgages/mortgage-repayment/#loan=300000');
   await page.locator('#tool[data-ready]').waitFor();
-  await expect(page.getByLabel('Loan amount')).toHaveValue('300000');
+  await expect(page.getByLabel('Loan amount', { exact: true })).toHaveValue('300000');
   await page.goto('/mortgages/mortgage-repayment/#loan=450000');
-  await expect(page.getByLabel('Loan amount')).toHaveValue('450000');
+  await expect(page.getByLabel('Loan amount', { exact: true })).toHaveValue('450000');
 });
 test('the road in the footer moves with the page', async ({ page }) => {
   await page.goto('/');
@@ -84,6 +84,8 @@ test('the road in the footer moves with the page', async ({ page }) => {
   const before = await road();
   await page.evaluate((y) => scrollTo(0, y + 350), footer);
   await expect.poll(road).not.toBe(before);
+  // One dash and one gap, repeated. Painted as a single wide strip, the join showed as it moved.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('footer')!, '::before').backgroundSize)).toBe('112px 100%');
 });
 test('search explains a failed download and recovers', async ({ page }) => {
   await page.route('**/search.json', (route) => route.abort());
@@ -101,8 +103,8 @@ test.describe('without JavaScript', () => {
     await page.goto('/mortgages/mortgage-repayment/');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.getByText('This tool needs JavaScript')).toBeVisible();
-    await page.getByLabel('Loan amount').fill('123456');
-    await page.getByLabel('Loan amount').press('Enter');
+    await page.getByLabel('Loan amount', { exact: true }).fill('123456');
+    await page.getByLabel('Loan amount', { exact: true }).press('Enter');
     expect(page.url()).not.toContain('123456');
     await page.goto('/');
     await page.getByRole('searchbox').press('Enter');

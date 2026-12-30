@@ -2,7 +2,7 @@ import { chartSvg, chartValue } from './chart';
 import { escapeHtml as e } from './format';
 import type { Chart, Output, Table } from './types';
 
-const table = (t: Table) =>
+export const table = (t: Table) =>
   `<div class="scroll" tabindex="0" role="region" aria-label="${e(t.caption)}"><table><caption>${e(t.caption)}</caption><thead><tr>${t.head.map((h) => `<th scope="col">${e(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const chart = (c: Chart, width: number) => {

@@ -30,7 +30,8 @@ The rest of the browser tests check the whole site, served with the headers in `
 | Test | What it guards |
 |---|---|
 | `tests/unit/limits.test.ts` | Every tool at the edges of its inputs: no crash, `NaN` or endless wait |
-| `tests/e2e/seo.spec.ts` | Titles, descriptions, headings, structured data and links on every page |
+| `tests/unit/examples.test.ts` | Worked examples, topic questions, and that change dates are current |
+| `tests/e2e/seo.spec.ts` | Titles, descriptions, headings, structured data, share images and links on every page |
 | `tests/e2e/accessibility.spec.ts` | WCAG 2.2 AA in light and dark, keyboard use, screen reader messages, zoom |
 | `tests/e2e/performance.spec.ts` | Download budgets, load time and layout shift on a slow phone |
 | `tests/e2e/security.spec.ts` | Security headers, no injected code, nothing stored or sent elsewhere |
@@ -58,6 +59,14 @@ Official figures change on set dates. Update `rates.ts` and the `asAt` date in `
 - **As announced:** OCR, LVR and DTI limits, road user charges, kilometre rates (about June)
 
 Some figures are also set inside individual tools. Search `src/tools` for the year to find them.
+
+## Search engines
+
+- **Examples:** each tool page has a table of answers written at build time, unless the answer depends on today's date. `src/data/examples.ts` picks a better input to vary where the first number is a poor choice.
+- **Dates:** run `npm run dates` after changing a tool or a source. It updates the date on the page, in the sitemap and in the structured data. A unit test fails if you forget.
+- **Images:** run `npm run images` after changing a topic's name, icon or colour. It redraws the share images and icons.
+- **Bing and others:** the last step of CI on `main` sends changed addresses to [IndexNow](https://www.indexnow.org). Google reads the sitemap instead.
+- **Ownership:** set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` in Vercel to the codes from Google Search Console and Bing Webmaster Tools, then redeploy.
 
 ## Deploy to Vercel
 

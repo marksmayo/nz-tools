@@ -31,3 +31,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: "playwright-${{ matrix.shard }}", path: playwright-report }
+  # Vercel has the new version live well before the tests finish.
+  search-engines:
+    needs: [unit, e2e]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/indexnow.ts
+        continue-on-error: true

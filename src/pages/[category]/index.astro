@@ -1,5 +1,6 @@
 ---
 import Icon from '../../components/Icon.astro';
+import { QUESTIONS } from '../../data/questions';
 import Base from '../../layouts/Base.astro';
 import { describe } from '../../lib/seo';
 import { byCategory, byGroup, toolUrl } from '../../registry';
@@ -16,6 +17,8 @@ const group = byGroup.find((g) => g.ids.includes(c.id))!;
   </div></div>
   <div class="wrap">
     <ul class="cards">{c.tools.map((t) => <li><a href={toolUrl(t)}>{t.title}</a><p>{t.summary}</p></li>)}</ul>
+    <h2>Common questions</h2>
+    <ul class="asks">{QUESTIONS[c.id].map(([question, slug]) => <li><a href={toolUrl(c.tools.find((t) => t.slug === slug)!)}>{question}</a></li>)}</ul>
     <h2>More in {group.name.toLowerCase()}</h2>
     <ul class="picks">{group.topics.filter((t) => t.id !== c.id).map((t) => <li><a href={`/${t.id}/`}><Icon name={t.id} /><span>{t.name}</span></a></li>)}</ul>
   </div>

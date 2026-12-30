@@ -23,7 +23,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 test('a problem with an input is tied to it', async ({ page }) => {
   await page.goto('/mortgages/mortgage-repayment/');
   await page.locator('#tool[data-ready]').waitFor();
-  const loan = page.getByLabel('Loan amount');
+  const loan = page.getByLabel('Loan amount', { exact: true });
   await loan.fill('lots');
   await expect(loan).toHaveAttribute('aria-invalid', 'true');
   await expect(loan).toHaveAccessibleDescription(/Enter a number/);
@@ -36,7 +36,7 @@ test('screen readers hear the new answer after typing stops', async ({ page }) =
   const spoken = page.locator('#tool .spoken');
   await expect(spoken).toHaveRole('status');
   await expect(spoken).toBeEmpty();
-  await page.getByLabel('Loan amount').fill('300000');
+  await page.getByLabel('Loan amount', { exact: true }).fill('300000');
   await expect(spoken).toContainText(await page.locator('.headline dd').innerText());
 });
 test('the first Tab skips past the header', async ({ page }) => {
@@ -52,7 +52,7 @@ test('a tool works by keyboard alone, with a visible focus ring', async ({ page 
   await page.goto('/mortgages/mortgage-repayment/');
   await page.locator('#tool[data-ready]').waitFor();
   const before = await page.locator('.headline dd').innerText();
-  await page.getByLabel('Loan amount').focus();
+  await page.getByLabel('Loan amount', { exact: true }).focus();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('123456');
   await expect(page.locator('.headline dd')).not.toHaveText(before);
@@ -85,7 +85,7 @@ test('motion is off for people who ask for less', async ({ page }) => {
   for (const url of ['/', '/mortgages/mortgage-repayment/']) {
   await page.goto(url);
   await page.locator('#tool[data-ready]').waitFor();
-  await page.getByLabel('Loan amount').fill('123456');
+  await page.getByLabel('Loan amount', { exact: true }).fill('123456');
   const moving = await page.evaluate(() => [...document.querySelectorAll('*')].filter((el) => {
     const s = getComputedStyle(el);
     return [s.transitionDuration, s.animationDuration].some((d) => d.split(',').some((t) => parseFloat(t) > 0.01));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breadcrumbs, byPublisher, describe as describePage, jsonLd, pageTitle } from '../../src/lib/seo';
+import { appCategory, breadcrumbs, byPublisher, describe as describePage, jsonLd, ownership, pageTitle } from '../../src/lib/seo';
 import { GET as llms } from '../../src/pages/llms.txt';
 import { GET as robots } from '../../src/pages/robots.txt';
 import { TOOLS, toolUrl } from '../../src/registry';
@@ -35,6 +35,12 @@ describe('search engine details', () => {
   it('groups sources by publisher, biggest first', () => {
     const names = (['IRD: a', 'NZTA: a', 'IRD: b', 'NZTA: b', 'IRD: c', 'LINZ: a']).map((name) => ({ name }));
     expect(byPublisher(names).map((g) => [g.publisher, g.sources.length])).toEqual([['IRD', 3], ['NZTA', 2], ['Other publishers', 1]]);
+  });
+  it('names the kind of app, and proves ownership only when given a code', () => {
+    expect(appCategory('mortgages')).toBe('FinanceApplication');
+    expect(appCategory('food-cooking')).toBe('LifestyleApplication');
+    expect(ownership({})).toEqual([]);
+    expect(ownership({ GOOGLE_SITE_VERIFICATION: 'g', BING_SITE_VERIFICATION: 'b' })).toEqual([{ name: 'google-site-verification', content: 'g' }, { name: 'msvalidate.01', content: 'b' }]);
   });
   it('points crawlers at the sitemap', async () => {
     const text = await robots({ site }).text();
